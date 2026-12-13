@@ -176,7 +176,8 @@ def check(path, plugin):
         else:
             body = b'<?xml version="1.0" encoding="UTF-8"?>\n<template selective-load="1">\n'
             for p in root.findall("PARAM"):
-                body += ET.tostring(p) + b"\n"
+                if not (p.get("id") or "").startswith("macro_"):  # macro starting values belong to the preset
+                    body += ET.tostring(p) + b"\n"
             body += b"<guiNodes>\n"
             for k in ("Editor Container", "Effect Controls", "Tweak Controls"):
                 body += ET.tostring(mode_nodes[k]) + b"\n"
