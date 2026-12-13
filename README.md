@@ -14,6 +14,18 @@ Read the guide for the task in full before writing anything. Each guide ends wit
 
 Reference files the guides point to: https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-gui-library.md (every GUI item and property, long: read the sections you need), https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-parameters.md (each plugin's parameter ids). Examples are in `examples/` and the checking tools in `tools/`; any file here can be fetched as https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/<path> (spaces as `%20`).
 
+**If you can't fetch the files** (an error, or a file that stops before its END line), don't guess: ask the user to attach these from this page, all in one message. Each is a file in this repository that they can download with the **Download raw file** button on its GitHub page, or they can attach the whole repository as a zip (**Code > Download ZIP**) if you can open zip files.
+
+| Task | Files to ask for |
+|---|---|
+| A Mega Tune Mode | `toybox-building.md`, and one example Mode from `examples/mega-tune/` (such as `Harmony--Harmony.mode`) |
+| A Thump One or Buzz Zone patch or preset | `toybox-building.md`, and `templates/Thump One Template.preset` or `templates/Buzz Zone Template.preset` |
+| A Utility Strip panel or trigger | `toybox-panels.md`, and one or two similar panels from `examples/panels/` |
+| A custom GUI or reskin | `toybox-gui.md`, and the plugin's template from `templates/gui/` (such as `Mega Tune GUI Template.preset`) |
+| A new instrument or effect with its own GUI | everything for a custom GUI, plus `toybox-building.md` |
+
+Tell the user the exact file names. `toybox-gui-library.md` (every GUI item) and `toybox-parameters.md` (parameter ids) help with GUIs but aren't required: section 9 of `toybox-gui.md` lists the built-in images and fonts, and the templates and examples show the parameters.
+
 **Deliver a file.** Give the user one complete, downloadable file (`<Name>.mode`, `<Name>.preset` or `<Name>.xml`), named as the guide says. If you can't create files, give the whole file in a single code block and tell the user the exact file name to save it as.
 
 ## For people
