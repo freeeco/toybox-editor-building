@@ -63,4 +63,5 @@ Each plugin's manual explains its Editor in detail.
 | `gui-assets.json` | Each plugin's parameter ids and built-in images, SVGs and fonts, for the checker |
 | `tools/embed_resource.py` | Embeds your own files (knob filmstrips, images, SVGs, text files) in a preset (Python 3) |
 | `tools/blender_knob.py` | Renders a knob filmstrip with Blender's Python module, to embed in a preset |
+| `tools/finish_strip.py` | Turns rendered frames into a small, clean filmstrip PNG (Python 3, Pillow) |
 | `tools/check_panel.py` | Checks a Utility Strip panel or trigger file (Python 3) |

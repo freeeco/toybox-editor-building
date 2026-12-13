@@ -9,8 +9,8 @@ Usage:  python3.13 blender_knob.py [frames] [size_px] [samples] [out_dir]
         e.g. python3.13 blender_knob.py 128 160 32 out
 Writes out_dir/frames/fNNN.png and the vertical strip out_dir/knob_<frames>x<size>.png.
 Sweep: 300 degrees, frame 0 at 7 o'clock, last frame at 5 o'clock (clockwise).
-Then reduce the strip to 256 colours (see toybox-gui.md section 9a) and embed it with
-embed_resource.py.
+Then finish the frames with finish_strip.py (clean alpha, 256 colours) and embed the strip
+with embed_resource.py.
 """
 import math
 import os
