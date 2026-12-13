@@ -4,7 +4,7 @@ How to build patches for the Toybox Editor, the modular patcher built into every
 
 ## For AI assistants: read this first
 
-- **Read the whole file before writing anything.** It is about 30,000 words long and its last line is `<!-- END OF TOYBOX-BUILDING -->`. If you can't see that line, your tool cut the file short. Don't guess module or port names: ask the user to download this file and attach it to the chat. Download it from https://github.com/freeeco/toybox-editor-building (the green Code button, then Download ZIP), or open the raw file and save it.
+- **Read the whole file before writing anything.** It is about 31,000 words long and its last line is `<!-- END OF TOYBOX-BUILDING -->`. If you can't see that line, your tool cut the file short. Don't guess module or port names: ask the user to download this file and attach it to the chat. Download it from https://github.com/freeeco/toybox-editor-building (the green Code button, then Download ZIP), or open the raw file and save it.
 - **Which plugin?** Use the section for the plugin the user names. If they don't say, ask.
 - **What to deliver.** One complete file as a single `xml` code block, written out in full with no `...` and no "unchanged" placeholders, and named in a line above the block. For Mega Tune that is a Mode file (B.2), for example `Barber Shop.mode`. For Thump One and Buzz Zone it is a patch snippet (C.2), for example `Acid Bass Patch.xml`. Then tell the user in a sentence or two how to load it (B.1 or C.2) and what each control does.
 - **Build by adapting, not inventing.** Start from the plugin's starting patch (B.3 for Mega Tune, C.3 for Thump One, D.3 for Buzz Zone), add modules using the recipes, and use only module types and port ids listed in Section E for that plugin. The `examples/` folder of the repository holds working patches for each plugin; the closest one is usually the best starting point.
@@ -172,7 +172,137 @@ The PARAM lines (they set the pitch detector, and go straight after `<template s
 The Editor Container View with the base graph (your nodes go after the `PropertyControl id="Pitch Display"` line and before the first `Comment`):
 
 ```xml
-zerocross
+        <View id="Editor Container" class="nomargin" display="contents" visible="0">
+          <mono_input node-data="x=36,y=56,minimise=1" out-l="Audio_849298857436" out-r="Audio_849298857437"/>
+          <mono_add node-data="x=164,y=132,minimise=1" in-a="Audio_849298857436"
+                    in-b="Audio_849298857437" out="Audio_849298857438"/>
+          <mono_mult node-data="x=164,y=212,minimise=1" in-a="Audio_849298857438"
+                     in-b="0.5" out="Audio_849298857439"/>
+          <mono_pitchdetect node-data="x=340,y=128" in="Audio_849298857439" freq="Audio_849298857440"
+                          gate="Gate:target_value_849298857473"
+                          track-smooth="Track_Smoothing:target_value_849298857477" locked="Audio_849298857441"
+                          display-colour="Sky"/>
+          <mono_freq2pitch node-data="x=568,y=128,minimise=1" in="Audio_849298857440" out="Audio_849298857442"/>
+          <mono_mult node-data="x=568,y=200,minimise=1" in-a="Audio_849298857442"
+                     in-b="120" out="Audio_849298857443"/>
+          <mono_pitchquantizer node-data="x=700,y=128" pitch="Audio_849298857443" correction="Audio_849298857444"
+                             locked="Audio_849298857441" target-note="Audio_849298857482"
+                             input-note="Audio_849298857481" humanize-mult="Audio_849298857462"
+                             display-colour="Lime"/>
+          <mono_mult node-data="x=920,y=128,minimise=1" in-a="Audio_849298857444"
+                     in-b="Audio_849298857453" out="Audio_849298857445"/>
+          <mono_pitchslew node-data="x=1032,y=128" in="Audio_849298857445" retune="Audio_849298857464"
+                        out="Audio_849298857446" humanize-amount="Audio_849298857463"
+                        smooth-humanize="Smooth_Humanize:target_value_849298857465" curve-mode="Curve_Mode:target_value_849298857466"
+                        deadband="Deadband:target_value_849298857467" capture-in="Capture_In:target_value_849298857468"
+                        capture-full="Capture_Full:target_value_849298857469" display-colour="Amber"/>
+          <mono_add node-data="x=1276,y=128,minimise=1" in-a="Audio_849298857446"
+                    in-b="Detune:target_value_849298857470" out="Audio_849298857447"/>
+          <mono_circularbuffer node-data="x=1408,y=48" in-l="Audio_849298857436" in-r="Audio_849298857437"
+                             cents="Audio_849298857447" period="Audio_849298857448" out-l="Audio_849298857449"
+                             out-r="Audio_849298857450" display-colour="Pink"/>
+          <mono_out node-data="x=1612,y=48,minimise=1" in-l="Audio_849298857449"
+                    in-r="Audio_849298857450"/>
+          <mono_period node-data="x=700,y=296,minimise=1" freq="Audio_849298857440"
+                     out="Audio_849298857448"/>
+          <mono_divide node-data="x=1084,y=392,minimise=1" in-a="Depth:target_value_849298857451"
+                       in-b="100" out="Audio_849298857453"/>
+          <mono_divide node-data="x=964,y=588,minimise=1" in-a="Speed:target_value_849298857454"
+                       in-b="100" out="Audio_849298857456"/>
+          <mono_mult node-data="x=1084,y=668,minimise=1" in-a="Audio_849298857456"
+                     in-b="Audio_849298857456" out="Audio_849298857459"/>
+          <mono_xfade node-data="x=1204,y=668,minimise=1" in-a="Speed_Max:target_value_849298857457"
+                      pos="Audio_849298857459" in-b="Speed_Min:target_value_849298857458"
+                      out="Audio_849298857460"/>
+          <mono_sub node-data="x=1084,y=588,minimise=1" in-a="Audio_849298857462"
+                    in-b="1" out="Audio_849298857463"/>
+          <mono_xfade node-data="x=1324,y=588,minimise=1" in-a="Audio_849298857460"
+                      pos="Audio_849298857463" in-b="Final_Speed:target_value_849298857461"
+                      out="Audio_849298857464"/>
+          <mono_mult node-data="x=656,y=876,minimise=1" in-a="Bypass:target_value_849298857478"
+                     in-b="Audio_849298857441" out="Audio_849298857479"/>
+          <mono_mult node-data="x=1308,y=816,minimise=1" in-a="Audio_849298857446"
+                     in-b="Audio_849298857479" out="Audio_849298857480"/>
+          <mono_xfade node-data="x=1136,y=876,minimise=1" in-a="Audio_849298857481"
+                      pos="Pitch_Display:target_value_849298857483" in-b="Audio_849298857482"
+                      out="Audio_849298857484"/>
+          <mono_mult node-data="x=1308,y=908,minimise=1" in-a="Audio_849298857484"
+                     in-b="Audio_849298857479" out="Audio_849298857485"/>
+          <mono_tunemeters node-data="x=1468,y=864" correction="Audio_849298857480" note="Audio_849298857485"
+                         display-colour="Violet"/>
+          <PropertyControl node-data="x=164,y=340,minimise=1" id="Gate" display-colour="Sky"
+                           visible="0" parameter="autotune/gate" control-type="slider" default="0.005"
+                           property-variable="0.005" target-value="Gate:target_value_849298857473"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=164,y=440,minimise=1" id="Track Smoothing" display-colour="Sky"
+                           visible="0" parameter="autotune/trackSmooth" control-type="slider"
+                           default="0.97" property-variable="0.97" target-value="Track_Smoothing:target_value_849298857477"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=412,minimise=1" id="Depth" display-colour="Lime" dont-init-parameter="1"
+                           visible="0" parameter="autotune/depth" control-type="slider"
+                           default="100" property-variable="100" target-value="Depth:target_value_849298857451"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=508,minimise=1" id="Speed" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/speed" control-type="slider"
+                           default="50" property-variable="50" target-value="Speed:target_value_849298857454"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=604,minimise=1" id="Speed Max" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/speed_max" control-type="slider"
+                           default="430" property-variable="430" target-value="Speed_Max:target_value_849298857457"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=700,minimise=1" id="Speed Min" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/speed_min" control-type="slider"
+                           default="20" property-variable="20" target-value="Speed_Min:target_value_849298857458"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1324,y=700,minimise=1" id="Final Speed" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/humanize_final_speed" control-type="slider"
+                           default="800" property-variable="800" target-value="Final_Speed:target_value_849298857461"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=260,minimise=1" id="Smooth Humanize" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/smooth_humanize" control-type="slider"
+                           default="0" property-variable="0" target-value="Smooth_Humanize:target_value_849298857465"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=356,minimise=1" id="Curve Mode" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_select" control-type="button"
+                           default="0" property-variable="0" target-value="Curve_Mode:target_value_849298857466"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=452,minimise=1" id="Deadband" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_deadband" control-type="slider"
+                           default="2" property-variable="2" target-value="Deadband:target_value_849298857467"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=548,minimise=1" id="Capture In" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_capture_in" control-type="slider"
+                           default="110" property-variable="110" target-value="Capture_In:target_value_849298857468"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=644,minimise=1" id="Capture Full" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_capture_full" control-type="slider"
+                           default="25" property-variable="25" target-value="Capture_Full:target_value_849298857469"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1276,y=216,minimise=1" id="Detune" display-colour="Pink" dont-init-parameter="1"
+                           visible="0" parameter="autotune/detune" control-type="slider"
+                           default="0" property-variable="0" target-value="Detune:target_value_849298857470"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=512,y=856,minimise=1" id="Bypass" display-colour="Violet" dont-init-parameter="1"
+                           visible="0" parameter="bypass_autotune" control-type="button"
+                           default="1" property-variable="1" target-value="Bypass:target_value_849298857478"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1028,y=896,minimise=1" id="Pitch Display" display-colour="Violet" dont-init-parameter="1"
+                           visible="0" parameter="autotune/show_pitch" control-type="button"
+                           default="1" property-variable="1" target-value="Pitch_Display:target_value_849298857483"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <Comment node-data="x=124,y=1056,w=360" text="The Pitch Detector finds the pitch of the voice"
+                   display-colour="Mint"/>
+          <Comment node-data="x=520,y=1056,w=360" text="the Quantizer works out how far it is from the nearest note in the key"
+                   display-colour="Mint"/>
+          <Comment node-data="x=944,y=1056,w=360" text="Pitch Slew glides the correction at the Speed setting"
+                   display-colour="Mint"/>
+          <Comment node-data="x=1408,y=1056,w=320" text="The Circular Buffer shifts both channels by that many cents"
+                   display-colour="Mint"/>
+          <Arrow node-data="x=216,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=612,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=1036,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=1500,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+        </View>
 ```
 
 ### Taps: the nets a Mode reads
@@ -515,7 +645,7 @@ A menu's PropertyControl outputs its index (0, 1, 2 ...). Turn an index into a v
 
 - `mono_sync` outputs the host `tempo` in BPM, `bar` (a 0 to 1 ramp every bar) and `transport` (1 while playing). Only one is available.
 - A time of N beats in seconds: N x 60 / tempo (`mono_divide` with `in-a="60"`, `in-b` = tempo, then `mono_mult` by N).
-- `mono_lfo` with `sync="1"` (the default) reads `freq` as cycles per bar.
+- `mono_lfo` with `sync="1"` (the default) reads `freq` as cycles per bar, and its phase follows the song position: while the transport is stopped it holds still. Set `sync="0"` for an LFO that runs freely in Hz.
 - Tempo-synced modules only move while the host transport is playing.
 
 ### B.6.7 Space and tone
@@ -587,7 +717,7 @@ The rules of Section A apply: every net driven once and read at least once, insi
 3. Click an empty part of the Editor's canvas, then press Command+V (Ctrl+V on Windows). The nodes are added to the patch already there.
 4. Save the result with the preset (Save Preset As in the preset menu).
 
-**Controls.** Bring a value the player can turn into the patch with a PropertyControl (A.5) bound to a spare macro parameter: `macro_knob_1`, `macro_knob_2` and so on for knobs (value 0 to 1), `macro_select_1` ... for menus (value = item index), `macro_button_1` ... for on/off buttons. When the snippet is pasted, the Editor gives each one a free macro parameter of that kind, so number them from 1 in each snippet. With `visible="0"` the control shows on the Editor canvas, where the player can turn it, but not on the plugin's panel. Name each control (`id`) after what it does, for example `Cutoff`.
+**Controls.** A Thump One or Buzz Zone patch can have any number of controls (Mega Tune's five fixed knobs are a Mode feature). Bring a value the player can turn into the patch with a PropertyControl (A.5) bound to a spare macro parameter: `macro_knob_1`, `macro_knob_2` and so on for knobs (value 0 to 1), `macro_select_1` ... for menus (value = item index), `macro_button_1` ... for on/off buttons. When the snippet is pasted, the Editor gives each one a free macro parameter of that kind, so number them from 1 in each snippet. With `visible="0"` the control shows on the Editor canvas, where the player can turn it, but not on the plugin's panel. Name each control (`id`) after what it does, for example `Cutoff`. A canvas control shows its raw value (0 to 1 for a knob), so map it to real units inside the patch, and name a stepped control's choices in the comment next to it.
 
 ## C.3 The starting patch
 
@@ -626,12 +756,15 @@ Buzz Zone is a polyphonic synth and sampler. Its Editor has **four collections**
 | Effects | `fx_` | once, after the engine | effects on the whole sound |
 
 - Modules from different collections connect directly: just use the same net name. A connection that runs with the order above (mono to poly, poly to synth, any to effects) has no delay. One that runs against it (synth back to poly, effects back to mono) arrives one audio buffer late, which is fine for modulation.
+- A net from a per-voice collection (Polyphonic or Synth) read by a module in the Effects collection arrives as **the sum of all the voices**. That is how per-voice processing reaches whole-sound effects: wire the per-voice result straight into the Effects module. Up to 16 different nets can cross from each per-voice collection into Effects.
+- Every Output in the patch is summed, so send each sound to one Output only. A per-voice result that goes on into an Effects chain should not also go to `synth_out` or `poly_out`, or it plays twice.
 - Each collection has its own MIDI In (`mono_midiin`, `poly_midiin`, `synth_midiin`), Sync and Output (`mono_out`, `poly_out`, `synth_out`, `fx_out`). Every Output in the patch is summed. In the Polyphonic and Synth collections, MIDI In gives each voice its own note and gate.
-- The engine appears as `mono_synth`, `synth_synth` and `fx_synth`: the same engine seen from the Monophonic, Synth and Effects collections. Its inputs set each panel control (same range as the panel knob) and its outputs give the main mix (`out-l` / `out-r`), the synth section (`synth-out-l` / `-r`) and the sampler section (`sampler-out-l` / `-r`). `synth_synth` gives each voice's sound on its own; `fx_synth` and `mono_synth` give all voices together.
+- The engine appears as `mono_synth`, `synth_synth` and `fx_synth`: the same engine seen from the Monophonic, Synth and Effects collections. Its inputs set each panel control (same range as the panel knob) and its outputs give the main mix (`out-l` / `out-r`), the synth section (`synth-out-l` / `-r`) and the sampler section (`sampler-out-l` / `-r`). `synth_synth` gives each voice's sound on its own, one audio buffer late because the engine runs after the Synth collection (fine for processing it); `fx_synth` gives all voices together with no delay.
+- The engine's inputs take the same values as the panel knobs: Filter, Resonance, Unison, Wavetable Position (`position`) and Sample Filter run 0 to 1, and Master Pitch runs -48 to 48 semitones. A wired input follows the patch.
 - Unlike Thump One, the engine's Pitch and Gate can be left unwired: Buzz Zone then keeps playing its own voices from MIDI.
 - Buzz Zone plays as normal until something reaches an Output. From then on the patch is the signal path, so the engine is only heard if the patch sends one of its outputs to an Output.
 
-Loading is the same as for Thump One: a snippet pasted into the Editor (C.2), with the same macro controls.
+Loading is the same as for Thump One: a snippet pasted into the Editor (C.2), with the same macro controls. Instance limits (`xN` in Section E) are per patch; in the Polyphonic and Synth collections each instance then runs once for every voice.
 
 ## D.2 Choosing where to build
 
@@ -657,6 +790,8 @@ A voice from scratch, one per note: `poly_midiin` `midi_pitch` into Pitch To Fre
 
 - **Per-voice filter on the engine**: in the Synth collection, `synth_synth` `out-l` / `out-r` through a filter each into `synth_out`, with an Envelope gated by `synth_midiin`'s `midi_gate` sweeping the cutoff.
 - **Shared LFO on a panel control**: `mono_lfo` (Sync on: `freq` in cycles per bar) through a Range into `mono_synth`'s `filter` or `position` input.
+- **Shared LFO sweeping per-voice filters** (a wobble): `mono_lfo` `uni` output (0 to 1) times a Depth control, then into a Range or Scale & Offset giving a pitch on the 0 to 1 scale (0.33 is about 80 Hz, 0.93 about 5 kHz), then Pitch To Freq for Hz. Sweeping in pitch rather than Hz makes the sweep sound even. Wire that into the `freq` of a filter per channel in the Synth collection, after `synth_synth`, then on into the Effects collection or `synth_out`.
+- **Stepped rates**: Quantise rounds to the nearest step, so a 0 to 1 knob through Quantise (`steps` = number of choices minus 1), times the same number, gives a whole index for a Scanner that picks the rate.
 - **Layering**: in the Polyphonic collection, build an extra oscillator voice and send it to `poly_out` alongside the engine (leave Disable Engine off), so each note plays both.
 - Recipes from C.4 work the same way, with the right prefix for the collection.
 

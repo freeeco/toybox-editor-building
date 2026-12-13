@@ -12,7 +12,7 @@ That file is long (about 30,000 words) and ends with the line `<!-- END OF TOYBO
 
 ## For people
 
-Paste the link to this page into a chat with your AI assistant (ChatGPT, Claude, Gemini and so on), and say what you want. Describe the sound, and say what the five knobs should do. For example:
+Paste the link to this page into a chat with your AI assistant (ChatGPT, Claude, Gemini and so on), and say which plugin it's for and what you want. Describe the sound and what the controls should do (for Mega Tune, the five Effect and Tweak knobs). For example:
 
 > Build me a Mega Tune Mode for a barber shop quartet: the lead plus tenor, baritone and bass voices in close harmony, each with its own voice character. The baritone should change note less often than the others. Knobs: Blend, Voicing, Formant, Baritone Lag, Space. https://github.com/freeeco/toybox-editor-building
 

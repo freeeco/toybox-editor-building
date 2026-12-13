@@ -1,15 +1,15 @@
 <_multiCopy>
   <PropertyControl node-data="x=36,y=420,minimise=1" id="Release" display-colour="Pink"
                    visible="0" parameter="macro_knob_1" control-type="slider"
-                   default="0.2" property-variable="0.2" target-value="Release:target_value_850438827757"
+                   default="0.2" property-variable="0.2" target-value="Release:target_value_850439193734"
                    pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
   <Comment node-data="x=116,y=56,w=620" text="A polyphonic saw synth built from scratch. Tick Disable Engine on the Options page so only this patch plays" display-colour="Cyan"/>
-  <poly_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850438827751" midi_gate="Audio_Gate_850438827752" display-colour="Pink"/>
-  <poly_pitch2freq node-data="x=260,y=132,minimise=1" in="Audio_Pitch_850438827751" out="Audio_Hz_850438827753" display-colour="Pink"/>
-  <poly_oscillator node-data="x=380,y=132" freq="Audio_Hz_850438827753" waveform="Saw" out="Audio_Saw_850438827754" display-colour="Pink"/>
-  <poly_range node-data="x=380,y=420,minimise=1" in="Release:target_value_850438827757" low="0.02" high="2" out="Audio_ReleaseSecs_850438827758" display-colour="Pink"/>
-  <poly_envelope node-data="x=660,y=300" gate="Audio_Gate_850438827752" attack="0.005" decay="0.3" sustain="0.6" release="Audio_ReleaseSecs_850438827758" out="Audio_Env_850438827755" display-colour="Pink"/>
-  <poly_vca node-data="x=660,y=132,minimise=1" in="Audio_Saw_850438827754" amount="Audio_Env_850438827755" out="Audio_Voice_850438827756" display-colour="Pink"/>
-  <poly_out node-data="x=800,y=132,minimise=1" in-l="Audio_Voice_850438827756" in-r="Audio_Voice_850438827756" display-colour="Pink"/>
+  <poly_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850439193728" midi_gate="Audio_Gate_850439193729" display-colour="Pink"/>
+  <poly_pitch2freq node-data="x=260,y=132,minimise=1" in="Audio_Pitch_850439193728" out="Audio_Hz_850439193730" display-colour="Pink"/>
+  <poly_oscillator node-data="x=380,y=132" freq="Audio_Hz_850439193730" waveform="Saw" out="Audio_Saw_850439193731" display-colour="Pink"/>
+  <poly_range node-data="x=380,y=420,minimise=1" in="Release:target_value_850439193734" low="0.02" high="2" out="Audio_ReleaseSecs_850439193735" display-colour="Pink"/>
+  <poly_envelope node-data="x=660,y=300" gate="Audio_Gate_850439193729" attack="0.005" decay="0.3" sustain="0.6" release="Audio_ReleaseSecs_850439193735" out="Audio_Env_850439193732" display-colour="Pink"/>
+  <poly_vca node-data="x=660,y=132,minimise=1" in="Audio_Saw_850439193731" amount="Audio_Env_850439193732" out="Audio_Voice_850439193733" display-colour="Pink"/>
+  <poly_out node-data="x=800,y=132,minimise=1" in-l="Audio_Voice_850439193733" in-r="Audio_Voice_850439193733" display-colour="Pink"/>
   <Comment node-data="x=116,y=640,w=620" text="Every module here runs once for each voice, so each note gets its own oscillator and envelope" display-colour="Mint"/>
 </_multiCopy>

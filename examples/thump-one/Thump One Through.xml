@@ -1,7 +1,7 @@
 <_multiCopy>
   <Comment node-data="x=116,y=56,w=520" text="The smallest patch that plays Thump One as normal: MIDI In drives the engine and the engine goes to the Output" display-colour="Cyan"/>
-  <mono_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850438827729" midi_gate="Audio_Gate_850438827730" display-colour="Lime"/>
-  <mono_synth node-data="x=260,y=132" pitch="Audio_Pitch_850438827729" gate="Audio_Gate_850438827730" out-l="Audio_KickL_850438827731" out-r="Audio_KickR_850438827732" display-colour="Lime"/>
-  <mono_out node-data="x=500,y=132,minimise=1" in-l="Audio_KickL_850438827731" in-r="Audio_KickR_850438827732" display-colour="Lime"/>
+  <mono_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850439193706" midi_gate="Audio_Gate_850439193707" display-colour="Lime"/>
+  <mono_synth node-data="x=260,y=132" pitch="Audio_Pitch_850439193706" gate="Audio_Gate_850439193707" out-l="Audio_KickL_850439193708" out-r="Audio_KickR_850439193709" display-colour="Lime"/>
+  <mono_out node-data="x=500,y=132,minimise=1" in-l="Audio_KickL_850439193708" in-r="Audio_KickR_850439193709" display-colour="Lime"/>
   <Comment node-data="x=116,y=520,w=520" text="Once anything reaches an Output the patch is the sound, so the engine needs its Pitch and Gate wired from MIDI In" display-colour="Mint"/>
 </_multiCopy>
