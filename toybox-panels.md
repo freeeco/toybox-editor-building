@@ -81,7 +81,7 @@ A **MidiTrigger** reserves a range of keys on the plugin's keyboard for a panel:
 - `consume-mode-value`: `1` for keys that should be eaten (not played), `0` for pass-through and CC listeners.
 - `select-enabled-value="panel:enable"` (some examples use `sequence:midi_playback`, which only exists in plugins with sequencers). `midi-channel-value="0"` is any channel.
 - `select-type-value`: `0` parameter (writes the parameter in its own units: bind `select-start-value` and `select-max-value` to the chooser's published min and max), `1` snapshot, `2` value (each key writes its index to `select-value-id`; map indexes with a `select(a, v0, v1, ...)` Calculator), `3` sequence step.
-- Always write `select-start-value` and `select-max-value`: an explicit `select-max-value="0"` means a literal zero.
+- For `select-type-value="0"` (parameter), always write `select-start-value` and `select-max-value`: an explicit `select-max-value="0"` means a literal zero. Value triggers (`2`) write the key's index, 0 for the lowest key, and the examples leave start and max out.
 - A key that runs a command (Undo, Panic, Next Preset...) with no panel is a bare `<MidiTrigger>` root using `trigger-trigger="<command>"`, `trigger-low-note-value` / `trigger-high-note-value` and `trigger-enabled-value="panel:enable"`. `examples/triggers/Commands (No Panel)/` has every command.
 
 ## 8. Calculator
@@ -145,7 +145,7 @@ Every engine takes `enabled`, `position`, `process-band`, its own `...-uid`, and
 - Smoothing: `smooth-mode` `0` off, `1` linear, `2` exponential, with `smooth-ms` (or `smooth-up-ms` / `smooth-down-ms`).
 
 **LFO** writes an oscillator to a parameter, a CC, pitch bend, a value or notes.
-- `waveform`: `0` sine, `1` triangle, `2` square, `3` saw up, `4` saw down, `5` sample and hold, `6` random walk.
+- `waveform`: `0` sine, `1` triangle, `2` square, `3` saw up, `4` saw down, `5` sample and hold, `6` random walk. Write the number (or a value name holding it); a few examples have words such as `triangle` there, which are read as a value name.
 - `frequency`: Hz, or cycles per bar when `sync-to-host="1"` (so 4 bars = 0.25, 1 bar = 1, 1/4 = 4, 1/16 = 16). `pulse-width` (0 to 1, shapes triangle and square; 0.5 is symmetrical), `phase-offset` (0 to 1).
 - `trigger-mode` (reacts to notes held in its key range): `0` free running, `1` restart on each new note, `2` fade in over `fade-time` seconds, `3` fade out, `4` only while notes are held.
 - `min-value` / `max-value` (section "Ranges" below), `parameter`, `cc-number` with `midi-channel`, `pitchbend-enable`, `output-value` (write to a value), `refresh-hz` (updates per second; parameter LFOs use 400), `stop-with-host`, `running-value`, `reset-value`.
@@ -155,13 +155,15 @@ Every engine takes `enabled`, `position`, `process-band`, its own `...-uid`, and
 - `attack`, `decay`, `release` in seconds, `sustain` 0 to 1, `curve` `0` linear / `1` exponential, `one-shot` `0` ADSR / `1` attack-decay only, `retrigger-mode` `0` from where it is / `1` from zero / `2` ignore while busy.
 - `min-value` / `max-value`, `parameter`, `cc-number`, `pitchbend-enable`, `output-value`, `refresh-hz`, `stop-with-host`.
 
+**Random wander.** In a Calculator, `random_walk(x)` takes one step of up to `x` (0 to 1) each time it is evaluated and stays between 0 and 1, bouncing off the ends; `random_drift(x)` is similar. To step it on each note, feed `a` from a value trigger and set `only-input-a-hot="1"` (the trigger version of Parameter Random Walk does this). LFO waveform `6` gives a continuous wander at the LFO's rate.
+
 **Ranges.** With neither `min-value` nor `max-value` set, an LFO, Envelope or Generator covers its target's whole range. With them set, they are in the target's own units (CC 0 to 127, the parameter's real range). Panel knobs such as Start and Depth run 0 to 1, and Calculators turn them into real units using the range the parameter chooser publishes (`destination-min` / `destination-max`, section 10). The factory pattern for a parameter LFO with Start, Amount and Bi-directional:
 - `Bidir Amt = a*b*0.5` (Bi-directional switch, Amount)
 - `Max Norm = a+c*(b-d)` (Start, Amount, `panel:enable`, Bidir Amt)
 - `Min Norm = a-c*b` (Start, Bidir Amt, `panel:enable`)
 - `Max = a*b+(1-a)*c` and `Min = a*b+(1-a)*c` (Max Norm or Min Norm, parameter max, parameter min), written to the LFO's `max-value` and `min-value`.
 
-When the Strip is off, both ends collapse to Start. The Parameter LFO, Parameter Randomize and Parameter Random Walk panels in `examples/panels/Modulation/Parameter/` show it complete.
+When the Strip is off, both ends collapse to Start. The Parameter LFO and Parameter Randomize panels in `examples/panels/Modulation/Parameter/` show it complete (the trigger version of Parameter Random Walk is in `examples/triggers/Modulation/Parameter/`).
 
 **Speed menus.** Synced rate menus map a menu index to cycles per bar with a Calculator, for example `select(d,0.25,0.3333333,0.5,1,2,3,4,6,8,12,16,24,32,0.03125,0.0625,0.125,48,64,...)`. Copy the Speed Map Calculator and its menu from the Parameter LFO or CC LFO example rather than writing a new table.
 
@@ -169,10 +171,10 @@ When the Strip is off, both ends collapse to Start. The Parameter LFO, Parameter
 
 A panel that modulates "any parameter" has a parameter row:
 - a `Text` label `PARAM`;
-- a `PropertyChooser` (the menu of parameters) with `destination-uid` naming the engine it sets, `destination-property` (`parameter` for a Generator or LFO), and `destination-max` (plus `destination-min` for trigger panels), which publishes the chosen parameter's range as values the Calculators read;
+- a `PropertyChooser` (the menu of parameters, `id="Parameter Menu"`) with `destination-uid` naming the engine it sets, `destination-property` (`parameter` for a Generator or LFO), and `destination-max` and `destination-min`, which publish the chosen parameter's range as values the Calculators read;
 - a `ParamPropDragAndDrop` handle to the left of the chooser, with the same `destination-uid`, `destination-property` and range values. The player drags it onto any knob of the plugin to choose that parameter.
 
-Copy the row exactly from a Parameter panel in the examples and change only the uids. A PropertyChooser has no `parameter`: it is never a macro.
+Copy the row exactly from a Parameter panel in the examples and change only the uids. A PropertyChooser has no `parameter`: it is never a macro. Leave the engine's `parameter` empty and the drag handle's `parameter="None"` so the player picks; to start on a parameter, put its id in both (the Note To Parameter trigger example starts on `t1_pitch`). Each plugin's parameter ids are in `toybox-parameters.md`.
 
 ## 11. Controls, macros and presets
 
@@ -257,11 +259,11 @@ The factory panels in `examples/` were written over several versions. They all l
 3. Every stamp is unique in the file and ends the name; new value names use underscores, no hyphens.
 4. Panel values reach Calculators only through `input-a-value` ... `input-d-value`; every value that is read is written somewhere, and every `destination-uid` names a node in the panel.
 5. MIDI engines: positions from 0 with no gaps, one band, each gated by `panel:enable` (directly or through a Calculator).
-10. `tools/check_panel.py` reports no errors.
 6. No column has more than 3 rows; the panel width matches its column count.
 7. Macros numbered from 1 in row order; preset lists have equal lengths on every participating control.
 8. Trigger panels: one placement trigger, label up to 9 characters, note ranges agree between the trigger and the engine.
 9. Every control and the panel have tooltips.
+10. `tools/check_panel.py` reports no errors.
 
 ## 17. Complete example: Fixed Velocity
 
