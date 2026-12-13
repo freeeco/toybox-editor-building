@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Humanize: Adds subtle random timing and velocity variation for a more natural feel" padding="6" display="contents" max-width="200" min-width="200" id="Humanize" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Humanize Velocity" calculator-uid="Calculator_836650002001" position="0" process-band="after_triggers"
+                enable-midi="1" midi-filter="note" destination="vel"
+                expression="clip(vel+(random*2-1)*a*a*30,1,127)"
+                input-a-value="panel:Velocity_val-836650002006"
+                enabled="panel:enable"/>
+    <Calculator id="Humanize Time Scale" calculator-uid="Calculator_836650002002" expression="a*0.05"
+                input-a-value="panel:Time_val-836650002005"
+                output-value-1="panel:TimeSec_val-836650002007"/>
+    <Mapper id="Humanize Mapper" mapper-uid="Mapper_836650002003" position="1" process-band="after_triggers"
+            input-low-note="0" input-high-note="127" consume-mode="1"
+            chord="0" chord-mode="2" direction="7"
+            delay="panel:TimeSec_val-836650002007" sync-to-host="0"
+            delay-input-for-settle="0" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff9d7d92,64% ffa98a9e,100% ffa98a9e)"
+               corner-radius="6" id="Background" tooltip="Humanize: adds natural-feeling random timing and velocity variation to incoming notes."/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="HUMANIZE" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+              lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+              pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="TIME" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%" pos-width="53.7234%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+              font="NunitoBold_ttf" opacity="0.55" tooltip="Time: randomly shifts each note later by up to 50 ms at maximum - 0 is perfectly tight, higher is looser."/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Time--Time" presets="Subtle[0.15],Natural[0.35],Loose[0.6],Sloppy[0.85],Drunk[1],Timing Only[0.5],Velocity Only[0],Expressive[0.15]" property-variable="0.5" target-value="panel:Time_val-836650002005"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         parameter="macro_knob_1" tooltip="Time: randomly shifts each note later by up to 50 ms at maximum - 0 is perfectly tight, higher is looser."/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="VELOCITY" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%" pos-width="53.7234%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+              font="NunitoBold_ttf" opacity="0.55" tooltip="Velocity: adds random velocity variation to each note, up to about +/-30 at maximum - 0 is off."/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Velocity--Velocity" presets="0.25,0.45,0.55,0.7,1,0,0.6,0.7" property-variable="0.5" target-value="panel:Velocity_val-836650002006"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         parameter="macro_knob_2" tooltip="Velocity: adds random velocity variation to each note, up to about +/-30 at maximum - 0 is off."/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Time" value="panel:Time_val-836650002005"/>
+      <OutputPort name="Velocity" value="panel:Velocity_val-836650002006"/>
+    </View>
+  </View>
+</_multiCopy>

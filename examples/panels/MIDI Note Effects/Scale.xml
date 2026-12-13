@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Scale: Snaps incoming MIDI notes to a chosen key and scale" padding="6" display="contents" max-width="200" min-width="200" id="Apply Scale" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Mapper mapper-uid="Mapper_835250000020" position="0" process-band="after_triggers"
+            enabled="panel:enable"
+            consume-mode="1" input-low-note="0" input-high-note="127"
+            transpose-semitones="0" snap-to-scale="1"
+            key="panel:Key_val-835250000004" scale="panel:Scale_val-835250000005"
+            chord-mode="0" delay-input-for-settle="0"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% fff68284,64% fff98d92,100% fff98d92)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="APPLY SCALE" stretch="1" margin="0"
+              padding="0" border="0" background-color="00000000" pos-x="7%"
+              pos-width="86%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred" font="NunitoBlack_ttf" pos-y="31.9149%"
+              opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="KEY" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Key: Root pitch class the input is quantised to"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                         control-type="carousel" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Key--Key" definitions="C [0] | C# [1] | D [2] | D# [3] | E [4] | F [5] | F# [6] | G [7] | G# [8] | A [9] | A# [10] | B [11]"
+                         property-variable="0" target-value="panel:Key_val-835250000004"
+                         tooltip="Key: Root pitch class the input is quantised to"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="APPLY SCALE" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Scale: Notes are snapped to this scale - None passes them through unchanged"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Scale--Scale" definitions="None [0] | Major [1] | Minor [2] | Major Pentatonic--Maj Penta [3] | Minor Pentatonic--Min Penta [4] | Harmonic Minor--Harm Min [5] | Phrygian [6] | Freygish [7]"
+                         property-variable="1" parameter="macro_select_2" target-value="panel:Scale_val-835250000005"
+                         tooltip="Scale: Notes are snapped to this scale - None passes them through unchanged"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Key" value="panel:Key_val-835250000004"/>
+      <OutputPort name="Scale" value="panel:Scale_val-835250000005"/>
+    </View>
+  </View>
+</_multiCopy>

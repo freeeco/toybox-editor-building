@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Parameter Envelope: Routes an ADSR envelope to a parameter or control on each note" padding="6" display="contents" max-width="620" min-width="620"
+      id="Parameter Envelope" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Envelope id="Parameter Envelope" envelope-uid="ENV_836555635727" position="0"
+            process-band="after_triggers" consume-mode="0" refresh-hz="400"
+            attack="panel:AttackSec_out-836555635728" decay="panel:DecaySec_out-836555635729"
+            sustain="panel:Sustain_val-836555635730" release="panel:ReleaseSec_out-836555635731"
+            curve="panel:Curve_val-836555635732" one-shot="panel:OneShot_val-836555635733"
+            retrigger-mode="panel:Retrig_val-836555635734" min-value="panel:Min_out-836555635735"
+            max-value="panel:Max_out-836555635736" parameter="" enabled="panel:enable"/>
+  <Calculator id="Attack Sec" calculator-uid="Calculator_836555635737" expression="a*a*2"
+              input-a-value="panel:Attack_val-836555635738" output-value-1="panel:AttackSec_out-836555635728"/>
+  <Calculator id="Decay Sec" calculator-uid="Calculator_836555635739" expression="a*a*2"
+              input-a-value="panel:Decay_val-836555635740" output-value-1="panel:DecaySec_out-836555635729"/>
+  <Calculator id="Release Sec" calculator-uid="Calculator_836555635741" expression="a*a*2"
+              input-a-value="panel:Release_val-836555635742" output-value-1="panel:ReleaseSec_out-836555635731"/>
+  <Calculator id="Min Level" calculator-uid="Calculator_836555635743" expression="clip(a,0,1)*d"
+              input-a-value="panel:Start_val-836555635744" input-d-value="panel:ParamMax_val-836555635745"
+              output-value-1="panel:Min_out-836555635735"/>
+  <Calculator id="Max Level" calculator-uid="Calculator_836555635746" expression="clip(a+b,0,1)*d"
+              input-a-value="panel:Start_val-836555635744" input-b-value="panel:Amount_val-836555635747"
+              input-d-value="panel:ParamMax_val-836555635745" output-value-1="panel:Max_out-836555635736"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ff678768,64% ff6b8d6c,100% ff6b8d6c)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="PARAMETER ENV" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View id="4 Columns">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.16"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter this envelope modulates"/>
+          <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="ENV_836555635727"
+                           destination-property="parameter" raw-value="panel:Param_state-836555635748"
+                           destination-max="panel:ParamMax_val-836555635745" tooltip="Parameter: The synth parameter this envelope modulates"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+          <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                destination-uid="ENV_836555635727" destination-property="parameter"
+                                destination-max="panel:ParamMax_val-836555635745" placeholder="None"
+                                lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                dragger-icon-line-width="1.6" parameter="t1_pitch" dont-snap-to-pixels="1"
+                                short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter this envelope modulates"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="ATTACK" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Attack: time to ramp from 0 to peak when a note triggers"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Attack--Attack" property-variable="0" parameter="macro_knob_7"
+                           presets="Pluck[0],Snappy[0],Organ[0],Pad[0.5],Swell[0.7],Stab[0],Bloom[0.4],Perc Hit[0],Slow Rise[0.8],Gate[0],Bow[0.6],Drone[0.3],Click[0],Soft Pad[0.55],Pump[0.1],Long Tail[0.05]"
+                           target-value="panel:Attack_val-836555635738" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Attack: time to ramp from 0 to peak when a note triggers"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="1-SHOT" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="One-Shot: off = ADSR, on = AD (ignores note-off; attack-decay then stops)"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="OneShot--OneShot" property-variable="0" presets="1,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0"
+                           normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           target-value="panel:OneShot_val-836555635733" tooltip="One-Shot: off = ADSR, on = AD (ignores note-off; attack-decay then stops)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: parameter base value the envelope rises from"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start--Start" property-variable="0" parameter="macro_knob_8"
+                           presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" target-value="panel:Start_val-836555635744"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: parameter base value the envelope rises from"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DECAY" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Decay: time to fall from peak down to the sustain level"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.3" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Decay--Decay" property-variable="0.3" parameter="macro_knob_9"
+                           presets="0.3,0.2,0,0.4,0.3,0.25,0.5,0.15,0.2,0,0.3,0.2,0.08,0.45,0.35,0.4"
+                           target-value="panel:Decay_val-836555635740" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Decay: time to fall from peak down to the sustain level"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="CURVE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Curve: off = linear ramps, on = exponential (analog-style)"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Curve--Curve" property-variable="0" presets="1,1,0,0,0,1,1,1,0,0,0,0,1,1,1,0"
+                           normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           target-value="panel:Curve_val-836555635732" tooltip="Curve: off = linear ramps, on = exponential (analog-style)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: modulation depth above Start at the envelope peak"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth--Depth" property-variable="1" parameter="macro_knob_10"
+                           presets="1,1,1,0.8,1,1,0.9,1,1,1,0.9,0.8,1,0.7,1,1" target-value="panel:Amount_val-836555635747"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: modulation depth above Start at the envelope peak"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="SUSTAIN" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Sustain: held level while the note is on (0-1)"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.7" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Sustain--Sustain" property-variable="0.7" parameter="macro_knob_11"
+                           presets="0,0.2,1,0.8,0.9,0,0.75,0,1,1,0.85,0.9,0,0.8,0.4,0.6"
+                           target-value="panel:Sustain_val-836555635730" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Sustain: held level while the note is on (0-1)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="RETRIG" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Retrigger: how a new note behaves while the envelope is still running"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Retrigger--Retrig" definitions="Smooth--Smooth [0] | Reset--Reset [1] | Wait--Wait [2]"
+                           property-variable="0" parameter="macro_select_2" presets="1,0,0,0,0,1,0,1,2,0,0,0,1,0,0,0"
+                           target-value="panel:Retrig_val-836555635734" tooltip="Retrigger: how a new note behaves while the envelope is still running"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="RELEASE" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Release: time to fall back to 0 after the note ends"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.3" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Release--Release" property-variable="0.3" parameter="macro_knob_12"
+                           presets="0.2,0.15,0.05,0.6,0.7,0.1,0.5,0.1,0.5,0,0.4,0.8,0.05,0.65,0.25,0.9"
+                           target-value="panel:Release_val-836555635742" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Release: time to fall back to 0 after the note ends"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.01"/>
+    </View>
+    <OutputPort name="Param Max" value="panel:ParamMax_val-836555635745"/>
+    <OutputPort name="Attack" value="panel:Attack_val-836555635738"/>
+    <OutputPort name="OneShot" value="panel:OneShot_val-836555635733"/>
+    <OutputPort name="Start" value="panel:Start_val-836555635744"/>
+    <OutputPort name="Decay" value="panel:Decay_val-836555635740"/>
+    <OutputPort name="Curve" value="panel:Curve_val-836555635732"/>
+    <OutputPort name="Depth" value="panel:Amount_val-836555635747"/>
+    <OutputPort name="Sustain" value="panel:Sustain_val-836555635730"/>
+    <OutputPort name="Retrigger" value="panel:Retrig_val-836555635734"/>
+    <OutputPort name="Release" value="panel:Release_val-836555635742"/>
+  </View>
+</View>

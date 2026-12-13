@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Snapshot Morph Speed: Sets how quickly snapshots morph from one to the next"
+      padding="6" display="contents" max-width="100" min-width="240"
+      id="Morph Speed" view-uid="view_842868966552" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Rectangle fill-gradient="linear-gradient(0,0% ff5a3a46,64% ff5e3c49,100% ff5e3c49)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel" node-data="x=40,y=96">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="MORPH" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+            lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+            pos-y="31.9149%" opacity="1" editable="0"/>
+    </View>
+    <View id="2 Columns" min-width="240" max-width="240" node-data="x=40,y=96">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.113"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" max-width="55">
+        <View margin="0" padding="0" border="0" display="contents" id="Slider-Item"
+              border-color="" background-color="00000000" flex-grow="1.0">
+          <Rectangle pos-x="25%" pos-width="50%" corner-radius="2" height-scale-value="panel:Rectangle_height-scale-value-842868966553"
+                     origin-y="bottom" fill="9FFFFFFF"/>
+          <Evaluate id="Set Height" output-value-1="panel:Rectangle_height-scale-value-842868966553"
+                    expression="scale(a,0,1,0.02,1)" input-a-value="panel:Norm_out-842868966554"
+                    node-data="x=264,y=92"/>
+          <PropertyControl pos-x="25%" pos-width="50%" control-type="slider" default="1"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Slider--Slider" property-variable="1"
+                           target-value="panel:Norm_out-842868966554" slider-textbox="no-textbox"
+                           slider-type="rotary-horizontal-vertical" tooltip="Speed: snapshot morph speed - the top half of the slider covers 0 to 1 second, the lower half 1 to 10 seconds"
+                           opacity="0" node-data="x=40,y=92"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.21"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.18"/>
+    </View>
+    <OutputPort name="Slider" value="panel:Norm_out-842868966554"/>
+  </View>
+  <Calculator id="Morph Time Map" calculator-uid="Calculator_842868966555"
+              expression="round(mix(greater_than(0.5,a),(1-a)*(1-a)*4000,10000-a*18000))"
+              output-value-1="system:snapshot_morph_time_ms" node-data="x=288,y=152"
+              input-a-value="panel:Norm_out-842868966554"/>
+</View>

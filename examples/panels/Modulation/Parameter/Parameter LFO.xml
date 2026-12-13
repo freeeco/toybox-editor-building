@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Parameter LFO: Modulates a parameter or control with a free-running or synced LFO" padding="6" display="contents" max-width="344" min-width="640"
+      id="Parameter LFO" view-uid="View_uid-00003" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <LFO id="Parameter LFO" lfo-uid="LFO_836524043682" position="0" process-band="after_triggers"
+       consume-mode="0" waveform="panel:Wave_val-836524043683" pulse-width="panel:PW_val-836524043684"
+       frequency="panel:Freq_out-836524043685" min-value="panel:Min_out-836524043686"
+       max-value="panel:Max_out-836524043687" sync-to-host="panel:Sync_val-836524043688"
+       parameter="" refresh-hz="400" trigger-mode="panel:TrigMode_out-836524043689"
+       fade-time="panel:Fade_out-836524043690" phase-offset="panel:Phase_val-836524043691"
+       enabled="panel:On_out-836524043692" phasor-output="panel:LFO_phasor-output-836524043693" legato="0"/>
+  <Calculator id="Pause Gate" calculator-uid="Calculator_836524043694" expression="(1-a)*b"
+              input-a-value="panel:Pause_val-836524043695" input-b-value="panel:enable"
+              output-value-1="panel:On_out-836524043692"/>
+  <Calculator id="Speed Map" calculator-uid="Calculator_836524043696" expression="(1-c)*0.05*exp2(a*9.3219)+c*select(d,0.25,0.3333333,0.5,1,2,3,4,6,8,12,16,24,32,0.03125,0.0625,0.125,48,64,1.3333333,2.6666667,5.3333333,10.6666667,21.3333333)"
+              input-a-value="panel:SpeedFree_val-836524043697" input-c-value="panel:Sync_val-836524043688"
+              input-d-value="panel:SpeedSync_index-836524043698" output-value-1="panel:Freq_out-836524043685"/>
+  <Calculator id="Mode Map" calculator-uid="Calculator_836524043699" expression="select(a,0,1,2,2,2,3,3,3,4)"
+              input-a-value="panel:Mode_index-836524043700" output-value-1="panel:TrigMode_out-836524043689"/>
+  <Calculator id="Fade Map" calculator-uid="Calculator_836524043701" expression="select(a,0.5,0.5,0.15,0.5,2,0.15,0.5,2,0.5)"
+              input-a-value="panel:Mode_index-836524043700" output-value-1="panel:Fade_out-836524043690"/>
+  <Calculator id="Bidir Amt" calculator-uid="Calculator_836524043702" expression="a*b*0.5"
+              input-a-value="panel:Bidir_val-836524043703" input-b-value="panel:Amount_val-836524043704"
+              output-value-1="panel:BidirAmt_out-836524043705"/>
+  <Calculator id="Max Norm" calculator-uid="Calculator_836524043706" expression="a+c*(b-d)"
+              input-a-value="panel:Start_val-836524043707" input-b-value="panel:Amount_val-836524043704"
+              input-c-value="panel:enable" input-d-value="panel:BidirAmt_out-836524043705"
+              output-value-1="panel:MaxNorm_out-836524043712"/>
+  <Calculator id="Min Norm" calculator-uid="Calculator_836524043709" expression="a-c*b"
+              input-a-value="panel:Start_val-836524043707" input-b-value="panel:BidirAmt_out-836524043705"
+              input-c-value="panel:enable" output-value-1="panel:MinNorm_out-836524043713"/>
+  <Calculator id="Max Denorm" calculator-uid="Calculator_836524043714" expression="a*b+(1-a)*c"
+              input-a-value="panel:MaxNorm_out-836524043712" input-b-value="panel:ParamMax_val-836524043708"
+              input-c-value="panel:ParamMin_val-836524043711" output-value-1="panel:Max_out-836524043687"/>
+  <Calculator id="Min Denorm" calculator-uid="Calculator_836524043715" expression="a*b+(1-a)*c"
+              input-a-value="panel:MinNorm_out-836524043713" input-b-value="panel:ParamMax_val-836524043708"
+              input-c-value="panel:ParamMin_val-836524043711" output-value-1="panel:Min_out-836524043686"/>
+    <PropertyChooser visible="0" include-in-panel-menu="1" id="Speed Mode" target-mode="menu"
+                     definitions="Straight [32 Bars [13] | 16 Bars [14] | 8 Bars [15] | 4 Bars [0] | 3 Bars [1] | 2 Bars [2] | 1 Bar [3] | 1/2 [4] | 1/4 [6] | 1/8 [8] | 1/16 [10] | 1/32 [12] | 1/64 [17]] | Straight &amp; Triplet [32 Bars [13] | 16 Bars [14] | 8 Bars [15] | 4 Bars [0] | 3 Bars [1] | 2 Bars [2] | 1 Bar [3] | 1/2 [4] | 1/2T [5] | 1/4 [6] | 1/4T [7] | 1/8 [8] | 1/8T [9] | 1/16 [10] | 1/16T [11] | 1/32 [12] | 1/32T [16] | 1/64 [17]] | Straight, Triplet &amp; Dotted [32 Bars [13] | 16 Bars [14] | 8 Bars [15] | 4 Bars [0] | 3 Bars [1] | 2 Bars [2] | 1 Bar [3] | 1/2. [18] | 1/2 [4] | 1/4. [19] | 1/2T [5] | 1/4 [6] | 1/8. [20] | 1/4T [7] | 1/8 [8] | 1/16. [21] | 1/8T [9] | 1/16 [10] | 1/32. [22] | 1/16T [11] | 1/32 [12] | 1/32T [16] | 1/64 [17]]"
+                     destination-uid="PropertyControl-839975674434" destination-property="definitions"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ffd5ad7b,64% ffdeb480,100% ffdeb480)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="PARAMETER LFO" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View id="4 Columns" min-width="620" max-width="620">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.2"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter this LFO modulates"/>
+          <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="LFO_836524043682"
+                           destination-property="parameter" raw-value="panel:Param_state-836524043710"
+                           destination-max="panel:ParamMax_val-836524043708" destination-min="panel:ParamMin_val-836524043711" tooltip="Parameter: The synth parameter this LFO modulates"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+          <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                destination-uid="LFO_836524043682" destination-property="parameter"
+                                destination-max="panel:ParamMax_val-836524043708" destination-min="panel:ParamMin_val-836524043711" placeholder="None"
+                                lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                dragger-icon-line-width="1.6" parameter="None" dont-snap-to-pixels="1"
+                                short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter this LFO modulates"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: The parameter's base position the LFO moves from"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start--Start" property-variable="0.5" parameter="macro_knob_2"
+                           presets="0.5,0.5,0.5,0.7,0.5,0,0,0,0,0.5,0.5,0.5,0.5,0.5,0.5,0.5"
+                           target-value="panel:Start_val-836524043707" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: The parameter's base position the LFO moves from"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: How far the LFO moves the parameter"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.25" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth--Depth" property-variable="0.25" parameter="macro_knob_3"
+                           presets="0.5,0.4,0.5,0.3,0.6,1,1,1,1,0.5,0.4,0.7,1,0.5,0.5,0.4"
+                           target-value="panel:Amount_val-836524043704" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: How far the LFO moves the parameter"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="SHAPE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Shape: The LFO waveform"/>
+          <View pos-x="62%" pos-y="29.4118%" pos-width="27" pos-height="16.5"
+                dont-snap-to-pixels="1" display="tabbed" tab-height="0" id="Icons"
+                tab-selected="panel:shape_icons-836524043712">
+            <View display="contents" id="Sine">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="25.08%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="5.56%"
+                    pos-y="11.9%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="11.11%"
+                    pos-y="3.09%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="16.67%"
+                    pos-y="0%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="22.22%"
+                    pos-y="0%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="27.78%"
+                    pos-y="3.09%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="33.33%"
+                    pos-y="11.9%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="38.89%"
+                    pos-y="25.08%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="44.44%"
+                    pos-y="40.63%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="50%"
+                    pos-y="56.17%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="55.56%"
+                    pos-y="69.35%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="61.11%"
+                    pos-y="78.16%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="66.67%"
+                    pos-y="78.16%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="72.22%"
+                    pos-y="69.35%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="77.78%"
+                    pos-y="56.17%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="83.33%"
+                    pos-y="40.63%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Triangle">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="0%" pos-width="33.33%" pos-height="59.38%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="22.22%"
+                    pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="66.67%"
+                    pos-y="40.63%" pos-width="33.33%" pos-height="59.38%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Square">
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="0%"
+                    pos-width="4" pos-y="3.13%" pos-height="93.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="1.85%"
+                    pos-width="53.7%" pos-y="0%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="42.59%"
+                    pos-width="4" pos-y="3.13%" pos-height="93.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="44.44%"
+                    pos-width="53.7%" pos-y="75%" pos-height="4" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Saw Up">
+              <Line line-width="3" direction="angled-up" round-ends="1" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-width="4"
+                    pos-x="87%" pos-y="0%" pos-height="100%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Saw Down">
+              <Line line-width="3" direction="angled-down" round-ends="1" dont-snap-to-pixels="1"
+                    pos-x="3.7037%" pos-y="0%" pos-width="97%" pos-height="100%"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-width="4"
+                    pos-x="0%" pos-y="0%" pos-height="100%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="S+H">
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="1.85%"
+                    pos-width="31.48%" pos-y="6.25%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="20.37%"
+                    pos-width="4" pos-y="9.38%" pos-height="71.88%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="22.22%"
+                    pos-width="33.33%" pos-y="59.38%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="42.59%"
+                    pos-width="4" pos-y="31.25%" pos-height="50%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="44.44%"
+                    pos-width="33.33%" pos-y="28.13%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="64.81%"
+                    pos-width="4" pos-y="31.25%" pos-height="65.63%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="66.67%"
+                    pos-width="31.48%" pos-y="75%" pos-height="4" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Random">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="12.19%" pos-width="28.89%" pos-height="55.31%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="17.78%"
+                    pos-y="12.19%" pos-width="28.89%" pos-height="71.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="35.56%"
+                    pos-y="24.38%" pos-width="28.89%" pos-height="59.38%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="53.33%"
+                    pos-y="24.38%" pos-width="28.89%" pos-height="71.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="71.11%"
+                    pos-y="40.63%" pos-width="28.89%" pos-height="55.31%" dont-snap-to-pixels="1"/>
+            </View>
+          </View>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Shape--Shape" definitions="Sine [0] | Triangle [1] | Square [2] | Saw Up [3] | Saw Down [4] | S&amp;H [5] | Random [6]"
+                           property-variable="0" parameter="macro_select_2" presets="0,0,1,0,1,2,2,3,4,5,6,0,1,0,1,0"
+                           target-value="panel:Wave_val-836524043683" tooltip="Shape: The LFO waveform"
+                           combo-text="00000000" control-value="panel:shape_icons-836524043712"/>
+        </View>
+        <View display="tabbed" tab-height="0" id="Tabbed" tab-selected="panel:Sync_val-836524043688">
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Evaluate input-a-value="panel:LFO_phasor-output-836524043693" expression="select(less_than(a,0.5),0.5,1)"
+                      output-value-1="panel:LFO_led-836524043711"/>
+            <Circle pos-x="44.5%" pos-y="33.3333%" pos-width="15" pos-height="15" padding="4" glow-radius="5" glow-opacity="0.35"
+                    id="LED" opacity-value="panel:LFO_led-836524043711" opacity="0"
+                    dont-snap-to-pixels="1"/>
+            <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="4.86111%" pos-y="33.3333%"
+                  pos-width="40.2778%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Speed: LFO rate, free-running - 0.05 Hz (knob down) to 32 Hz (knob up)"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0.46" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Speed (Free)--Spd Free" property-variable="0.46" parameter="macro_knob_1"
+                             presets="Slow Sweep[0.46],Half Note[0.46],Quarter Pulse[0.46],Tremolo[0.46],Fast Wobble[0.46],Gate 8th[0.46],Narrow Gate[0.46],Ramp Up Bar[0.46],Ramp Down Bar[0.46],Stepped[0.46],Random Walk[0.46],Triplet Throb[0.46],Glacial[0.46],Free Slow[0.46],Free Wobble[0.68],Free Buzz[0.85]"
+                             target-value="panel:SpeedFree_val-836524043697" filmstrip="Blank_IconKnobV3_2_png"
+                             num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Speed: LFO rate, free-running - 0.05 Hz (knob down) to 32 Hz (knob up)"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Evaluate input-a-value="panel:LFO_phasor-output-836524043693" expression="select(less_than(a,0.5),0.5,1)"
+                      output-value-1="panel:LFO_led-836524043711"/>
+            <Circle pos-x="44.5%" pos-y="33.3333%" pos-width="15" pos-height="15" padding="4" glow-radius="5" glow-opacity="0.35"
+                    id="LED" opacity-value="panel:LFO_led-836524043711" opacity="0"
+                    dont-snap-to-pixels="1"/>
+            <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="4.86111%" pos-y="33.3333%"
+                  pos-width="40.2778%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Speed: LFO rate as a note division, synced to host tempo"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="3" lookAndFeel="PopupMenuLookAndFeel"
+                             propertycontrol-uid="PropertyControl-839975674434" id="Speed (Synced)--Spd Sync" definitions="32 Bars [13] | 16 Bars [14] | 8 Bars [15] | 4 Bars [0] | 3 Bars [1] | 2 Bars [2] | 1 Bar [3] | 1/2 [4] | 1/2T [5] | 1/4 [6] | 1/4T [7] | 1/8 [8] | 1/8T [9] | 1/16 [10] | 1/16T [11] | 1/32 [12] | 1/32T [16] | 1/64 [17]"
+                             property-variable="3" parameter="macro_select_1" presets="3,4,6,10,8,8,10,3,3,8,7,5,15,3,6,9"
+                             target-value="panel:SpeedSync_index-836524043698" tooltip="Speed: LFO rate as a note division, synced to host tempo"/>
+          </View>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="SYNC" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Sync: Locks the LFO speed to host tempo (note divisions); off = free-running Hz"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Sync--Sync" property-variable="1" presets="1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0"
+                           normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           target-value="panel:Sync_val-836524043688" tooltip="Sync: Locks the LFO speed to host tempo (note divisions); off = free-running Hz"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="WIDTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Pulse Width: Shapes the triangle and square waveforms - 0.5 is symmetric"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Pulse Width--Width" property-variable="0.5" parameter="macro_knob_4"
+                           presets="0.5,0.5,0.5,0.5,0.5,0.5,0.2,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5"
+                           target-value="panel:PW_val-836524043684" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Pulse Width: Shapes the triangle and square waveforms - 0.5 is symmetric"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="BI-DIRECT" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Bidirectional: When on, the LFO moves both above and below the start position"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Bi-directional--Bi-direct" property-variable="0" parameter="macro_button_1"
+                           presets="1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1" normal-image="Tickbox_Normal_svg"
+                           down-image="Tickbox_Down_svg" target-value="panel:Bidir_val-836524043703"
+                           tooltip="Bidirectional: When on, the LFO moves both above and below the start position"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="TRIGGER" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Mode: How new notes affect the LFO - Restart resets the cycle, Fade In ramps the depth up over the fade time, Attack runs the LFO at full depth then fades it out, Gate runs the LFO only while notes are held"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Mode--Mode" definitions="Off [0] | Restart [1] | Fade In (Fast)--Fade Fast [2] | Fade In (Medium)--Fade Med [3] | Fade In (Slow)--Fade Slow [4] | Attack (Fast)--Atk Fast [5] | Attack (Medium)--Atk Med [6] | Attack (Slow)--Atk Slow [7] | Gate [8]"
+                           property-variable="0" parameter="macro_select_3" presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+                           target-value="panel:Mode_index-836524043700" tooltip="Mode: How new notes affect the LFO - Restart resets the cycle, Fade In ramps the depth up over the fade time, Attack runs the LFO at full depth then fades it out, Gate runs the LFO only while notes are held"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PHASE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Phase: Shifts the LFO's start point within its cycle"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Phase--Phase" property-variable="0" parameter="macro_knob_5"
+                           presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" target-value="panel:Phase_val-836524043691"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Phase: Shifts the LFO's start point within its cycle"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PAUSE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Pause: Freezes the LFO - the parameter holds its current position until unpaused"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Pause--Pause" property-variable="0" parameter="macro_button_2"
+                           presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" normal-image="Tickbox_Normal_svg"
+                           down-image="Tickbox_Down_svg" target-value="panel:Pause_val-836524043695"
+                           tooltip="Pause: Freezes the LFO - the parameter holds its current position until unpaused"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Blank"
+              border-color="" background-color="00000000"/>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.12"/>
+    </View>
+    <InputPort name="Phasor" value="panel:LFO_phasor-output-836524043693"/>
+    <OutputPort name="Param Max" value="panel:ParamMax_val-836524043708"/>
+    <OutputPort name="Param Min" value="panel:ParamMin_val-836524043711"/>
+    <OutputPort name="Start" value="panel:Start_val-836524043707"/>
+    <OutputPort name="Depth" value="panel:Amount_val-836524043704"/>
+    <OutputPort name="Shape" value="panel:Wave_val-836524043683"/>
+    <OutputPort name="Speed (Free)" value="panel:SpeedFree_val-836524043697"/>
+    <OutputPort name="Speed (Synced)" value="panel:SpeedSync_index-836524043698"/>
+    <OutputPort name="Sync" value="panel:Sync_val-836524043688"/>
+    <OutputPort name="Pulse Width" value="panel:PW_val-836524043684"/>
+    <OutputPort name="Bi-directional" value="panel:Bidir_val-836524043703"/>
+    <OutputPort name="Mode" value="panel:Mode_index-836524043700"/>
+    <OutputPort name="Phase" value="panel:Phase_val-836524043691"/>
+    <OutputPort name="Pause" value="panel:Pause_val-836524043695"/>
+  </View>
+  <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents"
+        id="Options Icon">
+    <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+    <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+    <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+  </View>
+  <PropertyChooser pos-x="0%" pos-y="85%" pos-width="40" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                   target-mode="menu" short-labels="1" definitions="Basic--BA[344] |Advanced--AD[500] | Expert--EX[620]"
+                   destination-uid="View_uid-00003" destination-property="max-width"
+                   combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size / number of controls"/>
+</View>

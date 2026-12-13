@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="CC Envelope: Sends an ADSR envelope out as a MIDI CC on each note" padding="6" display="contents" max-width="620" min-width="620"
+      id="CC Envelope" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Rectangle fill-gradient="linear-gradient(0,0% ff866190,64% ff8c6596,100% ff8c6596)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="CC ENVELOPE" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View id="4 Columns">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.14"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="OUTPUT CC" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Output CC: the MIDI CC number this envelope sends out"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Output CC--Output CC" definitions="CC 0 [0] | CC 1 (Modulation Wheel)--CC 1 [1] | CC 2 (Breath)--CC 2 [2] | CC 3 [3] | CC 4 (Foot Pedal)--CC 4 [4] | CC 5 (Portamento Time)--CC 5 [5] | CC 6 [6] | CC 7 (Volume)--CC 7 [7] | CC 8 (Balance)--CC 8 [8] | CC 9 [9] | CC 10 (Pan)--CC 10 [10] | CC 11 (Expression)--CC 11 [11] | CC 12 [12] | CC 13 [13] | CC 14 [14] | CC 15 [15] | CC 16 [16] | CC 17 [17] | CC 18 [18] | CC 19 [19] | CC 20 [20] | CC 21 [21] | CC 22 [22] | CC 23 [23] | CC 24 [24] | CC 25 [25] | CC 26 [26] | CC 27 [27] | CC 28 [28] | CC 29 [29] | CC 30 [30] | CC 31 [31] | CC 32 [32] | CC 33 [33] | CC 34 [34] | CC 35 [35] | CC 36 [36] | CC 37 [37] | CC 38 [38] | CC 39 [39] | CC 40 [40] | CC 41 [41] | CC 42 [42] | CC 43 [43] | CC 44 [44] | CC 45 [45] | CC 46 [46] | CC 47 [47] | CC 48 [48] | CC 49 [49] | CC 50 [50] | CC 51 [51] | CC 52 [52] | CC 53 [53] | CC 54 [54] | CC 55 [55] | CC 56 [56] | CC 57 [57] | CC 58 [58] | CC 59 [59] | CC 60 [60] | CC 61 [61] | CC 62 [62] | CC 63 [63] | CC 64 (Sustain Pedal)--CC 64 [64] | CC 65 (Portamento)--CC 65 [65] | CC 66 (Sostenuto)--CC 66 [66] | CC 67 (Soft Pedal)--CC 67 [67] | CC 68 [68] | CC 69 [69] | CC 70 [70] | CC 71 (Resonance)--CC 71 [71] | CC 72 (Release)--CC 72 [72] | CC 73 (Attack)--CC 73 [73] | CC 74 (Brightness)--CC 74 [74] | CC 75 [75] | CC 76 [76] | CC 77 [77] | CC 78 [78] | CC 79 [79] | CC 80 [80] | CC 81 [81] | CC 82 [82] | CC 83 [83] | CC 84 [84] | CC 85 [85] | CC 86 [86] | CC 87 [87] | CC 88 [88] | CC 89 [89] | CC 90 [90] | CC 91 (Reverb)--CC 91 [91] | CC 92 [92] | CC 93 (Chorus)--CC 93 [93] | CC 94 [94] | CC 95 [95] | CC 96 [96] | CC 97 [97] | CC 98 [98] | CC 99 [99] | CC 100 [100] | CC 101 [101] | CC 102 [102] | CC 103 [103] | CC 104 [104] | CC 105 [105] | CC 106 [106] | CC 107 [107] | CC 108 [108] | CC 109 [109] | CC 110 [110] | CC 111 [111] | CC 112 [112] | CC 113 [113] | CC 114 [114] | CC 115 [115] | CC 116 [116] | CC 117 [117] | CC 118 [118] | CC 119 [119] | CC 120 [120] | CC 121 [121] | CC 122 [122] | CC 123 [123] | CC 124 [124] | CC 125 [125] | CC 126 [126] | CC 127 [127]"
+                           property-variable="1" target-value="panel:OutCC_val-837860718356"
+                           tooltip="Output CC: the MIDI CC number this envelope sends out"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="ATTACK" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Attack: time to ramp from 0 to peak when a note triggers"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Attack--Attack" property-variable="0" parameter="macro_knob_1"
+                           presets="Pluck[0],Snappy[0],Organ[0],Pad[0.5],Swell[0.7],Stab[0],Bloom[0.4],Perc Hit[0],Slow Rise[0.8],Gate[0],Bow[0.6],Drone[0.3],Click[0],Soft Pad[0.55],Pump[0.1],Long Tail[0.05]"
+                           target-value="panel:Attack_val-837860718344" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Attack: time to ramp from 0 to peak when a note triggers"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="1-SHOT" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="One-Shot: off = ADSR, on = AD (ignores note-off; attack-decay then stops)"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="OneShot--OneShot" property-variable="0" presets="1,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0"
+                           normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           target-value="panel:OneShot_val-837860718336" tooltip="One-Shot: off = ADSR, on = AD (ignores note-off; attack-decay then stops)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: base CC value the envelope rises from"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start--Start" property-variable="0" parameter="macro_knob_2"
+                           presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" target-value="panel:Start_val-837860718352"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: base CC value the envelope rises from"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DECAY" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Decay: time to fall from peak down to the sustain level"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.3" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Decay--Decay" property-variable="0.3" parameter="macro_knob_3"
+                           presets="0.3,0.2,0,0.4,0.3,0.25,0.5,0.15,0.2,0,0.3,0.2,0.08,0.45,0.35,0.4"
+                           target-value="panel:Decay_val-837860718346" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Decay: time to fall from peak down to the sustain level"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="CURVE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Curve: off = linear ramps, on = exponential (analog-style)"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Curve--Curve" property-variable="0" presets="1,1,0,0,0,1,1,1,0,0,0,0,1,1,1,0"
+                           normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           target-value="panel:Curve_val-837860718335" tooltip="Curve: off = linear ramps, on = exponential (analog-style)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: modulation depth above Start at the envelope peak"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth--Depth" property-variable="1" parameter="macro_knob_4"
+                           presets="1,1,1,0.8,1,1,0.9,1,1,1,0.9,0.8,1,0.7,1,1" target-value="panel:Amount_val-837860718354"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: modulation depth above Start at the envelope peak"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="SUSTAIN" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Sustain: held level while the note is on (0-1)"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.7" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Sustain--Sustain" property-variable="0.7" parameter="macro_knob_5"
+                           presets="0,0.2,1,0.8,0.9,0,0.75,0,1,1,0.85,0.9,0,0.8,0.4,0.6"
+                           target-value="panel:Sustain_val-837860718333" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Sustain: held level while the note is on (0-1)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="RETRIG" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Retrigger: how a new note behaves while the envelope is still running"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Retrigger--Retrig" definitions="Smooth--Smooth [0] | Reset--Reset [1] | Wait--Wait [2]"
+                           property-variable="0" parameter="macro_select_1" presets="1,0,0,0,0,1,0,1,2,0,0,0,1,0,0,0"
+                           target-value="panel:Retrig_val-837860718337" tooltip="Retrigger: how a new note behaves while the envelope is still running"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="CHANNEL" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Channel: MIDI channel the envelope sends its CC / pitchbend on"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Channel--Channel" definitions="Ch 1 [1] | Ch 2 [2] | Ch 3 [3] | Ch 4 [4] | Ch 5 [5] | Ch 6 [6] | Ch 7 [7] | Ch 8 [8] | Ch 9 [9] | Ch 10 [10] | Ch 11 [11] | Ch 12 [12] | Ch 13 [13] | Ch 14 [14] | Ch 15 [15] | Ch 16 [16]"
+                           property-variable="1" target-value="panel:Chan_val-837860718341"
+                           tooltip="Channel: MIDI channel the envelope sends its CC / pitchbend on"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="RELEASE" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Release: time to fall back to 0 after the note ends"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.3" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Release--Release" property-variable="0.3" parameter="macro_knob_6"
+                           presets="0.2,0.15,0.05,0.6,0.7,0.1,0.5,0.1,0.5,0,0.4,0.8,0.05,0.65,0.25,0.9"
+                           target-value="panel:Release_val-837860718348" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Release: time to fall back to 0 after the note ends"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PB" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Pitchbend: send 14-bit pitch bend instead of CC (turns CC output off while on)"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Pitchbend--Pitchbend" property-variable="0" presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+                           normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           target-value="panel:PB_val-837860718342" tooltip="Pitchbend: send 14-bit pitch bend instead of CC (turns CC output off while on)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.12"/>
+    </View>
+    <OutputPort name="Output CC" value="panel:OutCC_val-837860718356"/>
+    <OutputPort name="Attack" value="panel:Attack_val-837860718344"/>
+    <OutputPort name="OneShot" value="panel:OneShot_val-837860718336"/>
+    <OutputPort name="Start" value="panel:Start_val-837860718352"/>
+    <OutputPort name="Decay" value="panel:Decay_val-837860718346"/>
+    <OutputPort name="Curve" value="panel:Curve_val-837860718335"/>
+    <OutputPort name="Depth" value="panel:Amount_val-837860718354"/>
+    <OutputPort name="Sustain" value="panel:Sustain_val-837860718333"/>
+    <OutputPort name="Retrigger" value="panel:Retrig_val-837860718337"/>
+    <OutputPort name="Channel" value="panel:Chan_val-837860718341"/>
+    <OutputPort name="Release" value="panel:Release_val-837860718348"/>
+    <OutputPort name="Pitchbend" value="panel:PB_val-837860718342"/>
+  </View>
+  <Calculator id="Attack Sec" calculator-uid="Calculator_837860718343" expression="a*a*2"
+              input-a-value="panel:Attack_val-837860718344" output-value-1="panel:AttackSec_out-837860718331"/>
+  <Calculator id="Decay Sec" calculator-uid="Calculator_837860718345" expression="a*a*2"
+              input-a-value="panel:Decay_val-837860718346" output-value-1="panel:DecaySec_out-837860718332"/>
+  <Calculator id="Release Sec" calculator-uid="Calculator_837860718347" expression="a*a*2"
+              input-a-value="panel:Release_val-837860718348" output-value-1="panel:ReleaseSec_out-837860718334"/>
+  <Calculator id="PB Scale" calculator-uid="Calculator_837860718349" expression="select(a,127,16383)"
+              input-a-value="panel:PB_val-837860718342" output-value-1="panel:PBScale_out-837860718350"/>
+  <Calculator id="Min Level" calculator-uid="Calculator_837860718351" expression="clip(a,0,1)*d"
+              input-a-value="panel:Start_val-837860718352" input-d-value="panel:PBScale_out-837860718350"
+              output-value-1="panel:Min_out-837860718338"/>
+  <Calculator id="Max Level" calculator-uid="Calculator_837860718353" expression="clip(a+b,0,1)*d"
+              input-a-value="panel:Start_val-837860718352" input-b-value="panel:Amount_val-837860718354"
+              input-d-value="panel:PBScale_out-837860718350" output-value-1="panel:Max_out-837860718339"/>
+  <Calculator id="CC Gate" calculator-uid="Calculator_837860718355" expression="select(a,b,-1)"
+              input-a-value="panel:PB_val-837860718342" input-b-value="panel:OutCC_val-837860718356"
+              output-value-1="panel:CCNum_out-837860718340"/>
+  <Envelope id="CC Envelope" envelope-uid="ENV_837860718330" position="0"
+            process-band="after_triggers" consume-mode="0" attack="panel:AttackSec_out-837860718331"
+            decay="panel:DecaySec_out-837860718332" sustain="panel:Sustain_val-837860718333"
+            release="panel:ReleaseSec_out-837860718334" curve="panel:Curve_val-837860718335"
+            one-shot="panel:OneShot_val-837860718336" retrigger-mode="panel:Retrig_val-837860718337"
+            min-value="panel:Min_out-837860718338" max-value="panel:Max_out-837860718339"
+            cc-number="panel:CCNum_out-837860718340" midi-channel="panel:Chan_val-837860718341"
+            pitchbend-enable="panel:PB_val-837860718342" enabled="panel:enable"/>
+</View>

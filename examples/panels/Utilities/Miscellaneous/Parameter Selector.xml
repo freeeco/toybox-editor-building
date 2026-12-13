@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Parameter Selector: Puts a parameter into a list box, for non-continuous parameters such as menus"
+      padding="6" display="contents" max-width="144" min-width="144"
+      id="Parameter Selector" tab-height="12" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Rectangle fill-gradient="linear-gradient(0,0% ff686d92,64% ff6c7298,100% ff6c7298)"
+             corner-radius="6" id="Background"/>
+  <ListBox id="Parameter List" listbox-uid="Listbox_839175398194" list-box-model="parameter-list"
+           lookAndFeel="CustomLookAndFeel" row-height="24" font-size="17"
+           padding="6" listbox-background-color="00000000" parameter=""
+           pos-x="0%" pos-y="20%" tooltip="Parameter List: Browse and select a synth parameter to control"
+           pos-height="78.8%"/>
+  <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+        border-color="" background-color="00000000" pos-x="0%" pos-y="0%"
+        pos-width="104.545%" pos-height="31.7568%">
+    <PropertyChooser pos-x="7%" pos-y="23%" pos-width="81%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                     id="Parameter Menu" destination-uid="Listbox_839175398194" destination-property="parameter"
+                     raw-value="panel:Param_state-839175398195" destination-max="panel:ParamMax_val-839175398196"
+                     tooltip="Parameter: The synth parameter this panel controls"
+                     panel-container-id="Utility Strip" dont-snap-to-pixels="0" short-labels="1"
+                     justification="centred" font="NunitoBlack_ttf" upper-case-label="1"/>
+  </View>
+</View>

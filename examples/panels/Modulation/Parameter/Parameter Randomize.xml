@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Parameter Randomize: Sets a fresh random value on a parameter or control on each note" padding="6" display="contents" max-width="200" min-width="340"
+        id="Randomize Parameter" view-uid="View_uid-837297517508" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <LFO id="LFO" lfo-uid="LFO_837297517509" position="0" process-band="after_triggers"
+         waveform="sample-and-hold" trigger-mode="1" frequency="0.0000001" refresh-hz="400"
+         input-low-note="0" input-high-note="127" consume-mode="0" min-value="panel:Min_out-837297517510"
+         max-value="panel:Max_out-837297517511" enabled="panel:enable"/>
+    <Calculator id="Bidir Amt" calculator-uid="Calculator_837297517512" expression="a*b"
+                input-a-value="panel:Bidir_val-837297517513" input-b-value="panel:Amount_val-837297517514"
+                output-value-1="panel:BidirAmt_out-837297517515"/>
+    <Calculator id="Max Norm" calculator-uid="Calculator_837297517516" expression="clip(a+c*b,0,1)"
+                input-a-value="panel:Start_val-837297517517" input-b-value="panel:Amount_val-837297517514"
+                input-c-value="panel:enable" output-value-1="panel:MaxNorm_out-837297517518"/>
+    <Calculator id="Min Norm" calculator-uid="Calculator_837297517519" expression="clip(a-c*b,0,1)"
+                input-a-value="panel:Start_val-837297517517" input-b-value="panel:BidirAmt_out-837297517515"
+                input-c-value="panel:enable" output-value-1="panel:MinNorm_out-837297517520"/>
+    <Calculator id="Max Denorm" calculator-uid="Calculator_837297517521" expression="a*b+(1-a)*c"
+                input-a-value="panel:MaxNorm_out-837297517518" input-b-value="panel:ParamMax_val-837297517522"
+                input-c-value="panel:ParamMin_val-837297517523" output-value-1="panel:Max_out-837297517511"/>
+    <Calculator id="Min Denorm" calculator-uid="Calculator_837297517524" expression="a*b+(1-a)*c"
+                input-a-value="panel:MinNorm_out-837297517520" input-b-value="panel:ParamMax_val-837297517522"
+                input-c-value="panel:ParamMin_val-837297517523" output-value-1="panel:Min_out-837297517510"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff5a3a46,64% ff5e3c49,100% ff5e3c49)"
+               corner-radius="6" id="Background"/>
+    <View flex-direction="column" id="Panel">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="0.31">
+        <Text id="Label" text="RANDOMIZE PARAM" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View id="2 Columns" min-width="360" max-width="360">
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.14"/>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                  pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                  font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter randomised on each note"/>
+            <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                             lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="LFO_837297517509"
+                             destination-property="parameter" raw-value="panel:Param_state-837297517525"
+                             destination-max="panel:ParamMax_val-837297517522" destination-min="panel:ParamMin_val-837297517523"
+                             tooltip="Parameter: The synth parameter randomised on each note"
+                             panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+            <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                  destination-uid="LFO_837297517509" destination-property="parameter"
+                                  destination-max="panel:ParamMax_val-837297517522" destination-min="panel:ParamMin_val-837297517523"
+                                  placeholder="None" lookAndFeel="PopupMenuLookAndFeel" label-text="00000000"
+                                  dragger-icon="71FFFFFF" dragger-icon-line-width="1.6" parameter="t1_pitch"
+                                  dont-snap-to-pixels="1" short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter is randomised on each note"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Start: The base value the random range sits on"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Start--Start" property-variable="0" target-value="panel:Start_val-837297517517"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Start: The base value the random range sits on" parameter="macro_knob_1"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Depth: How wide a range the random values span"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Depth--Depth" property-variable="1" target-value="panel:Amount_val-837297517514"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Depth: How wide a range the random values span" parameter="macro_knob_2"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="BI-DIRECT" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Bidirectional: When on, random values spread both above and below the start value"/>
+            <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                             control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Bi-directional--Bi-direct" property-variable="0" normal-image="Tickbox_Normal_svg"
+                             down-image="Tickbox_Down_svg" target-value="panel:Bidir_val-837297517513"
+                             tooltip="Bidirectional: When on, random values spread both above and below the start value"
+                             parameter="macro_button_1"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Blank"
+                border-color="" background-color="00000000"/>
+          <View margin="0" padding="0" border="0" display="contents" id="Blank"
+                border-color="" background-color="00000000"/>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.12"/>
+      </View>
+      <OutputPort name="Param Max" value="panel:ParamMax_val-837297517522"/>
+      <OutputPort name="Param Min" value="panel:ParamMin_val-837297517523"/>
+      <OutputPort name="Start" value="panel:Start_val-837297517517"/>
+      <OutputPort name="Depth" value="panel:Amount_val-837297517514"/>
+      <OutputPort name="Bi-directional" value="panel:Bidir_val-837297517513"/>
+    </View>
+    <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents"
+          id="Options Icon">
+      <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+      <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+              fill="75FFFFFF"/>
+      <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+              fill="75FFFFFF"/>
+    </View>
+    <PropertyChooser pos-x="0%" pos-y="85%" pos-width="40" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                     target-mode="menu" short-labels="1" definitions="Basic--BA[200] | Advanced--AD[347]"
+                     destination-uid="View_uid-837297517508" destination-property="max-width"
+                     combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size / number of controls"
+                     max-width="200"/>
+  </View>
+</_multiCopy>

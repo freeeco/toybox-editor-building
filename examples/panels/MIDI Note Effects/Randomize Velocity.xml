@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Randomize Velocity: Randomly offsets each incoming MIDI note's velocity by an adjustable amount" padding="6" display="contents" max-width="200" min-width="200"
+      id="Randomize Velocity" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Calculator calculator-uid="Calculator_836557916579" position="1" process-band="after_triggers"
+              id="Randomize Velocity Filter" enable-midi="1" midi-filter="note"
+              destination="vel" expression="clip(select(b,vel,mix(a*a,vel,previous_output))+(random*2-1)*a*a*select(b,127,40),1,127)"
+              input-a-value="panel:Depth_val-836557916580" input-b-value="panel:Drift_val-836557916581"
+              enabled="panel:enable"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ff596367,64% ff5d676b,100% ff5d676b)"
+             corner-radius="6" id="Background"/>
+  <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+        flex-direction="column">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="1">
+      <Text id="Label" text="RANDOM VELOCITY" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="Depth: how far each note's velocity is randomly varied. 0 = off, 1 = full range."/>
+      <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                       control-type="slider" default="0.2" lookAndFeel="PopupMenuLookAndFeel"
+                       id="Depth--Depth" property-variable="0.2" target-value="panel:Depth_val-836557916580"
+                       filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                       slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                       tooltip="Depth: how far each note's velocity is randomly varied. 0 = off, 1 = full range."
+                       parameter="macro_knob_1"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="DRIFT" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="Drift: when on, velocity wanders smoothly note-to-note instead of jumping independently each note."/>
+      <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                       control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                       id="Drift--Drift" property-variable="0" normal-image="Tickbox_Normal_svg"
+                       down-image="Tickbox_Down_svg" target-value="panel:Drift_val-836557916581"
+                       tooltip="Drift: when on, velocity wanders smoothly note-to-note instead of jumping independently each note."
+                       parameter="macro_button_1"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Blank"
+          border-color="" background-color="00000000"/>
+    <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+          border-color="" background-color="00000000" flex-grow="0.15"
+          pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    <OutputPort name="Depth" value="panel:Depth_val-836557916580"/>
+    <OutputPort name="Drift" value="panel:Drift_val-836557916581"/>
+  </View>
+</View>

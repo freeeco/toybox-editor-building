@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094233" id="CC To Command"
+               trigger-trigger="Flip Envelope"
+               trigger-enabled-value="panel:Enable-0_output-value-1-835220000010"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-0_output-value-1-835220000010"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094234" id="CC To Command"
+               trigger-trigger="Reverse Envelope"
+               trigger-enabled-value="panel:Enable-1_output-value-1-835220000011"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-1_output-value-1-835220000011"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094235" id="CC To Command"
+               trigger-trigger="Randomize All Full"
+               trigger-enabled-value="panel:Enable-2_output-value-1-835220000012"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-2_output-value-1-835220000012"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094236" id="CC To Command"
+               trigger-trigger="Randomize All Subtle"
+               trigger-enabled-value="panel:Enable-3_output-value-1-835220000013"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-3_output-value-1-835220000013"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094237" id="CC To Command"
+               trigger-trigger="Randomize Envelopes Full"
+               trigger-enabled-value="panel:Enable-4_output-value-1-835220000014"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-4_output-value-1-835220000014"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094238" id="CC To Command"
+               trigger-trigger="Randomize Envelopes Subtle"
+               trigger-enabled-value="panel:Enable-5_output-value-1-835220000015"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-5_output-value-1-835220000015"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094239" id="CC To Command"
+               trigger-trigger="Undo"
+               trigger-enabled-value="panel:Enable-6_output-value-1-835220000016"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-6_output-value-1-835220000016"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094240" id="CC To Command"
+               trigger-trigger="Redo"
+               trigger-enabled-value="panel:Enable-7_output-value-1-835220000017"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-7_output-value-1-835220000017"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094241" id="CC To Command"
+               trigger-trigger="Next Preset"
+               trigger-enabled-value="panel:Enable-8_output-value-1-835220000018"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-8_output-value-1-835220000018"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094242" id="CC To Command"
+               trigger-trigger="Previous Preset"
+               trigger-enabled-value="panel:Enable-9_output-value-1-835220000019"
+               cc-to-select-cc-number-value="panel:CCNum_val-835220000002"
+               cc-to-select-trigger-mode-value="3"
+               cc-to-select-enable-value="panel:Enable-9_output-value-1-835220000019"
+               midi-channel-value="panel:CCChan_val-835220000003"
+               consume-mode-value="0"/>
+  <View tooltip="CC To Command: Fires a chosen command from an incoming MIDI CC" padding="6" display="contents" max-width="200" min-width="200" id="CC To Command" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Enable 0" calculator-uid="Calculator_835220000030"
+                expression="and(equal_to(a,0),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-0_output-value-1-835220000010"/>
+    <Calculator id="Enable 1" calculator-uid="Calculator_835220000031"
+                expression="and(equal_to(a,1),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-1_output-value-1-835220000011"/>
+    <Calculator id="Enable 2" calculator-uid="Calculator_835220000032"
+                expression="and(equal_to(a,2),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-2_output-value-1-835220000012"/>
+    <Calculator id="Enable 3" calculator-uid="Calculator_835220000033"
+                expression="and(equal_to(a,3),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-3_output-value-1-835220000013"/>
+    <Calculator id="Enable 4" calculator-uid="Calculator_835220000034"
+                expression="and(equal_to(a,4),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-4_output-value-1-835220000014"/>
+    <Calculator id="Enable 5" calculator-uid="Calculator_835220000035"
+                expression="and(equal_to(a,5),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-5_output-value-1-835220000015"/>
+    <Calculator id="Enable 6" calculator-uid="Calculator_835220000036"
+                expression="and(equal_to(a,6),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-6_output-value-1-835220000016"/>
+    <Calculator id="Enable 7" calculator-uid="Calculator_835220000037"
+                expression="and(equal_to(a,7),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-7_output-value-1-835220000017"/>
+    <Calculator id="Enable 8" calculator-uid="Calculator_835220000038"
+                expression="and(equal_to(a,8),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-8_output-value-1-835220000018"/>
+    <Calculator id="Enable 9" calculator-uid="Calculator_835220000039"
+                expression="and(equal_to(a,9),b)"
+                input-a-value="panel:Command-Menu_target-value-835220000004" input-b-value="panel:enable"
+                output-value-1="panel:Enable-9_output-value-1-835220000019"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% fff68284,64% fff98d92,100% fff98d92)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="CC COMMAND" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+              lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+              pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="CC NUMBER" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55" tooltip="CC Number: Incoming MIDI CC; crossing above 63 fires the command"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="CC Number--CC" definitions="CC 0 [0] | CC 1 (Modulation Wheel)--CC 1 [1] | CC 2 (Breath)--CC 2 [2] | CC 3 [3] | CC 4 (Foot Pedal)--CC 4 [4] | CC 5 (Portamento Time)--CC 5 [5] | CC 6 [6] | CC 7 (Volume)--CC 7 [7] | CC 8 (Balance)--CC 8 [8] | CC 9 [9] | CC 10 (Pan)--CC 10 [10] | CC 11 (Expression)--CC 11 [11] | CC 12 [12] | CC 13 [13] | CC 14 [14] | CC 15 [15] | CC 16 [16] | CC 17 [17] | CC 18 [18] | CC 19 [19] | CC 20 [20] | CC 21 [21] | CC 22 [22] | CC 23 [23] | CC 24 [24] | CC 25 [25] | CC 26 [26] | CC 27 [27] | CC 28 [28] | CC 29 [29] | CC 30 [30] | CC 31 [31] | CC 32 [32] | CC 33 [33] | CC 34 [34] | CC 35 [35] | CC 36 [36] | CC 37 [37] | CC 38 [38] | CC 39 [39] | CC 40 [40] | CC 41 [41] | CC 42 [42] | CC 43 [43] | CC 44 [44] | CC 45 [45] | CC 46 [46] | CC 47 [47] | CC 48 [48] | CC 49 [49] | CC 50 [50] | CC 51 [51] | CC 52 [52] | CC 53 [53] | CC 54 [54] | CC 55 [55] | CC 56 [56] | CC 57 [57] | CC 58 [58] | CC 59 [59] | CC 60 [60] | CC 61 [61] | CC 62 [62] | CC 63 [63] | CC 64 (Sustain Pedal)--CC 64 [64] | CC 65 (Portamento)--CC 65 [65] | CC 66 (Sostenuto)--CC 66 [66] | CC 67 (Soft Pedal)--CC 67 [67] | CC 68 [68] | CC 69 [69] | CC 70 [70] | CC 71 (Resonance)--CC 71 [71] | CC 72 (Release)--CC 72 [72] | CC 73 (Attack)--CC 73 [73] | CC 74 (Brightness)--CC 74 [74] | CC 75 [75] | CC 76 [76] | CC 77 [77] | CC 78 [78] | CC 79 [79] | CC 80 [80] | CC 81 [81] | CC 82 [82] | CC 83 [83] | CC 84 [84] | CC 85 [85] | CC 86 [86] | CC 87 [87] | CC 88 [88] | CC 89 [89] | CC 90 [90] | CC 91 (Reverb)--CC 91 [91] | CC 92 [92] | CC 93 (Chorus)--CC 93 [93] | CC 94 [94] | CC 95 [95] | CC 96 [96] | CC 97 [97] | CC 98 [98] | CC 99 [99] | CC 100 [100] | CC 101 [101] | CC 102 [102] | CC 103 [103] | CC 104 [104] | CC 105 [105] | CC 106 [106] | CC 107 [107] | CC 108 [108] | CC 109 [109] | CC 110 [110] | CC 111 [111] | CC 112 [112] | CC 113 [113] | CC 114 [114] | CC 115 [115] | CC 116 [116] | CC 117 [117] | CC 118 [118] | CC 119 [119] | CC 120 [120] | CC 121 [121] | CC 122 [122] | CC 123 [123] | CC 124 [124] | CC 125 [125] | CC 126 [126] | CC 127 [127]"
+                         property-variable="1" target-value="panel:CCNum_val-835220000002" tooltip="CC Number: Incoming MIDI CC; crossing above 63 fires the command"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="CHANNEL" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55" tooltip="Channel: Which MIDI channel to listen on - Omni listens on all"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Channel--Channel" definitions="Omni [0] | Ch 1 [1] | Ch 2 [2] | Ch 3 [3] | Ch 4 [4] | Ch 5 [5] | Ch 6 [6] | Ch 7 [7] | Ch 8 [8] | Ch 9 [9] | Ch 10 [10] | Ch 11 [11] | Ch 12 [12] | Ch 13 [13] | Ch 14 [14] | Ch 15 [15] | Ch 16 [16]"
+                         property-variable="0" target-value="panel:CCChan_val-835220000003" tooltip="Channel: Which MIDI channel to listen on - Omni listens on all"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="COMMAND" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55" tooltip="Command: The Thump One action fired when the CC crosses above 63"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="99" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Command--Command" definitions="None [99] | Flip Envelope--Flip Env [0] | Reverse Envelope--Reverse Env [1] | Randomize All Full--Rnd All Full [2] | Randomize All Subtle--Rnd All 3% [3] | Randomize Envelopes Full--Rnd Env Full [4] | Randomize Envelopes Subtle--Rnd Env 3% [5] | Undo [6] | Redo [7] | Next Preset [8] | Previous Preset--Prev Preset [9]"
+                         property-variable="99" target-value="panel:Command-Menu_target-value-835220000004" tooltip="Command: The Thump One action fired when the CC crosses above 63"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="CC Number" value="panel:CCNum_val-835220000002"/>
+      <OutputPort name="Channel" value="panel:CCChan_val-835220000003"/>
+      <OutputPort name="Command" value="panel:Command-Menu_target-value-835220000004"/>
+    </View>
+  </View>
+</_multiCopy>

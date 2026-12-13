@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Splitter: Splits the MIDI into five parallel chains, A to E, each processed separately" padding="6" display="contents" max-width="40" min-width="40"
+      id="Splitter" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Calculator id="Splitter A" calculator-uid="Calculator_837993806226" enable-midi="1" position="0" process-band="after_triggers" consume-mode="3" expression="dont_output" output-buffer-uid="Routing_start-a" enabled="panel:enable"/>
+  <Calculator id="Splitter B" calculator-uid="Calculator_837993806227" enable-midi="1" position="1" process-band="after_triggers" consume-mode="3" expression="dont_output" output-buffer-uid="Routing_start-b" enabled="panel:enable"/>
+  <Calculator id="Splitter C" calculator-uid="Calculator_837993806228" enable-midi="1" position="2" process-band="after_triggers" consume-mode="3" expression="dont_output" output-buffer-uid="Routing_start-c" enabled="panel:enable"/>
+  <Calculator id="Splitter D" calculator-uid="Calculator_837993806229" enable-midi="1" position="3" process-band="after_triggers" consume-mode="3" expression="dont_output" output-buffer-uid="Routing_start-d" enabled="panel:enable"/>
+  <Calculator id="Splitter E" calculator-uid="Calculator_837993806230" enable-midi="1" position="4" process-band="after_triggers" consume-mode="3" expression="dont_output" output-buffer-uid="Routing_start-e" enabled="panel:enable"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ff2b2b2b,64% ff363636,100% ff363636)"
+             corner-radius="6" id="Background A" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"/>
+  <Rectangle id="Background B" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"
+             pos-height="25%" pos-y="25%" fill="FF515151"/>
+  <Rectangle id="Background D" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"
+             pos-height="50%" pos-y="50%" fill="FFBABABA" corner-radius="6"/>
+  <Rectangle id="Background C" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"
+             pos-height="25%" pos-y="50%" fill="FF7E7E7E"/>
+  <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+        flex-direction="column" pass-mouse-clicks="1">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="1">
+      <Text id="Label" text="&#9654;" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="14" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="34%" opacity="1" font-size="12.0"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+          border-color="" background-color="00000000"/>
+    <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+          border-color="" background-color="00000000"/>
+    <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+          border-color="" background-color="00000000"/>
+    <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+          border-color="" background-color="00000000" flex-grow="0.15"
+          pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+  </View>
+</View>

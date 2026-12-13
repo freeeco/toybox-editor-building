@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Round Robin Splitter: Routes each note to the next chain in turn (A, B, C...), cycling through the number of chains set by Steps"
+        padding="6" display="contents" max-width="140" min-width="140"
+        id="Round Robin Splitter" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Round Robin A" calculator-uid="Calculator_838975348544" position="0"
+                process-band="after_triggers" enable-midi="1" midi-filter="note"
+                destination="vel" expression="select(equal_to(modulo(count(b, equal_to(note, c)), b), 0), 0, vel) - 200 * equal_to(note, c)"
+                input-b-value="panel:Steps_val-838975348545" input-c-value="panel:Reset_val-838975348546"
+                output-buffer-uid="Routing_start-a" enabled="panel:enable"/>
+    <Calculator id="Round Robin B" calculator-uid="Calculator_838975348547" position="1"
+                process-band="after_triggers" enable-midi="1" midi-filter="note"
+                destination="vel" expression="select(equal_to(modulo(count(b, equal_to(note, c)), b), 1), 0, vel) - 200 * equal_to(note, c)"
+                input-b-value="panel:Steps_val-838975348545" input-c-value="panel:Reset_val-838975348546"
+                output-buffer-uid="Routing_start-b" enabled="panel:enable"/>
+    <Calculator id="Round Robin C" calculator-uid="Calculator_838975348548" position="2"
+                process-band="after_triggers" enable-midi="1" midi-filter="note"
+                destination="vel" expression="select(equal_to(modulo(count(b, equal_to(note, c)), b), 2), 0, vel) - 200 * equal_to(note, c)"
+                input-b-value="panel:Steps_val-838975348545" input-c-value="panel:Reset_val-838975348546"
+                output-buffer-uid="Routing_start-c" enabled="panel:enable"/>
+    <Calculator id="Round Robin D" calculator-uid="Calculator_838975348549" position="3"
+                process-band="after_triggers" enable-midi="1" midi-filter="note"
+                destination="vel" expression="select(equal_to(modulo(count(b, equal_to(note, c)), b), 3), 0, vel) - 200 * equal_to(note, c)"
+                input-b-value="panel:Steps_val-838975348545" input-c-value="panel:Reset_val-838975348546"
+                output-buffer-uid="Routing_start-d" enabled="panel:enable"/>
+    <Calculator id="Round Robin E" calculator-uid="Calculator_838975348550" position="4"
+                process-band="after_triggers" enable-midi="1" midi-filter="note"
+                destination="vel" expression="select(equal_to(modulo(count(b, equal_to(note, c)), b), 4), 0, vel) - 200 * equal_to(note, c)"
+                input-b-value="panel:Steps_val-838975348545" input-c-value="panel:Reset_val-838975348546"
+                output-buffer-uid="Routing_start-e" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff2b2b2b,64% ff363636,100% ff363636)"
+               corner-radius="6" id="Background A" tooltip="Use this panel to route each incoming note to the next routing chain in turn, cycling from A through the number of chains set by Steps. CCs and pitchbend are copied to every chain. Overlapping re-presses of the same key follow the newest press's chain."/>
+    <Rectangle id="Background B" tooltip="Use this panel to route each incoming note to the next routing chain in turn, cycling from A through the number of chains set by Steps. CCs and pitchbend are copied to every chain. Overlapping re-presses of the same key follow the newest press's chain."
+               pos-height="25%" pos-y="25%" fill="FF515151"/>
+    <Rectangle id="Background D" tooltip="Use this panel to route each incoming note to the next routing chain in turn, cycling from A through the number of chains set by Steps. CCs and pitchbend are copied to every chain. Overlapping re-presses of the same key follow the newest press's chain."
+               pos-height="50%" pos-y="50%" fill="FFBABABA" corner-radius="6"/>
+    <Rectangle id="Background C" tooltip="Use this panel to route each incoming note to the next routing chain in turn, cycling from A through the number of chains set by Steps. CCs and pitchbend are copied to every chain. Overlapping re-presses of the same key follow the newest press's chain."
+               pos-height="25%" pos-y="50%" fill="FF7E7E7E"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="ROUND ROBIN" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="STEPS" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Steps: How many chains the notes cycle through, from chain A up to chain E"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="2" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Steps--Steps" definitions="2 [2] | 3 [3] | 4 [4] | 5 [5]"
+                         property-variable="2" target-value="panel:Steps_val-838975348545"
+                         tooltip="Steps: How many chains the notes cycle through, from chain A up to chain E"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="RESET" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Reset Note: playing this note (silent) resets the cycle so the next note goes to chain A; Off disables the reset key"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="-1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Reset Note--Rst Note" definitions="Off [-1] | C-2 (0) [0] | C#-2 (1) [1] | D-2 (2) [2] | D#-2 (3) [3] | E-2 (4) [4] | F-2 (5) [5] | F#-2 (6) [6] | G-2 (7) [7] | G#-2 (8) [8] | A-2 (9) [9] | A#-2 (10) [10] | B-2 (11) [11] | C-1 (12) [12] | C#-1 (13) [13] | D-1 (14) [14] | D#-1 (15) [15] | E-1 (16) [16] | F-1 (17) [17] | F#-1 (18) [18] | G-1 (19) [19] | G#-1 (20) [20] | A-1 (21) [21] | A#-1 (22) [22] | B-1 (23) [23] | C0 (24) [24] | C#0 (25) [25] | D0 (26) [26] | D#0 (27) [27] | E0 (28) [28] | F0 (29) [29] | F#0 (30) [30] | G0 (31) [31] | G#0 (32) [32] | A0 (33) [33] | A#0 (34) [34] | B0 (35) [35] | C1 (36) [36] | C#1 (37) [37] | D1 (38) [38] | D#1 (39) [39] | E1 (40) [40] | F1 (41) [41] | F#1 (42) [42] | G1 (43) [43] | G#1 (44) [44] | A1 (45) [45] | A#1 (46) [46] | B1 (47) [47] | C2 (48) [48] | C#2 (49) [49] | D2 (50) [50] | D#2 (51) [51] | E2 (52) [52] | F2 (53) [53] | F#2 (54) [54] | G2 (55) [55] | G#2 (56) [56] | A2 (57) [57] | A#2 (58) [58] | B2 (59) [59] | C3 (60) [60] | C#3 (61) [61] | D3 (62) [62] | D#3 (63) [63] | E3 (64) [64] | F3 (65) [65] | F#3 (66) [66] | G3 (67) [67] | G#3 (68) [68] | A3 (69) [69] | A#3 (70) [70] | B3 (71) [71] | C4 (72) [72] | C#4 (73) [73] | D4 (74) [74] | D#4 (75) [75] | E4 (76) [76] | F4 (77) [77] | F#4 (78) [78] | G4 (79) [79] | G#4 (80) [80] | A4 (81) [81] | A#4 (82) [82] | B4 (83) [83] | C5 (84) [84] | C#5 (85) [85] | D5 (86) [86] | D#5 (87) [87] | E5 (88) [88] | F5 (89) [89] | F#5 (90) [90] | G5 (91) [91] | G#5 (92) [92] | A5 (93) [93] | A#5 (94) [94] | B5 (95) [95] | C6 (96) [96] | C#6 (97) [97] | D6 (98) [98] | D#6 (99) [99] | E6 (100) [100] | F6 (101) [101] | F#6 (102) [102] | G6 (103) [103] | G#6 (104) [104] | A6 (105) [105] | A#6 (106) [106] | B6 (107) [107] | C7 (108) [108] | C#7 (109) [109] | D7 (110) [110] | D#7 (111) [111] | E7 (112) [112] | F7 (113) [113] | F#7 (114) [114] | G7 (115) [115] | G#7 (116) [116] | A7 (117) [117] | A#7 (118) [118] | B7 (119) [119] | C8 (120) [120] | C#8 (121) [121] | D8 (122) [122] | D#8 (123) [123] | E8 (124) [124] | F8 (125) [125] | F#8 (126) [126] | G8 (127) [127]"
+                         property-variable="-1" target-value="panel:Reset_val-838975348546"
+                         tooltip="Reset Note: playing this note (silent) resets the cycle so the next note goes to chain A; Off disables the reset key"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Steps" value="panel:Steps_val-838975348545"/>
+      <OutputPort name="Reset Note" value="panel:Reset_val-838975348546"/>
+    </View>
+  </View>
+  <View tooltip="Start A: Starts chain A - panels after it affect only chain A"
+        padding="6" display="contents" max-width="40" min-width="40"
+        id="Start A" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Start A" calculator-uid="Calculator_838975212398" enable-midi="1"
+                position="5" process-band="after_triggers" consume-mode="3" expression="dont_output"
+                input-buffer-uid="Routing_start-a" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff2b2b2b,64% ff363636,100% ff363636)"
+               corner-radius="6" id="Background A" tooltip="Use this panel to define the start of MIDI stream A"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9654;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="14" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="34%" opacity="1" font-size="12.0"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="End A: Ends chain A, ready for Combine" padding="6"
+        display="contents" max-width="40" min-width="40" id="End A" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="End A" calculator-uid="Calculator_838975216178" enable-midi="1"
+                position="6" process-band="after_triggers" consume-mode="3" expression="dont_output"
+                output-buffer-uid="Routing_end-a" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff2b2b2b,64% ff363636,100% ff363636)"
+               corner-radius="6" id="Background A" tooltip="Use this panel to define the end of MIDI stream A"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9664;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7.14286%" pos-width="85.7143%"
+              pos-height="17" lookAndFeel="CustomLookAndFeel" justification="centred"
+              pos-y="30%" opacity="1" font-size="12.0" font="NunitoBlack_ttf"
+              dont-snap-to-pixels="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="Start B: Starts chain B - panels after it affect only chain B"
+        padding="6" display="contents" max-width="40" min-width="40"
+        id="Start B" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Start B" calculator-uid="Calculator_838975219665" enable-midi="1"
+                position="7" process-band="after_triggers" consume-mode="3" expression="dont_output"
+                input-buffer-uid="Routing_start-b" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff474747,64% ff515151,100% ff515151)"
+               corner-radius="6" id="Background B" tooltip="Use this panel to define the start of MIDI stream B"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9654;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="14" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="34%" opacity="1" font-size="12.0"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="End B: Ends chain B, ready for Combine" padding="6"
+        display="contents" max-width="40" min-width="40" id="End B" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="End B" calculator-uid="Calculator_838975223355" enable-midi="1"
+                position="8" process-band="after_triggers" consume-mode="3" expression="dont_output"
+                output-buffer-uid="Routing_end-b" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff474747,64% ff515151,100% ff515151)"
+               corner-radius="6" id="Background B" tooltip="Use this panel to define the end of MIDI stream B"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9664;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7.14286%" pos-width="85.7143%"
+              pos-height="17" lookAndFeel="CustomLookAndFeel" justification="centred"
+              pos-y="30%" opacity="1" font-size="12.0" font="NunitoBlack_ttf"
+              dont-snap-to-pixels="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="Start C: Starts chain C - panels after it affect only chain C"
+        padding="6" display="contents" max-width="40" min-width="40"
+        id="Start C" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Start C" calculator-uid="Calculator_838975228456" enable-midi="1"
+                position="9" process-band="after_triggers" consume-mode="3" expression="dont_output"
+                input-buffer-uid="Routing_start-c" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff767676,64% ff7e7e7e,100% ff7e7e7e)"
+               corner-radius="6" id="Background C" tooltip="Use this panel to define the start of MIDI stream C"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9654;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="14" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="34%" opacity="1" font-size="12.0"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="End C: Ends chain C, ready for Combine" padding="6"
+        display="contents" max-width="40" min-width="40" id="End C" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="End C" calculator-uid="Calculator_838975236530" enable-midi="1"
+                position="10" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" output-buffer-uid="Routing_end-c" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff767676,64% ff7e7e7e,100% ff7e7e7e)"
+               corner-radius="6" id="Background C" tooltip="Use this panel to define the end of MIDI stream C"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9664;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7.14286%" pos-width="85.7143%"
+              pos-height="17" lookAndFeel="CustomLookAndFeel" justification="centred"
+              pos-y="30%" opacity="1" font-size="12.0" font="NunitoBlack_ttf"
+              dont-snap-to-pixels="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="Start D: Starts chain D - panels after it affect only chain D"
+        padding="6" display="contents" max-width="40" min-width="40"
+        id="Start D" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Start D" calculator-uid="Calculator_838975243111" enable-midi="1"
+                position="11" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" input-buffer-uid="Routing_start-d" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffa2a2a2,64% ffbababa,100% ffbababa)"
+               corner-radius="6" id="Background D" tooltip="Use this panel to define the start of MIDI stream D"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9654;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="14" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="34%" opacity="1" font-size="12.0"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="End D: Ends chain D, ready for Combine" padding="6"
+        display="contents" max-width="40" min-width="40" id="End D" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="End D" calculator-uid="Calculator_838975247061" enable-midi="1"
+                position="12" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" output-buffer-uid="Routing_end-d" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffa2a2a2,64% ffbababa,100% ffbababa)"
+               corner-radius="6" id="Background D" tooltip="Use this panel to define the end of MIDI stream D"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9664;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7.14286%" pos-width="85.7143%"
+              pos-height="17" lookAndFeel="CustomLookAndFeel" justification="centred"
+              pos-y="30%" opacity="1" font-size="12.0" font="NunitoBlack_ttf"
+              dont-snap-to-pixels="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+  <View tooltip="Combine: Merges the parallel chains, A to E, back into one"
+        padding="6" display="contents" max-width="40" min-width="40"
+        id="Combine" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Combine A" calculator-uid="Calculator_838975256786" enable-midi="1"
+                position="13" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" input-buffer-uid="Routing_end-a" merge-midi-output="0"
+                enabled="panel:enable"/>
+    <Calculator id="Combine B" calculator-uid="Calculator_838975256787" enable-midi="1"
+                position="14" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" input-buffer-uid="Routing_end-b" merge-midi-output="1"
+                enabled="panel:enable"/>
+    <Calculator id="Combine C" calculator-uid="Calculator_838975256788" enable-midi="1"
+                position="15" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" input-buffer-uid="Routing_end-c" merge-midi-output="1"
+                enabled="panel:enable"/>
+    <Calculator id="Combine D" calculator-uid="Calculator_838975256789" enable-midi="1"
+                position="16" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" input-buffer-uid="Routing_end-d" merge-midi-output="1"
+                enabled="panel:enable"/>
+    <Calculator id="Combine E" calculator-uid="Calculator_838975256790" enable-midi="1"
+                position="17" process-band="after_triggers" consume-mode="3"
+                expression="dont_output" input-buffer-uid="Routing_end-e" merge-midi-output="1"
+                enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff2b2b2b,64% ff363636,100% ff363636)"
+               corner-radius="6" id="Background A" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"/>
+    <Rectangle id="Background B" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"
+               pos-height="25%" pos-y="25%" fill="FF515151"/>
+    <Rectangle id="Background D" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"
+               pos-height="50%" pos-y="50%" fill="FFBABABA" corner-radius="6"/>
+    <Rectangle id="Background C" tooltip="Use this panel to split the MIDI signal into 4 separate MIDI streams: A,B,C and D"
+               pos-height="25%" pos-y="50%" fill="FF7E7E7E"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="&#9664;" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7.14286%" pos-width="85.7143%"
+              pos-height="17" lookAndFeel="CustomLookAndFeel" justification="centred"
+              pos-y="30%" opacity="1" font-size="12.0" font="NunitoBlack_ttf"
+              dont-snap-to-pixels="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    </View>
+  </View>
+</_multiCopy>

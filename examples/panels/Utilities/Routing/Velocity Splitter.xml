@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Velocity Split: Splits notes into four chains (A-D) by how hard they're played"
+      padding="6" display="contents" max-width="110" min-width="110"
+      id="Velocity Split" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Calculator id="Velocity Split A" calculator-uid="Calculator_838511279247"
+              position="12" process-band="after_triggers" enable-midi="1" midi-filter="note"
+              destination="vel" expression="select(vel&lt;=a,0,vel)" input-a-value="panel:SplitAB_val-838511279248"
+              output-buffer-uid="Routing_start-a" enabled="panel:enable"/>
+  <Calculator id="Velocity Split B" calculator-uid="Calculator_838511279249"
+              position="13" process-band="after_triggers" enable-midi="1" midi-filter="note"
+              destination="vel" expression="select(vel&gt;a&amp;&amp;vel&lt;=b,0,vel)"
+              input-a-value="panel:SplitAB_val-838511279248" input-b-value="panel:SplitBC_val-838511279250"
+              output-buffer-uid="Routing_start-b" enabled="panel:enable"/>
+  <Calculator id="Velocity Split C" calculator-uid="Calculator_838511279251"
+              position="14" process-band="after_triggers" enable-midi="1" midi-filter="note"
+              destination="vel" expression="select(vel&gt;a&amp;&amp;vel&lt;=b,0,vel)"
+              input-a-value="panel:SplitBC_val-838511279250" input-b-value="panel:SplitCD_val-838511279252"
+              output-buffer-uid="Routing_start-c" enabled="panel:enable"/>
+  <Calculator id="Velocity Split D" calculator-uid="Calculator_838511279253"
+              position="15" process-band="after_triggers" enable-midi="1" midi-filter="note"
+              destination="vel" expression="select(vel&gt;a,0,vel)" input-a-value="panel:SplitCD_val-838511279252"
+              output-buffer-uid="Routing_start-d" enabled="panel:enable"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ff2b2b2b,64% ff363636,100% ff363636)"
+             corner-radius="6" id="Background A" tooltip="Use this panel to split the MIDI signal by velocity into separate MIDI streams: A (softest) to D (loudest). Set a split point to 127 to silence the streams above it. CCs and pitchbend are copied to every stream."/>
+  <Rectangle id="Background B" tooltip="Use this panel to split the MIDI signal by velocity into separate MIDI streams: A (softest) to D (loudest). Set a split point to 127 to silence the streams above it. CCs and pitchbend are copied to every stream."
+             pos-height="25%" pos-y="25%" fill="FF515151"/>
+  <Rectangle id="Background D" tooltip="Use this panel to split the MIDI signal by velocity into separate MIDI streams: A (softest) to D (loudest). Set a split point to 127 to silence the streams above it. CCs and pitchbend are copied to every stream."
+             pos-height="50%" pos-y="50%" fill="FFBABABA" corner-radius="6"/>
+  <Rectangle id="Background C" tooltip="Use this panel to split the MIDI signal by velocity into separate MIDI streams: A (softest) to D (loudest). Set a split point to 127 to silence the streams above it. CCs and pitchbend are copied to every stream."
+             pos-height="25%" pos-y="50%" fill="FF7E7E7E"/>
+  <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+        flex-direction="column">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="1">
+      <Text id="Label" text="VELOCITY" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="A / B" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="A / B: Notes at or below this velocity go to stream A; louder notes go to B, C or D. Keep the three split points in ascending order."/>
+      <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                       control-type="menu" default="42" lookAndFeel="PopupMenuLookAndFeel"
+                       id="A / B--A / B" definitions="1 [1] | 2 [2] | 3 [3] | 4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8] | 9 [9] | 10 [10] | 11 [11] | 12 [12] | 13 [13] | 14 [14] | 15 [15] | 16 [16] | 17 [17] | 18 [18] | 19 [19] | 20 [20] | 21 [21] | 22 [22] | 23 [23] | 24 [24] | 25 [25] | 26 [26] | 27 [27] | 28 [28] | 29 [29] | 30 [30] | 31 [31] | 32 [32] | 33 [33] | 34 [34] | 35 [35] | 36 [36] | 37 [37] | 38 [38] | 39 [39] | 40 [40] | 41 [41] | 42 [42] | 43 [43] | 44 [44] | 45 [45] | 46 [46] | 47 [47] | 48 [48] | 49 [49] | 50 [50] | 51 [51] | 52 [52] | 53 [53] | 54 [54] | 55 [55] | 56 [56] | 57 [57] | 58 [58] | 59 [59] | 60 [60] | 61 [61] | 62 [62] | 63 [63] | 64 [64] | 65 [65] | 66 [66] | 67 [67] | 68 [68] | 69 [69] | 70 [70] | 71 [71] | 72 [72] | 73 [73] | 74 [74] | 75 [75] | 76 [76] | 77 [77] | 78 [78] | 79 [79] | 80 [80] | 81 [81] | 82 [82] | 83 [83] | 84 [84] | 85 [85] | 86 [86] | 87 [87] | 88 [88] | 89 [89] | 90 [90] | 91 [91] | 92 [92] | 93 [93] | 94 [94] | 95 [95] | 96 [96] | 97 [97] | 98 [98] | 99 [99] | 100 [100] | 101 [101] | 102 [102] | 103 [103] | 104 [104] | 105 [105] | 106 [106] | 107 [107] | 108 [108] | 109 [109] | 110 [110] | 111 [111] | 112 [112] | 113 [113] | 114 [114] | 115 [115] | 116 [116] | 117 [117] | 118 [118] | 119 [119] | 120 [120] | 121 [121] | 122 [122] | 123 [123] | 124 [124] | 125 [125] | 126 [126] | 127 [127]"
+                       presets="2 Layers[64],3 Layers[42],4 Layers[32]" property-variable="42"
+                       target-value="panel:SplitAB_val-838511279248" tooltip="A / B: Notes at or below this velocity go to stream A; louder notes go to B, C or D. Keep the three split points in ascending order."/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="B / C" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="B / C: Notes above the A / B point and at or below this velocity go to stream B; louder notes go to C or D. Keep the three split points in ascending order."/>
+      <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                       control-type="menu" default="84" lookAndFeel="PopupMenuLookAndFeel"
+                       id="B / C--B / C" definitions="1 [1] | 2 [2] | 3 [3] | 4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8] | 9 [9] | 10 [10] | 11 [11] | 12 [12] | 13 [13] | 14 [14] | 15 [15] | 16 [16] | 17 [17] | 18 [18] | 19 [19] | 20 [20] | 21 [21] | 22 [22] | 23 [23] | 24 [24] | 25 [25] | 26 [26] | 27 [27] | 28 [28] | 29 [29] | 30 [30] | 31 [31] | 32 [32] | 33 [33] | 34 [34] | 35 [35] | 36 [36] | 37 [37] | 38 [38] | 39 [39] | 40 [40] | 41 [41] | 42 [42] | 43 [43] | 44 [44] | 45 [45] | 46 [46] | 47 [47] | 48 [48] | 49 [49] | 50 [50] | 51 [51] | 52 [52] | 53 [53] | 54 [54] | 55 [55] | 56 [56] | 57 [57] | 58 [58] | 59 [59] | 60 [60] | 61 [61] | 62 [62] | 63 [63] | 64 [64] | 65 [65] | 66 [66] | 67 [67] | 68 [68] | 69 [69] | 70 [70] | 71 [71] | 72 [72] | 73 [73] | 74 [74] | 75 [75] | 76 [76] | 77 [77] | 78 [78] | 79 [79] | 80 [80] | 81 [81] | 82 [82] | 83 [83] | 84 [84] | 85 [85] | 86 [86] | 87 [87] | 88 [88] | 89 [89] | 90 [90] | 91 [91] | 92 [92] | 93 [93] | 94 [94] | 95 [95] | 96 [96] | 97 [97] | 98 [98] | 99 [99] | 100 [100] | 101 [101] | 102 [102] | 103 [103] | 104 [104] | 105 [105] | 106 [106] | 107 [107] | 108 [108] | 109 [109] | 110 [110] | 111 [111] | 112 [112] | 113 [113] | 114 [114] | 115 [115] | 116 [116] | 117 [117] | 118 [118] | 119 [119] | 120 [120] | 121 [121] | 122 [122] | 123 [123] | 124 [124] | 125 [125] | 126 [126] | 127 [127]"
+                       presets="127,84,64" property-variable="84" target-value="panel:SplitBC_val-838511279250"
+                       tooltip="B / C: Notes above the A / B point and at or below this velocity go to stream B; louder notes go to C or D. Keep the three split points in ascending order."/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="C / D" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="C / D: Notes above the B / C point and at or below this velocity go to stream C; louder notes go to stream D. Set to 127 to silence stream D. Keep the three split points in ascending order."/>
+      <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                       control-type="menu" default="127" lookAndFeel="PopupMenuLookAndFeel"
+                       id="C / D--C / D" definitions="1 [1] | 2 [2] | 3 [3] | 4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8] | 9 [9] | 10 [10] | 11 [11] | 12 [12] | 13 [13] | 14 [14] | 15 [15] | 16 [16] | 17 [17] | 18 [18] | 19 [19] | 20 [20] | 21 [21] | 22 [22] | 23 [23] | 24 [24] | 25 [25] | 26 [26] | 27 [27] | 28 [28] | 29 [29] | 30 [30] | 31 [31] | 32 [32] | 33 [33] | 34 [34] | 35 [35] | 36 [36] | 37 [37] | 38 [38] | 39 [39] | 40 [40] | 41 [41] | 42 [42] | 43 [43] | 44 [44] | 45 [45] | 46 [46] | 47 [47] | 48 [48] | 49 [49] | 50 [50] | 51 [51] | 52 [52] | 53 [53] | 54 [54] | 55 [55] | 56 [56] | 57 [57] | 58 [58] | 59 [59] | 60 [60] | 61 [61] | 62 [62] | 63 [63] | 64 [64] | 65 [65] | 66 [66] | 67 [67] | 68 [68] | 69 [69] | 70 [70] | 71 [71] | 72 [72] | 73 [73] | 74 [74] | 75 [75] | 76 [76] | 77 [77] | 78 [78] | 79 [79] | 80 [80] | 81 [81] | 82 [82] | 83 [83] | 84 [84] | 85 [85] | 86 [86] | 87 [87] | 88 [88] | 89 [89] | 90 [90] | 91 [91] | 92 [92] | 93 [93] | 94 [94] | 95 [95] | 96 [96] | 97 [97] | 98 [98] | 99 [99] | 100 [100] | 101 [101] | 102 [102] | 103 [103] | 104 [104] | 105 [105] | 106 [106] | 107 [107] | 108 [108] | 109 [109] | 110 [110] | 111 [111] | 112 [112] | 113 [113] | 114 [114] | 115 [115] | 116 [116] | 117 [117] | 118 [118] | 119 [119] | 120 [120] | 121 [121] | 122 [122] | 123 [123] | 124 [124] | 125 [125] | 126 [126] | 127 [127]"
+                       presets="127,127,96" property-variable="127" target-value="panel:SplitCD_val-838511279252"
+                       tooltip="C / D: Notes above the B / C point and at or below this velocity go to stream C; louder notes go to stream D. Set to 127 to silence stream D. Keep the three split points in ascending order."/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+          border-color="" background-color="00000000" flex-grow="0.15"
+          pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    <OutputPort name="A / B" value="panel:SplitAB_val-838511279248"/>
+    <OutputPort name="B / C" value="panel:SplitBC_val-838511279250"/>
+    <OutputPort name="C / D" value="panel:SplitCD_val-838511279252"/>
+  </View>
+</View>

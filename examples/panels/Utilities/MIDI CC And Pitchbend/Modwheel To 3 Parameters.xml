@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Modwheel To 3 Parameters: Drives three synth parameters or controls at once from the mod wheel" padding="6" display="contents" max-width="480" min-width="480"
+        id="Modwheel Triple Macro" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="CC Input" calculator-uid="Calc_839624842426"
+                enable-midi="1" midi-filter="cc" consume-mode="3"
+                position="0" process-band="after_triggers"
+                input-channel="0" enabled="panel:enable"
+                expression="select(equal_to(cc_number, 1), dont_output, scale(cc_value, 0, 127, 0, 1))"
+                output-value-1="panel:Phase_val-836557606262"/>
+    <Generator generator-uid="Gen1_836557606263" position="1" process-band="after_triggers"
+               note-mode="0" input-value="panel:Phase_val-836557606262" min-value="panel:ScaledStart1_out-836557606264"
+               max-value="panel:Max1_out-836557606265" enabled="panel:enable"/>
+    <Calculator id="Scaled Start 1" calculator-uid="Calculator_836557606266"
+                expression="a*b" input-a-value="panel:Start1_val-836557606267"
+                input-b-value="panel:ParamMax1_val-836557606268" output-value-1="panel:ScaledStart1_out-836557606264"/>
+    <Calculator id="Max 1" calculator-uid="Calculator_836557606269" expression="clip(a+c*b,0,1)*d"
+                input-a-value="panel:Start1_val-836557606267" input-b-value="panel:Amount1_val-836557606270"
+                input-c-value="panel:enable" input-d-value="panel:ParamMax1_val-836557606268"
+                output-value-1="panel:Max1_out-836557606265"/>
+    <Generator generator-uid="Gen2_836557606271" position="2" process-band="after_triggers"
+               note-mode="0" input-value="panel:Phase_val-836557606262" min-value="panel:ScaledStart2_out-836557606272"
+               max-value="panel:Max2_out-836557606273" enabled="panel:enable"/>
+    <Calculator id="Scaled Start 2" calculator-uid="Calculator_836557606274"
+                expression="a*b" input-a-value="panel:Start2_val-836557606275"
+                input-b-value="panel:ParamMax2_val-836557606276" output-value-1="panel:ScaledStart2_out-836557606272"/>
+    <Calculator id="Max 2" calculator-uid="Calculator_836557606277" expression="clip(a+c*b,0,1)*d"
+                input-a-value="panel:Start2_val-836557606275" input-b-value="panel:Amount2_val-836557606278"
+                input-c-value="panel:enable" input-d-value="panel:ParamMax2_val-836557606276"
+                output-value-1="panel:Max2_out-836557606273"/>
+    <Generator generator-uid="Gen3_836557606279" position="3" process-band="after_triggers"
+               note-mode="0" input-value="panel:Phase_val-836557606262" min-value="panel:ScaledStart3_out-836557606280"
+               max-value="panel:Max3_out-836557606281" enabled="panel:enable"/>
+    <Calculator id="Scaled Start 3" calculator-uid="Calculator_836557606282"
+                expression="a*b" input-a-value="panel:Start3_val-836557606283"
+                input-b-value="panel:ParamMax3_val-836557606284" output-value-1="panel:ScaledStart3_out-836557606280"/>
+    <Calculator id="Max 3" calculator-uid="Calculator_836557606285" expression="clip(a+c*b,0,1)*d"
+                input-a-value="panel:Start3_val-836557606283" input-b-value="panel:Amount3_val-836557606286"
+                input-c-value="panel:enable" input-d-value="panel:ParamMax3_val-836557606284"
+                output-value-1="panel:Max3_out-836557606281"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffa8ab76,64% ffafb27b,100% ffafb27b)"
+               corner-radius="6" id="Background"/>
+    <View flex-direction="column" id="Panel">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="0.31">
+        <Text id="Label" text="MODWHEEL TO PARAMETERS" stretch="1" margin="0"
+              padding="0" border="0" background-color="00000000" pos-x="7%"
+              pos-width="86%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred" font="NunitoBlack_ttf" pos-y="31.9149%"
+              opacity="1"/>
+      </View>
+      <View id="3 Columns">
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.14"/>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                  pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                  font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter this macro controls"/>
+            <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                             lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen1_836557606263"
+                             destination-property="parameter" raw-value="panel:Param1_state-836557606287"
+                             destination-max="panel:ParamMax1_val-836557606268" tooltip="Parameter: The synth parameter this macro controls"
+                             panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+            <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                  destination-uid="Gen1_836557606263" destination-property="parameter"
+                                  destination-max="panel:ParamMax1_val-836557606268" placeholder="None"
+                                  lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                  dragger-icon-line-width="1.6" parameter="t1_pitch" dont-snap-to-pixels="1"
+                                  short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter this macro controls"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Start: The value the parameter sits at when the mod wheel is down"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Start 1--Start 1" property-variable="0" target-value="panel:Start1_val-836557606267"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Start: The value the parameter sits at when the mod wheel is down"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Depth: How far up the mod wheel pushes the parameter"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Depth 1--Depth 1" property-variable="1" target-value="panel:Amount1_val-836557606270"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Depth: How far up the mod wheel pushes the parameter"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                  pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                  font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter this macro controls"/>
+            <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                             lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen2_836557606271"
+                             destination-property="parameter" raw-value="panel:Param2_state-836557606288"
+                             destination-max="panel:ParamMax2_val-836557606276" tooltip="Parameter: The synth parameter this macro controls"
+                             panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+            <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                  destination-uid="Gen2_836557606271" destination-property="parameter"
+                                  destination-max="panel:ParamMax2_val-836557606276" placeholder="None"
+                                  lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                  dragger-icon-line-width="1.6" parameter="t1_pitch" dont-snap-to-pixels="1"
+                                  short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter this macro controls"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Start: The value the parameter sits at when the mod wheel is down"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Start 2--Start 2" property-variable="0" target-value="panel:Start2_val-836557606275"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Start: The value the parameter sits at when the mod wheel is down"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Depth: How far up the mod wheel pushes the parameter"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Depth 2--Depth 2" property-variable="1" target-value="panel:Amount2_val-836557606278"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Depth: How far up the mod wheel pushes the parameter"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                  pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                  font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter this macro controls"/>
+            <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                             lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen3_836557606279"
+                             destination-property="parameter" raw-value="panel:Param3_state-836557606289"
+                             destination-max="panel:ParamMax3_val-836557606284" tooltip="Parameter: The synth parameter this macro controls"
+                             panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+            <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                  destination-uid="Gen3_836557606279" destination-property="parameter"
+                                  destination-max="panel:ParamMax3_val-836557606284" placeholder="None"
+                                  lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                  dragger-icon-line-width="1.6" parameter="t1_pitch" dont-snap-to-pixels="1"
+                                  short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter this macro controls"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Start: The value the parameter sits at when the mod wheel is down"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Start 3--Start 3" property-variable="0" target-value="panel:Start3_val-836557606283"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Start: The value the parameter sits at when the mod wheel is down"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Depth: How far up the mod wheel pushes the parameter"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Depth 3--Depth 3" property-variable="1" target-value="panel:Amount3_val-836557606286"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Depth: How far up the mod wheel pushes the parameter"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.12"/>
+      </View>
+      <OutputPort name="Param Max 1" value="panel:ParamMax1_val-836557606268"/>
+      <OutputPort name="Start 1" value="panel:Start1_val-836557606267"/>
+      <OutputPort name="Depth 1" value="panel:Amount1_val-836557606270"/>
+      <OutputPort name="Param Max 2" value="panel:ParamMax2_val-836557606276"/>
+      <OutputPort name="Start 2" value="panel:Start2_val-836557606275"/>
+      <OutputPort name="Depth 2" value="panel:Amount2_val-836557606278"/>
+      <OutputPort name="Param Max 3" value="panel:ParamMax3_val-836557606284"/>
+      <OutputPort name="Start 3" value="panel:Start3_val-836557606283"/>
+      <OutputPort name="Depth 3" value="panel:Amount3_val-836557606286"/>
+    </View>
+  </View>
+</_multiCopy>

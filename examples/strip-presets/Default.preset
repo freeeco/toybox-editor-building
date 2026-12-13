@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template selective-load="1">
+  <guiNodes>
+    <guiNode nodeID="Utility Strip" fast-load="1">
+      <nodeXML>
+        <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel"
+                opacity-value="panel:enable" opacity="0.5">
+          <MidiTrigger miditrigger-uid="MidiTrigger_840320465002" id="Select Snapshot" select-low-note-value="24"
+                       select-high-note-value="31" select-enabled-value="panel:enable"
+                       consume-mode-value="1" trigger-colour="FFA46065" quantise-value="sequence:trigger_quantize"
+                       select-type-value="1" trigger-label="SNAPSHOT" tooltip="The 8 keys in this trigger range select snapshots 1 to 8"/>
+          <View padding="6" display="contents" max-width="144" min-width="144" id="Select Snapshot" tab-height="12">
+            <Rectangle fill-gradient="linear-gradient(0,0% fff68284,64% fff98d92,100% fff98d92)"
+                       corner-radius="6" id="Background"/>
+            <ListBox id="" list-box-model="snapshot-list" lookAndFeel="CustomLookAndFeel"
+                     row-height="28" padding="6" listbox-background-color="00000000"/>
+          </View>
+        </View>
+      </nodeXML>
+    </guiNode>
+  </guiNodes>
+</template>

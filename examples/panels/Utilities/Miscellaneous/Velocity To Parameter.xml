@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Velocity To Parameter: Maps incoming note velocity to a synth parameter or control" padding="6" display="contents" max-width="200" min-width="200"
+        id="Velocity To Parameter" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Velocity Input" calculator-uid="Calc_840311673659"
+                enable-midi="1" midi-filter="note" consume-mode="3"
+                position="0" process-band="after_triggers"
+                input-channel="panel:VelChan_val-840311673660" input-low-note="0" input-high-note="127"
+                enabled="panel:enable"
+                expression="select(greater_than(vel,0), dont_output, vel)"
+                output-value-1="panel:VelRaw_out-840311673664"/>
+    <Generator generator-uid="Gen_840311673659" position="1" process-band="after_triggers"
+               note-mode="0" input-value="panel:VelRaw_out-840311673664"
+               input-min-value="1" input-max-value="127"
+               min-value="panel:ParamMin_val-840311673662" max-value="panel:ParamMax_val-840311673663"
+               enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffc08383,64% ffc88888,100% ffc88888)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="VELOCITY PARAMETER" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="CHANNEL" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Channel: Which MIDI channel to listen on - Omni listens on all"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Channel--Channel" definitions="Omni [0] | Ch 1 [1] | Ch 2 [2] | Ch 3 [3] | Ch 4 [4] | Ch 5 [5] | Ch 6 [6] | Ch 7 [7] | Ch 8 [8] | Ch 9 [9] | Ch 10 [10] | Ch 11 [11] | Ch 12 [12] | Ch 13 [13] | Ch 14 [14] | Ch 15 [15] | Ch 16 [16]"
+                         property-variable="0" target-value="panel:VelChan_val-840311673660"
+                         tooltip="Channel: Which MIDI channel to listen on - Omni listens on all"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="-8%" pos-y="34.2857%"
+              pos-width="54%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Parameter: The synth parameter velocity controls"/>
+        <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen_840311673659"
+                           destination-property="parameter" raw-value="panel:Param_state-840311673661"
+                           destination-min="panel:ParamMin_val-840311673662" destination-max="panel:ParamMax_val-840311673663"
+                           tooltip="Parameter: The synth parameter velocity controls"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+        <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                              destination-uid="Gen_840311673659" destination-property="parameter"
+                              destination-min="panel:ParamMin_val-840311673662" destination-max="panel:ParamMax_val-840311673663"
+                              placeholder="None" lookAndFeel="PopupMenuLookAndFeel" label-text="00000000"
+                              dragger-icon="71FFFFFF" dragger-icon-line-width="1.6" parameter="t1_pitch"
+                              dont-snap-to-pixels="1" short-labels="1"
+                              tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter velocity controls"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Channel" value="panel:VelChan_val-840311673660"/>
+      <OutputPort name="Param Min" value="panel:ParamMin_val-840311673662"/>
+      <OutputPort name="Param Max" value="panel:ParamMax_val-840311673663"/>
+    </View>
+  </View>
+</_multiCopy>

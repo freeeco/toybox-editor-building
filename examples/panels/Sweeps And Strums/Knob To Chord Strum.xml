@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Knob To Chord Strum: Sweeps a knob through a chord voicing, with repeats and octave spread"
+      padding="6" display="contents" max-width="200" min-width="200" id="Knob To Chord Strum"
+      view-uid="view_839678480926" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Calculator id="Total Steps" calculator-uid="Calc_839678480939" expression="a*b"
+              input-a-value="panel:Strings_val_839678480931" input-b-value="panel:Repeat_val_839678480932"
+              output-value-1="panel:Total_out_839678480934"/>
+  <Calculator id="Max Index" calculator-uid="Calc_839678480940" expression="a-1"
+              input-a-value="panel:Total_out_839678480934" output-value-1="panel:MaxIdx_out_839678480935"/>
+  <Calculator id="Geometry" calculator-uid="Calc_839678480941" expression="a+b*256"
+              input-a-value="panel:Strings_val_839678480931" input-b-value="panel:Total_out_839678480934"
+              output-value-1="panel:Geo_out_839678480936"/>
+  <Generator generator-uid="Gen_839678480942" position="0" process-band="after_triggers"
+             output-buffer-uid="cable_839678480937"
+             note-mode="3" input-value="panel:Phase_val_839678480927"
+             note-number-min="0" note-number-max="panel:MaxIdx_out_839678480935"
+             note-count="panel:Total_out_839678480934" midi-channel="1"
+             notes-off-at-minimum="1" enabled="panel:enable"/>
+  <Calculator id="Chord Map" calculator-uid="Calc_839678480943"
+              enable-midi="1" midi-filter="note" destination="note" consume-mode="1"
+              position="1" process-band="after_triggers"
+              input-buffer-uid="cable_839678480937" merge-midi-output="1"
+              expression="a + modulo(round_down(b/exp2(4*modulo(modulo(note,modulo(d,256)),round_down(b/65536)))),16) + 12*round_down(modulo(note,modulo(d,256))/round_down(b/65536)) + 12*round_down(note*(3*c+1)/round_down(d/256))"
+              input-a-value="panel:Root_val_839678480929" input-b-value="panel:Chord_val_839678480930"
+              input-c-value="panel:Spread_val_839678480933" input-d-value="panel:Geo_out_839678480936"
+              enabled="panel:enable"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ffb07d9a,64% ffb783a0,100% ffb783a0)"
+             corner-radius="6" id="Background"/>
+  <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+        flex-direction="column">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="KNOB CHORD STRUM" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View id="2 Columns" min-width="340" max-width="340">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.18"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="KNOB" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Knob: Sweep the knob to play through the notes."/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Knob--Knob" property-variable="0.0" target-value="panel:Phase_val_839678480927"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           parameter="macro_knob_2" tooltip="Knob: Sweep the knob to play through the notes."/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="ROOT" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Root: Lowest note of the chord voicing"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="48" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Root--Root" definitions="C-2 (0) [0] | C#-2 (1) [1] | D-2 (2) [2] | D#-2 (3) [3] | E-2 (4) [4] | F-2 (5) [5] | F#-2 (6) [6] | G-2 (7) [7] | G#-2 (8) [8] | A-2 (9) [9] | A#-2 (10) [10] | B-2 (11) [11] | C-1 (12) [12] | C#-1 (13) [13] | D-1 (14) [14] | D#-1 (15) [15] | E-1 (16) [16] | F-1 (17) [17] | F#-1 (18) [18] | G-1 (19) [19] | G#-1 (20) [20] | A-1 (21) [21] | A#-1 (22) [22] | B-1 (23) [23] | C0 (24) [24] | C#0 (25) [25] | D0 (26) [26] | D#0 (27) [27] | E0 (28) [28] | F0 (29) [29] | F#0 (30) [30] | G0 (31) [31] | G#0 (32) [32] | A0 (33) [33] | A#0 (34) [34] | B0 (35) [35] | C1 (36) [36] | C#1 (37) [37] | D1 (38) [38] | D#1 (39) [39] | E1 (40) [40] | F1 (41) [41] | F#1 (42) [42] | G1 (43) [43] | G#1 (44) [44] | A1 (45) [45] | A#1 (46) [46] | B1 (47) [47] | C2 (48) [48] | C#2 (49) [49] | D2 (50) [50] | D#2 (51) [51] | E2 (52) [52] | F2 (53) [53] | F#2 (54) [54] | G2 (55) [55] | G#2 (56) [56] | A2 (57) [57] | A#2 (58) [58] | B2 (59) [59] | C3 (60) [60] | C#3 (61) [61] | D3 (62) [62] | D#3 (63) [63] | E3 (64) [64] | F3 (65) [65] | F#3 (66) [66] | G3 (67) [67] | G#3 (68) [68] | A3 (69) [69] | A#3 (70) [70] | B3 (71) [71] | C4 (72) [72] | C#4 (73) [73] | D4 (74) [74] | D#4 (75) [75] | E4 (76) [76] | F4 (77) [77] | F#4 (78) [78] | G4 (79) [79] | G#4 (80) [80] | A4 (81) [81] | A#4 (82) [82] | B4 (83) [83] | C5 (84) [84] | C#5 (85) [85] | D5 (86) [86] | D#5 (87) [87] | E5 (88) [88] | F5 (89) [89] | F#5 (90) [90] | G5 (91) [91] | G#5 (92) [92] | A5 (93) [93] | A#5 (94) [94] | B5 (95) [95] | C6 (96) [96] | C#6 (97) [97] | D6 (98) [98] | D#6 (99) [99] | E6 (100) [100] | F6 (101) [101] | F#6 (102) [102] | G6 (103) [103] | G#6 (104) [104] | A6 (105) [105] | A#6 (106) [106] | B6 (107) [107] | C7 (108) [108] | C#7 (109) [109] | D7 (110) [110] | D#7 (111) [111] | E7 (112) [112] | F7 (113) [113] | F#7 (114) [114] | G7 (115) [115] | G#7 (116) [116] | A7 (117) [117] | A#7 (118) [118] | B7 (119) [119] | C8 (120) [120] | C#8 (121) [121] | D8 (122) [122] | D#8 (123) [123] | E8 (124) [124] | F8 (125) [125] | F#8 (126) [126] | G8 (127) [127]"
+                           property-variable="48" parameter="macro_select_1" target-value="panel:Root_val_839678480929"
+                           tooltip="Root: Lowest note of the chord voicing"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="CHORD" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Chord: The chord the sweep strums through, stacking into octaves as the strings run out"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="198464" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Chord--Chord" definitions="Major--Maj [198464] | Minor--Min [198448] | Major 7--Maj7 [309056] | Minor 7--Min7 [304944] | Dominant 7--Dom7 [304960] | Sus2--Sus2 [198432] | Sus4--Sus4 [198480] | Diminished--Dim [198192] | Augmented--Aug [198720] | Minor 6--Min6 [300848] | Major 6--Maj6 [300864] | Power--5th [131184] | Quartal--4ths [199248] | Octaves--Oct [65536]"
+                           property-variable="198464" parameter="macro_select_2" target-value="panel:Chord_val_839678480930"
+                           tooltip="Chord: The chord the sweep strums through, stacking into octaves as the strings run out"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="STRINGS" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Strings: How many notes are strummed per pass"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                           control-type="carousel" default="6" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Strings--Strings" definitions="1 [1] | 2 [2] | 3 [3] | 4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8] | 9 [9] | 10 [10] | 11 [11] | 12 [12]"
+                           property-variable="6" parameter="macro_select_3" target-value="panel:Strings_val_839678480931"
+                           tooltip="Strings: How many notes are strummed per pass"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="REPEAT" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Repeat: How many times the voicing repeats across a single sweep"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                           control-type="carousel" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Repeat--Repeat" definitions="Off [1] | 2 [2] | 3 [3] | 4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8]"
+                           property-variable="1" parameter="macro_select_4" target-value="panel:Repeat_val_839678480932"
+                           tooltip="Repeat: How many times the voicing repeats across a single sweep"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="SPREAD" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Spread: At 0 no transposition. Turning up shifts each quarter of the sweep up by an octave, up to 3 octaves at full"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Spread--Spread" property-variable="0.0" target-value="panel:Spread_val_839678480933"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           parameter="macro_knob_1" tooltip="Spread: At 0 no transposition. Turning up shifts each quarter of the sweep up by an octave, up to 3 octaves at full"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.18"/>
+    </View>
+    <OutputPort name="Knob" value="panel:Phase_val_839678480927"/>
+    <OutputPort name="Root" value="panel:Root_val_839678480929"/>
+    <OutputPort name="Chord" value="panel:Chord_val_839678480930"/>
+    <OutputPort name="Strings" value="panel:Strings_val_839678480931"/>
+    <OutputPort name="Repeat" value="panel:Repeat_val_839678480932"/>
+    <OutputPort name="Spread" value="panel:Spread_val_839678480933"/>
+  </View>
+  <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents" id="Options Icon">
+    <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+    <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%" fill="75FFFFFF"/>
+    <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%" fill="75FFFFFF"/>
+  </View>
+  <PropertyChooser pos-x="0%" pos-y="85%" pos-width="40" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                   target-mode="menu" short-labels="1" definitions="Basic--BA[200] | Advanced--AD[340]"
+                   destination-uid="view_839678480926" destination-property="max-width"
+                   combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size / number of controls"
+                   max-width="200"/>
+</View>

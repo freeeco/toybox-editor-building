@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Start E: Starts chain E - panels after it affect only chain E"
+      padding="6" display="contents" max-width="40" min-width="40"
+      id="Start E" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Calculator id="Start E" calculator-uid="Calculator_839018170747" enable-midi="1"
+              position="0" process-band="after_triggers" consume-mode="3"
+              expression="dont_output" input-buffer-uid="Routing_start-e" enabled="panel:enable"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% fff2f2f2,64% fff2f2f2,100% ffffffff)"
+             corner-radius="6" id="Background E" tooltip="Use this panel to define the start of MIDI stream E"/>
+  <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+        flex-direction="column">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="1">
+      <Shape pos-x="32.1429%" pos-y="31.4286%" pos-width="39%" pos-height="39%"
+             shape="triangle" rotation="90" square="1" id="Triangle" fill="FF636363"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+          border-color="" background-color="00000000"/>
+    <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+          border-color="" background-color="00000000"/>
+    <View margin="0" padding="0" border="0" display="contents" id="Blank-Item"
+          border-color="" background-color="00000000"/>
+    <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+          border-color="" background-color="00000000" flex-grow="0.15"
+          pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+  </View>
+</View>

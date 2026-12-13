@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Knob Smoother: Smooths a knob's movement before it reaches a parameter or control" padding="6" display="contents" max-width="340" min-width="340"
+      id="Smooth" view-uid="view_836777207220" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Calculator id="Time" calculator-uid="Calculator_836777207221" expression="20000*a*a*a"
+              input-a-value="panel:Time_val-836777207222" output-value-1="panel:Time_out-836777207223"/>
+  <Calculator id="Range" calculator-uid="Calculator_836777207224" expression="a+b*c"
+              input-a-value="panel:Start_val-836777207225" input-b-value="panel:Knob_val-836777207226"
+              input-c-value="panel:Depth_val-836777207227" output-value-1="panel:Range_out-836777207228"/>
+  <Generator generator-uid="Gen1_836777207229" position="0" process-band="after_triggers"
+             note-mode="0" input-value="panel:Range_out-836777207228" max-value="panel:ParamMax_val-836777207230"
+             smooth-mode="panel:Mode_val-836777207231" smooth-ms="panel:Time_out-836777207223"
+             enabled="panel:enable" parameter=""/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ffc08383,64% ffc88888,100% ffc88888)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="SMOOTHER" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+            lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+            pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View id="2 Columns" min-width="340" max-width="340">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.18"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="KNOB" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55" editable="1"
+                tooltip="Knob: the source value - assign an LFO or other modulator to this knob; its output is smoothed before reaching the parameter"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Knob--Knob" property-variable="0" parameter="macro_knob_1"
+                           target-value="panel:Knob_val-836777207226" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Knob: the source value - assign an LFO or other modulator to this knob; its output is smoothed before reaching the parameter"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="TIME" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Time: smoothing time, 0 to 10 seconds with an exponential-style taper for finer control at the low end (default 200 ms). Linear mode: full 0..1 traversal time. Exponential mode: time constant (63% convergence)"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.2714" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Time--Time" property-variable="0.2714" parameter="macro_knob_2"
+                           target-value="panel:Time_val-836777207222" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Time: smoothing time, 0 to 10 seconds with an exponential-style taper for finer control at the low end (default 200 ms). Linear mode: full 0..1 traversal time. Exponential mode: time constant (63% convergence)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="MODE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="51%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Mode: smoothing type - Off (no smoothing), Linear (constant-rate glide), Exponential (fast start, easing into the target)"/>
+          <PropertyControl pos-x="55.5%" pos-y="30%" pos-width="41.5%" pos-height="16" control-type="menu"
+                           default="1" lookAndFeel="PopupMenuLookAndFeel" id="Mode--Mode" property-variable="1"
+                           target-value="panel:Mode_val-836777207231" definitions="Off [0] | Linear [1] | Exponential--Exp [2]"
+                           tooltip="Mode: smoothing type - Off (no smoothing), Linear (constant-rate glide), Exponential (fast start, easing into the target)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter the smoothed knob controls"/>
+          <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen1_836777207229"
+                           destination-property="parameter" raw-value="panel:Param_state-836777207232"
+                           destination-max="panel:ParamMax_val-836777207230" tooltip="Parameter: The synth parameter the smoothed knob controls"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+          <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                destination-uid="Gen1_836777207229" destination-property="parameter"
+                                destination-max="panel:ParamMax_val-836777207230" placeholder="None"
+                                lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                dragger-icon-line-width="1.6" parameter="None" dont-snap-to-pixels="1"
+                                short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set the synth parameter the smoothed knob controls"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: The value the parameter sits at when the knob is at zero"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start--Start" property-variable="0" target-value="panel:Start_val-836777207225"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: The value the parameter sits at when the knob is at zero"
+                           parameter="macro_knob_3"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: How far up the knob pushes the parameter"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth--Depth" property-variable="1" target-value="panel:Depth_val-836777207227"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: How far up the knob pushes the parameter" parameter="macro_knob_4"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.18"/>
+    </View>
+    <OutputPort name="Knob" value="panel:Knob_val-836777207226"/>
+    <OutputPort name="Time" value="panel:Time_val-836777207222"/>
+    <OutputPort name="Mode" value="panel:Mode_val-836777207231"/>
+    <OutputPort name="Param Max" value="panel:ParamMax_val-836777207230"/>
+    <OutputPort name="Start" value="panel:Start_val-836777207225"/>
+    <OutputPort name="Depth" value="panel:Depth_val-836777207227"/>
+  </View>
+  <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents"
+        id="Options Icon">
+    <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+    <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+    <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+  </View>
+  <PropertyChooser pos-x="0%" pos-y="85%" pos-width="40" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                   target-mode="menu" short-labels="1" definitions="Minimize--MI[200] | Full--FL[340]"
+                   destination-uid="view_836777207220" destination-property="max-width"
+                   combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size / number of controls"
+                   max-width="200"/>
+</View>

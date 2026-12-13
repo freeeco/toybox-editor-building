@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Simple Delay: Echoes each note once at a set delay time, synchronized to the host" padding="6" display="contents" max-width="200" min-width="200" id="Simple Delay" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Mapper mapper-uid="Mapper_836100001" position="0" process-band="after_triggers" id="Simple Delay Mapper" input-low-note="0"
+            input-high-note="127" delay-input-for-settle="0" delay="panel:Delay_val-836100005"
+            sync-to-host="panel:Sync_val-836100002" consume-mode="panel:Consume_val-836100008" enabled="panel:enable"/>
+    <Calculator id="Map Time" calculator-uid="Calculator_836100006" expression="select(a,b,c)"
+                input-a-value="panel:Sync_val-836100002" input-b-value="panel:TimeMs_val-836100003"
+                input-c-value="panel:TimeBars_val-836100004" output-value-1="panel:Delay_val-836100005"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff5e83a6,64% ff6b90b3,100% ff6b90b3)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="SIMPLE DELAY" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+              lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+              pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View display="tabbed" tab-height="0" id="Tabbed" tab-selected="panel:Sync_val-836100002">
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="TIME" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%" pos-width="53.7234%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                font="NunitoBold_ttf" opacity="0.55" tooltip="Time: Delay time in milliseconds (free-running)"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0.2" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Time (Free)--Time Free" definitions="10 ms [0.01] | 20 ms [0.02] | 30 ms [0.03] | 40 ms [0.04] | 50 ms [0.05] | 60 ms [0.06] | 70 ms [0.07] | 80 ms [0.08] | 90 ms [0.09] | 100 ms [0.1] | 110 ms [0.11] | 120 ms [0.12] | 130 ms [0.13] | 140 ms [0.14] | 150 ms [0.15] | 160 ms [0.16] | 170 ms [0.17] | 180 ms [0.18] | 190 ms [0.19] | 200 ms [0.2] | 210 ms [0.21] | 220 ms [0.22] | 230 ms [0.23] | 240 ms [0.24] | 250 ms [0.25] | 260 ms [0.26] | 270 ms [0.27] | 280 ms [0.28] | 290 ms [0.29] | 300 ms [0.3] | 310 ms [0.31] | 320 ms [0.32] | 330 ms [0.33] | 340 ms [0.34] | 350 ms [0.35] | 360 ms [0.36] | 370 ms [0.37] | 380 ms [0.38] | 390 ms [0.39] | 400 ms [0.4] | 410 ms [0.41] | 420 ms [0.42] | 430 ms [0.43] | 440 ms [0.44] | 450 ms [0.45] | 460 ms [0.46] | 470 ms [0.47] | 480 ms [0.48] | 490 ms [0.49] | 500 ms [0.5] | 510 ms [0.51] | 520 ms [0.52] | 530 ms [0.53] | 540 ms [0.54] | 550 ms [0.55] | 560 ms [0.56] | 570 ms [0.57] | 580 ms [0.58] | 590 ms [0.59] | 600 ms [0.6] | 610 ms [0.61] | 620 ms [0.62] | 630 ms [0.63] | 640 ms [0.64] | 650 ms [0.65] | 660 ms [0.66] | 670 ms [0.67] | 680 ms [0.68] | 690 ms [0.69] | 700 ms [0.7] | 710 ms [0.71] | 720 ms [0.72] | 730 ms [0.73] | 740 ms [0.74] | 750 ms [0.75] | 760 ms [0.76] | 770 ms [0.77] | 780 ms [0.78] | 790 ms [0.79] | 800 ms [0.8] | 810 ms [0.81] | 820 ms [0.82] | 830 ms [0.83] | 840 ms [0.84] | 850 ms [0.85] | 860 ms [0.86] | 870 ms [0.87] | 880 ms [0.88] | 890 ms [0.89] | 900 ms [0.9] | 910 ms [0.91] | 920 ms [0.92] | 930 ms [0.93] | 940 ms [0.94] | 950 ms [0.95] | 960 ms [0.96] | 970 ms [0.97] | 980 ms [0.98] | 990 ms [0.99] | 1000 ms [1]"
+                           property-variable="0.2" parameter="macro_select_1" presets="Slapback[0.1],Tight Doubles[0.03],Sixteenths[0.2],Eighths[0.2],Dotted Eighth[0.2],Triplet Echo[0.2],Quarter Echo[0.2],Half Bar[0.2],Full Bar[0.2],Quarter Wet[0.2]" target-value="panel:TimeMs_val-836100003"
+                           tooltip="Time: Delay time in milliseconds (free-running)"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="TIME" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%" pos-width="53.7234%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                font="NunitoBold_ttf" opacity="0.55" tooltip="Time: Delay time as a note division, synced to host tempo"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0.125" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Time (Synced)--Time Sync" definitions="1/64 [0.015625] | 1/32T [0.02083333] | 1/32 [0.03125] | 1/16T [0.04166667] | 1/16 [0.0625] | 1/8T [0.08333333] | 1/8 [0.125] | 1/4T [0.16666667] | 1/8. [0.1875] | 1/4 [0.25] | 1/2T [0.33333333] | 1/4. [0.375] | 1/2 [0.5] | 1/2. [0.75] | 1 Bar [1]"
+                           property-variable="0.125" parameter="macro_select_2" presets="0.0625,0.03125,0.0625,0.125,0.1875,0.08333333,0.25,0.5,1,0.25" target-value="panel:TimeBars_val-836100004"
+                           tooltip="Time: Delay time as a note division, synced to host tempo"/>
+        </View>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="SYNC" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%" pos-width="53.7234%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+              font="NunitoBold_ttf" opacity="0.55" tooltip="Sync: Locks the delay time to host tempo (note divisions); off = free-running milliseconds"/>
+        <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                         control-type="button" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Sync--Sync" property-variable="1" presets="0,0,1,1,1,1,1,1,1,1" normal-image="Tickbox_Normal_svg"
+                         down-image="Tickbox_Down_svg" target-value="panel:Sync_val-836100002"
+                         tooltip="Sync: Locks the delay time to host tempo (note divisions); off = free-running milliseconds"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="THRU" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%" pos-width="53.7234%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+              font="NunitoBold_ttf" opacity="0.55" tooltip="Thru: Passes the original (dry) note through; off = only the delayed note is heard"/>
+        <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                         control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Thru--Thru" definitions="Off [1] | On [0]" property-variable="0" presets="0,0,0,0,0,0,0,0,0,1"
+                         normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                         target-value="panel:Consume_val-836100008"
+                         tooltip="Thru: Passes the original (dry) note through; off = only the delayed note is heard"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15" pos-x="0.403226%"
+            pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Time (Free)" value="panel:TimeMs_val-836100003"/>
+      <OutputPort name="Time (Synced)" value="panel:TimeBars_val-836100004"/>
+      <OutputPort name="Sync" value="panel:Sync_val-836100002"/>
+      <OutputPort name="Thru" value="panel:Consume_val-836100008"/>
+    </View>
+  </View>
+</_multiCopy>

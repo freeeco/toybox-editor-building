@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094230" id="Unleash" select-low-note-value="0" select-high-note-value="127"
+               consume-mode-value="0" select-enabled-value="panel:enable"
+               trigger-label="UNLEASH" tooltip="This range of keys plays back a sequence of fast chaotic notes"
+               trigger-colour="ff353b5f"/>
+  <View tooltip="Unleash: Fires off a fast, chaotic burst of notes, synced to host tempo" padding="6" display="contents" max-width="200" min-width="200"
+        id="Unleash" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <LFO id="LFO" lfo-uid="LFO_836589886059" position="0" process-band="after_triggers"
+         sync-to-host="1" note-mode="6" waveform="random-walk" trigger-mode="4"
+         input-low-note="0" input-high-note="127" consume-mode="1" enabled="panel:enable"
+         frequency="panel:Freq_out-836589886060" note-count="panel:NoteCount_out-836589886061"
+         note-number-min="panel:NMin_out-836589886062" note-number-max="panel:NMax_out-836589886063"/>
+    <Calculator id="Note Min" calculator-uid="Calculator_836589886064" expression="60-a*36"
+                input-a-value="panel:Spread_val-836589886065" output-value-1="panel:NMin_out-836589886062"/>
+    <Calculator id="Note Max" calculator-uid="Calculator_836589886066" expression="60+a*36"
+                input-a-value="panel:Spread_val-836589886065" output-value-1="panel:NMax_out-836589886063"/>
+    <Calculator id="Density Map" calculator-uid="Calculator_836589886067" expression="round(1+a*15)"
+                input-a-value="panel:Density_val-836589886068" output-value-1="panel:NoteCount_out-836589886061"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff686d92,64% ff6c7298,100% ff6c7298)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="UNLEASH" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Speed: How fast the notes fire, synced to host tempo"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="4" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Speed (Synced)--Spd Sync" definitions="1 Bar [1] | 1/2 [2] | 1/2T [3] | 1/4 [4] | 1/4T [6] | 1/8 [8] | 1/8T [12] | 1/16 [16] | 1/16T [24] | 1/32 [32] | 1/32T [48] | 1/64 [64]"
+                         property-variable="4" target-value="panel:Freq_out-836589886060"
+                         tooltip="Speed: How fast the notes fire, synced to host tempo"
+                         parameter="macro_select_1" presets="Slow Bloom[1],Gentle Scatter[2],Triplet Chaos[3],Quarter Splatter[4],Wide Bloom[1],Dense Quarter[4],Sparse Wide[2],Melodic Tumble[3],Buzz Lite[6],Eighth Swarm[8],Sixteenth Storm[16],Black MIDI[24],Insane Buzz[32],Glitch Spray[48],Total Chaos[64],Narrow Buzz[32]"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="DENSITY" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Density: How many notes pack into each cycle (1 to 16)"/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Density--Density" property-variable="0.5" target-value="panel:Density_val-836589886068"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         tooltip="Density: How many notes pack into each cycle (1 to 16)"
+                         parameter="macro_knob_1" presets="0.2,0.3,0.4,0.5,0.3,0.8,0.15,0.5,0.4,0.6,0.7,1.0,1.0,0.8,1.0,0.9"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="SPREAD" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Spread: How wide a pitch range the random notes cover, around middle C"/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Spread--Spread" property-variable="1" target-value="panel:Spread_val-836589886065"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         tooltip="Spread: How wide a pitch range the random notes cover, around middle C"
+                         parameter="macro_knob_2" presets="0.3,0.4,0.5,0.5,0.9,0.6,1.0,0.4,0.4,0.5,0.6,0.8,0.7,1.0,1.0,0.1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Speed (Synced)" value="panel:Freq_out-836589886060"/>
+      <OutputPort name="Density" value="panel:Density_val-836589886068"/>
+      <OutputPort name="Spread" value="panel:Spread_val-836589886065"/>
+    </View>
+  </View>
+</_multiCopy>

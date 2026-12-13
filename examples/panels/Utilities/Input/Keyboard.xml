@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Keyboard: A handy on-screen keyboard" padding="6" display="contents"
+      max-width="600" min-width="950" id="Keyboard" view-uid="view-839330529125"
+      tab-height="16" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Rectangle fill-gradient="linear-gradient(0,0% ff866190,64% ff8c6596,100% ff8c6596)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel">
+    <View id="Columns">
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="2.6">
+        <View margin="0" padding="0" border="0" display="contents" id="Keyboard-Item"
+              border-color="" background-color="00000000" flex-grow="0.1" pos-x="0.403226%"
+              pos-y="85.1351%" pos-width="100%" pos-height="14.8649%">
+          <PropertyChooser include-in-panel-menu="1" id="Show Trigger Menu" target-mode="menu"
+                           destination-uid="keyboardcomponent-839330684295" destination-property="edit-mode"/>
+          <PropertyChooser visible="0" include-in-panel-menu="1" id="Start Note" target-mode="menu"
+                           definitions="C-2 (0) [0] | C#-2 (1) [1] | D-2 (2) [2] | D#-2 (3) [3] | E-2 (4) [4] | F-2 (5) [5] | F#-2 (6) [6] | G-2 (7) [7] | G#-2 (8) [8] | A-2 (9) [9] | A#-2 (10) [10] | B-2 (11) [11] | C-1 (12) [12] | C#-1 (13) [13] | D-1 (14) [14] | D#-1 (15) [15] | E-1 (16) [16] | F-1 (17) [17] | F#-1 (18) [18] | G-1 (19) [19] | G#-1 (20) [20] | A-1 (21) [21] | A#-1 (22) [22] | B-1 (23) [23] | C0 (24) [24] | C#0 (25) [25] | D0 (26) [26] | D#0 (27) [27] | E0 (28) [28] | F0 (29) [29] | F#0 (30) [30] | G0 (31) [31] | G#0 (32) [32] | A0 (33) [33] | A#0 (34) [34] | B0 (35) [35] | C1 (36) [36] | C#1 (37) [37] | D1 (38) [38] | D#1 (39) [39] | E1 (40) [40] | F1 (41) [41] | F#1 (42) [42] | G1 (43) [43] | G#1 (44) [44] | A1 (45) [45] | A#1 (46) [46] | B1 (47) [47] | C2 (48) [48] | C#2 (49) [49] | D2 (50) [50] | D#2 (51) [51] | E2 (52) [52] | F2 (53) [53] | F#2 (54) [54] | G2 (55) [55] | G#2 (56) [56] | A2 (57) [57] | A#2 (58) [58] | B2 (59) [59] | C3 (60) [60] | C#3 (61) [61] | D3 (62) [62] | D#3 (63) [63] | E3 (64) [64] | F3 (65) [65] | F#3 (66) [66] | G3 (67) [67] | G#3 (68) [68] | A3 (69) [69] | A#3 (70) [70] | B3 (71) [71] | C4 (72) [72] | C#4 (73) [73] | D4 (74) [74] | D#4 (75) [75] | E4 (76) [76] | F4 (77) [77] | F#4 (78) [78] | G4 (79) [79] | G#4 (80) [80] | A4 (81) [81] | A#4 (82) [82] | B4 (83) [83] | C5 (84) [84] | C#5 (85) [85] | D5 (86) [86] | D#5 (87) [87] | E5 (88) [88] | F5 (89) [89] | F#5 (90) [90] | G5 (91) [91] | G#5 (92) [92] | A5 (93) [93] | A#5 (94) [94] | B5 (95) [95] | C6 (96) [96] | C#6 (97) [97] | D6 (98) [98] | D#6 (99) [99] | E6 (100) [100] | F6 (101) [101] | F#6 (102) [102] | G6 (103) [103] | G#6 (104) [104] | A6 (105) [105] | A#6 (106) [106] | B6 (107) [107] | C7 (108) [108] | C#7 (109) [109] | D7 (110) [110] | D#7 (111) [111] | E7 (112) [112] | F7 (113) [113] | F#7 (114) [114] | G7 (115) [115] | G#7 (116) [116] | A7 (117) [117] | A#7 (118) [118] | B7 (119) [119] | C8 (120) [120] | C#8 (121) [121] | D8 (122) [122] | D#8 (123) [123] | E8 (124) [124] | F8 (125) [125] | F#8 (126) [126] | G8 (127) [127]"
+                           destination-uid="keyboardcomponent-839330684295" destination-property="initial-lowest-key"/>
+          <PropertyChooser visible="0" include-in-panel-menu="1" id="Key Width" target-mode="menu"
+                           definitions="Tiny [18] | Narrow [26] | Normal [38] | Wide [46]"
+                           destination-uid="keyboardcomponent-839330684295" destination-property="key-width"/>
+          <KeyboardComponent border="0" padding="2" margin="2" class="iOS_Class Desktop_Class"
+                             key-down-color="FF69668F" mouse-over-color="FF676878" text-label-color="FFA09E9E"
+                             id="" edit-container-id="Utility Strip" lookAndFeel="PopupMenuLookAndFeel"
+                             flex-grow="1.0" edit-mode="1" edit-outline-color="FFC8C8C8" edit-zone-hover-color="17000000"
+                             initial-lowest-key="47" keyboardcomponent-uid="keyboardcomponent-839330684295"
+                             key-width="38"/>
+        </View>
+      </View>
+    </View>
+  </View>
+  <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents"
+        id="Options Icon">
+    <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+    <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+    <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+  </View>
+  <PropertyChooser pos-x="0%" pos-y="85%" pos-width="40" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                   target-mode="menu" short-labels="1" definitions="Small--SM[450] |Medium--MD[600] | Large--LG[950]"
+                   destination-uid="view-839330529125" destination-property="max-width"
+                   combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size"
+                   max-width="600"/>
+</View>

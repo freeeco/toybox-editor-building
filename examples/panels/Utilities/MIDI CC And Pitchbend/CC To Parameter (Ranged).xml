@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="CC To Parameter (Ranged): Maps a MIDI CC to a synth parameter with adjustable input range and depth" padding="6" display="contents" max-width="340" min-width="340"
+        id="CC To Parameter (Ranged)" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Input Window" calculator-uid="Calculator_836771901670" expression="clip(scale(a,b,c+equal_to(b,c),0,1),0,1)"
+                input-a-value="panel:CCRaw_out-836771901669" input-b-value="panel:InMin_val-836771901671"
+                input-c-value="panel:InMax_val-836771901672" output-value-1="panel:Pos_out-836771901673"/>
+    <Calculator id="Scaled Start" calculator-uid="Calculator_836771901674" expression="a*b"
+                input-a-value="panel:Start_val-836771901675" input-b-value="panel:ParamMax_val-836771901676"
+                output-value-1="panel:ScaledStart_out-836771901677"/>
+    <Calculator id="Max Level" calculator-uid="Calculator_836771901678" expression="clip(a+c*b,0,1)*d"
+                input-a-value="panel:Start_val-836771901675" input-b-value="panel:Depth_val-836771901679"
+                input-c-value="panel:enable" input-d-value="panel:ParamMax_val-836771901676"
+                output-value-1="panel:Max_out-836771901680"/>
+    <Calculator id="CC Input" calculator-uid="Calc_839618916836"
+                enable-midi="1" midi-filter="cc" consume-mode="3"
+                position="0" process-band="after_triggers"
+                input-channel="0" enabled="panel:enable"
+                expression="select(equal_to(cc_number, a), dont_output, cc_value)"
+                input-a-value="panel:CCNum_val-836771901668"
+                output-value-1="panel:CCRaw_out-836771901669"/>
+    <Generator generator-uid="Gen_836771901681" position="1" process-band="after_triggers"
+               note-mode="0" input-value="panel:Pos_out-836771901673" min-value="panel:ScaledStart_out-836771901677"
+               max-value="panel:Max_out-836771901680" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffd5ad7b,64% ffdeb480,100% ffdeb480)"
+               corner-radius="6" id="Background" tooltip="CC To Parameter (Ranged): maps a window of an incoming CC onto a range of a parameter. CC values below In Min pin the parameter at Out Start; above In Max pin it at the top of the depth range. Swap In Min and In Max to invert the response."/>
+    <View flex-direction="column" id="Panel">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="0.31">
+        <Text id="Label" text="CC TO PARAMETER" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View id="2 Columns">
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.12"/>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="CC NUMBER" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="CC Number: The incoming MIDI CC number that drives the parameter"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="CC Number--CC" definitions="CC 0 [0] | CC 1 (Modulation Wheel)--CC 1 [1] | CC 2 (Breath)--CC 2 [2] | CC 3 [3] | CC 4 (Foot Pedal)--CC 4 [4] | CC 5 (Portamento Time)--CC 5 [5] | CC 6 [6] | CC 7 (Volume)--CC 7 [7] | CC 8 (Balance)--CC 8 [8] | CC 9 [9] | CC 10 (Pan)--CC 10 [10] | CC 11 (Expression)--CC 11 [11] | CC 12 [12] | CC 13 [13] | CC 14 [14] | CC 15 [15] | CC 16 [16] | CC 17 [17] | CC 18 [18] | CC 19 [19] | CC 20 [20] | CC 21 [21] | CC 22 [22] | CC 23 [23] | CC 24 [24] | CC 25 [25] | CC 26 [26] | CC 27 [27] | CC 28 [28] | CC 29 [29] | CC 30 [30] | CC 31 [31] | CC 32 [32] | CC 33 [33] | CC 34 [34] | CC 35 [35] | CC 36 [36] | CC 37 [37] | CC 38 [38] | CC 39 [39] | CC 40 [40] | CC 41 [41] | CC 42 [42] | CC 43 [43] | CC 44 [44] | CC 45 [45] | CC 46 [46] | CC 47 [47] | CC 48 [48] | CC 49 [49] | CC 50 [50] | CC 51 [51] | CC 52 [52] | CC 53 [53] | CC 54 [54] | CC 55 [55] | CC 56 [56] | CC 57 [57] | CC 58 [58] | CC 59 [59] | CC 60 [60] | CC 61 [61] | CC 62 [62] | CC 63 [63] | CC 64 (Sustain Pedal)--CC 64 [64] | CC 65 (Portamento)--CC 65 [65] | CC 66 (Sostenuto)--CC 66 [66] | CC 67 (Soft Pedal)--CC 67 [67] | CC 68 [68] | CC 69 [69] | CC 70 [70] | CC 71 (Resonance)--CC 71 [71] | CC 72 (Release)--CC 72 [72] | CC 73 (Attack)--CC 73 [73] | CC 74 (Brightness)--CC 74 [74] | CC 75 [75] | CC 76 [76] | CC 77 [77] | CC 78 [78] | CC 79 [79] | CC 80 [80] | CC 81 [81] | CC 82 [82] | CC 83 [83] | CC 84 [84] | CC 85 [85] | CC 86 [86] | CC 87 [87] | CC 88 [88] | CC 89 [89] | CC 90 [90] | CC 91 (Reverb)--CC 91 [91] | CC 92 [92] | CC 93 (Chorus)--CC 93 [93] | CC 94 [94] | CC 95 [95] | CC 96 [96] | CC 97 [97] | CC 98 [98] | CC 99 [99] | CC 100 [100] | CC 101 [101] | CC 102 [102] | CC 103 [103] | CC 104 [104] | CC 105 [105] | CC 106 [106] | CC 107 [107] | CC 108 [108] | CC 109 [109] | CC 110 [110] | CC 111 [111] | CC 112 [112] | CC 113 [113] | CC 114 [114] | CC 115 [115] | CC 116 [116] | CC 117 [117] | CC 118 [118] | CC 119 [119] | CC 120 [120] | CC 121 [121] | CC 122 [122] | CC 123 [123] | CC 124 [124] | CC 125 [125] | CC 126 [126] | CC 127 [127]"
+                             property-variable="1" target-value="panel:CCNum_val-836771901668"
+                             tooltip="CC Number: The incoming MIDI CC number that drives the parameter"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="IN MIN" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="In Min: CC value where the sweep begins - at or below this the parameter sits at Out Start."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                             control-type="carousel" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="In Min--In Min" presets="1st Half[0],2nd Half[64],1st Third[0],2nd Third[43],3rd Third[85],1st Quarter[0],2nd Quarter[32],3rd Quarter[64],4th Quarter[96]"
+                             definitions="0 [0] | 1 [1] | 2 [2] | 3 [3] | 4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8] | 9 [9] | 10 [10] | 11 [11] | 12 [12] | 13 [13] | 14 [14] | 15 [15] | 16 [16] | 17 [17] | 18 [18] | 19 [19] | 20 [20] | 21 [21] | 22 [22] | 23 [23] | 24 [24] | 25 [25] | 26 [26] | 27 [27] | 28 [28] | 29 [29] | 30 [30] | 31 [31] | 32 [32] | 33 [33] | 34 [34] | 35 [35] | 36 [36] | 37 [37] | 38 [38] | 39 [39] | 40 [40] | 41 [41] | 42 [42] | 43 [43] | 44 [44] | 45 [45] | 46 [46] | 47 [47] | 48 [48] | 49 [49] | 50 [50] | 51 [51] | 52 [52] | 53 [53] | 54 [54] | 55 [55] | 56 [56] | 57 [57] | 58 [58] | 59 [59] | 60 [60] | 61 [61] | 62 [62] | 63 [63] | 64 [64] | 65 [65] | 66 [66] | 67 [67] | 68 [68] | 69 [69] | 70 [70] | 71 [71] | 72 [72] | 73 [73] | 74 [74] | 75 [75] | 76 [76] | 77 [77] | 78 [78] | 79 [79] | 80 [80] | 81 [81] | 82 [82] | 83 [83] | 84 [84] | 85 [85] | 86 [86] | 87 [87] | 88 [88] | 89 [89] | 90 [90] | 91 [91] | 92 [92] | 93 [93] | 94 [94] | 95 [95] | 96 [96] | 97 [97] | 98 [98] | 99 [99] | 100 [100] | 101 [101] | 102 [102] | 103 [103] | 104 [104] | 105 [105] | 106 [106] | 107 [107] | 108 [108] | 109 [109] | 110 [110] | 111 [111] | 112 [112] | 113 [113] | 114 [114] | 115 [115] | 116 [116] | 117 [117] | 118 [118] | 119 [119] | 120 [120] | 121 [121] | 122 [122] | 123 [123] | 124 [124] | 125 [125] | 126 [126] | 127 [127]"
+                             property-variable="0" target-value="panel:InMin_val-836771901671"
+                             tooltip="In Min: CC value where the sweep begins - at or below this the parameter sits at Out Start."/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="IN MAX" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="In Max: CC value where the sweep ends - at or above this the parameter sits at the top of the depth range. Set below In Min to invert the response."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                             control-type="carousel" default="127" lookAndFeel="PopupMenuLookAndFeel"
+                             id="In Max--In Max" presets="63,127,42,84,127,31,63,95,127" definitions="0 [0] | 1 [1] | 2 [2] | 3 [3] | 4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8] | 9 [9] | 10 [10] | 11 [11] | 12 [12] | 13 [13] | 14 [14] | 15 [15] | 16 [16] | 17 [17] | 18 [18] | 19 [19] | 20 [20] | 21 [21] | 22 [22] | 23 [23] | 24 [24] | 25 [25] | 26 [26] | 27 [27] | 28 [28] | 29 [29] | 30 [30] | 31 [31] | 32 [32] | 33 [33] | 34 [34] | 35 [35] | 36 [36] | 37 [37] | 38 [38] | 39 [39] | 40 [40] | 41 [41] | 42 [42] | 43 [43] | 44 [44] | 45 [45] | 46 [46] | 47 [47] | 48 [48] | 49 [49] | 50 [50] | 51 [51] | 52 [52] | 53 [53] | 54 [54] | 55 [55] | 56 [56] | 57 [57] | 58 [58] | 59 [59] | 60 [60] | 61 [61] | 62 [62] | 63 [63] | 64 [64] | 65 [65] | 66 [66] | 67 [67] | 68 [68] | 69 [69] | 70 [70] | 71 [71] | 72 [72] | 73 [73] | 74 [74] | 75 [75] | 76 [76] | 77 [77] | 78 [78] | 79 [79] | 80 [80] | 81 [81] | 82 [82] | 83 [83] | 84 [84] | 85 [85] | 86 [86] | 87 [87] | 88 [88] | 89 [89] | 90 [90] | 91 [91] | 92 [92] | 93 [93] | 94 [94] | 95 [95] | 96 [96] | 97 [97] | 98 [98] | 99 [99] | 100 [100] | 101 [101] | 102 [102] | 103 [103] | 104 [104] | 105 [105] | 106 [106] | 107 [107] | 108 [108] | 109 [109] | 110 [110] | 111 [111] | 112 [112] | 113 [113] | 114 [114] | 115 [115] | 116 [116] | 117 [117] | 118 [118] | 119 [119] | 120 [120] | 121 [121] | 122 [122] | 123 [123] | 124 [124] | 125 [125] | 126 [126] | 127 [127]"
+                             property-variable="127" target-value="panel:InMax_val-836771901672"
+                             tooltip="In Max: CC value where the sweep ends - at or above this the parameter sits at the top of the depth range. Set below In Min to invert the response."/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                  pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                  font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter the CC controls"/>
+            <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                             lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen_836771901681"
+                             destination-property="parameter" raw-value="panel:Param_state-836771901682"
+                             destination-max="panel:ParamMax_val-836771901676" tooltip="Parameter: The synth parameter the CC controls"
+                             panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+            <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                  destination-uid="Gen_836771901681" destination-property="parameter"
+                                  destination-max="panel:ParamMax_val-836771901676" placeholder="None"
+                                  lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                  dragger-icon-line-width="1.6" parameter="t1_pitch" dont-snap-to-pixels="1"
+                                  short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter the CC controls"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Out Start: the parameter position when the CC is at or below In Min."/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Start--Start" property-variable="0" target-value="panel:Start_val-836771901675"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             parameter="macro_knob_1" tooltip="Start: the parameter position when the CC is at or below In Min."/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Out Depth: how far above Out Start the parameter travels across the CC window - the top of the range is clipped at the parameter maximum."/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Depth--Depth" property-variable="1" target-value="panel:Depth_val-836771901679"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             parameter="macro_knob_2" tooltip="Depth: how far above Out Start the parameter travels across the CC window - the top of the range is clipped at the parameter maximum."/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.12"/>
+      </View>
+      <OutputPort name="CC Number" value="panel:CCNum_val-836771901668"/>
+      <OutputPort name="In Min" value="panel:InMin_val-836771901671"/>
+      <OutputPort name="In Max" value="panel:InMax_val-836771901672"/>
+      <OutputPort name="Param Max" value="panel:ParamMax_val-836771901676"/>
+      <OutputPort name="Start" value="panel:Start_val-836771901675"/>
+      <OutputPort name="Depth" value="panel:Depth_val-836771901679"/>
+    </View>
+  </View>
+</_multiCopy>

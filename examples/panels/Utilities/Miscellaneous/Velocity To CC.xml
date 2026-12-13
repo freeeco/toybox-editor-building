@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Velocity To CC: Converts incoming note velocity into a MIDI CC message" padding="6" display="contents" max-width="200" min-width="200"
+        id="Velocity To CC" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Velocity Input" calculator-uid="Calc_840311955991"
+                enable-midi="1" midi-filter="note" consume-mode="3"
+                position="0" process-band="after_triggers"
+                input-channel="panel:InChan_val-840311955992" input-low-note="0" input-high-note="127"
+                enabled="panel:enable"
+                expression="select(greater_than(vel,0), dont_output, vel)"
+                output-value-1="panel:VelRaw_out-840311955995"/>
+    <Generator generator-uid="Gen_840311955991" position="1" process-band="after_triggers"
+               note-mode="0" input-value="panel:VelRaw_out-840311955995"
+               input-min-value="1" input-max-value="127"
+               min-value="0" max-value="127"
+               cc-number="panel:OutCC_val-840311955993" midi-channel="panel:OutChan_val-840311955994"
+               enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffc08383,64% ffc88888,100% ffc88888)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="VELOCITY TO CC" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="IN CH" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="In Ch: Which MIDI channel to take velocity from - Omni listens on all"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="In Ch--In Ch" definitions="Omni [0] | Ch 1 [1] | Ch 2 [2] | Ch 3 [3] | Ch 4 [4] | Ch 5 [5] | Ch 6 [6] | Ch 7 [7] | Ch 8 [8] | Ch 9 [9] | Ch 10 [10] | Ch 11 [11] | Ch 12 [12] | Ch 13 [13] | Ch 14 [14] | Ch 15 [15] | Ch 16 [16]"
+                         property-variable="0" target-value="panel:InChan_val-840311955992"
+                         tooltip="In Ch: Which MIDI channel to take velocity from - Omni listens on all"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="OUT CC" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Out CC: The CC number sent when a note arrives"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Out CC--Out CC" definitions="CC 0 [0] | CC 1 (Modulation Wheel)--CC 1 [1] | CC 2 (Breath)--CC 2 [2] | CC 3 [3] | CC 4 (Foot Pedal)--CC 4 [4] | CC 5 (Portamento Time)--CC 5 [5] | CC 6 [6] | CC 7 (Volume)--CC 7 [7] | CC 8 (Balance)--CC 8 [8] | CC 9 [9] | CC 10 (Pan)--CC 10 [10] | CC 11 (Expression)--CC 11 [11] | CC 12 [12] | CC 13 [13] | CC 14 [14] | CC 15 [15] | CC 16 [16] | CC 17 [17] | CC 18 [18] | CC 19 [19] | CC 20 [20] | CC 21 [21] | CC 22 [22] | CC 23 [23] | CC 24 [24] | CC 25 [25] | CC 26 [26] | CC 27 [27] | CC 28 [28] | CC 29 [29] | CC 30 [30] | CC 31 [31] | CC 32 [32] | CC 33 [33] | CC 34 [34] | CC 35 [35] | CC 36 [36] | CC 37 [37] | CC 38 [38] | CC 39 [39] | CC 40 [40] | CC 41 [41] | CC 42 [42] | CC 43 [43] | CC 44 [44] | CC 45 [45] | CC 46 [46] | CC 47 [47] | CC 48 [48] | CC 49 [49] | CC 50 [50] | CC 51 [51] | CC 52 [52] | CC 53 [53] | CC 54 [54] | CC 55 [55] | CC 56 [56] | CC 57 [57] | CC 58 [58] | CC 59 [59] | CC 60 [60] | CC 61 [61] | CC 62 [62] | CC 63 [63] | CC 64 (Sustain Pedal)--CC 64 [64] | CC 65 (Portamento)--CC 65 [65] | CC 66 (Sostenuto)--CC 66 [66] | CC 67 (Soft Pedal)--CC 67 [67] | CC 68 [68] | CC 69 [69] | CC 70 [70] | CC 71 (Resonance)--CC 71 [71] | CC 72 (Release)--CC 72 [72] | CC 73 (Attack)--CC 73 [73] | CC 74 (Brightness)--CC 74 [74] | CC 75 [75] | CC 76 [76] | CC 77 [77] | CC 78 [78] | CC 79 [79] | CC 80 [80] | CC 81 [81] | CC 82 [82] | CC 83 [83] | CC 84 [84] | CC 85 [85] | CC 86 [86] | CC 87 [87] | CC 88 [88] | CC 89 [89] | CC 90 [90] | CC 91 (Reverb)--CC 91 [91] | CC 92 [92] | CC 93 (Chorus)--CC 93 [93] | CC 94 [94] | CC 95 [95] | CC 96 [96] | CC 97 [97] | CC 98 [98] | CC 99 [99] | CC 100 [100] | CC 101 [101] | CC 102 [102] | CC 103 [103] | CC 104 [104] | CC 105 [105] | CC 106 [106] | CC 107 [107] | CC 108 [108] | CC 109 [109] | CC 110 [110] | CC 111 [111] | CC 112 [112] | CC 113 [113] | CC 114 [114] | CC 115 [115] | CC 116 [116] | CC 117 [117] | CC 118 [118] | CC 119 [119] | CC 120 [120] | CC 121 [121] | CC 122 [122] | CC 123 [123] | CC 124 [124] | CC 125 [125] | CC 126 [126] | CC 127 [127]"
+                         property-variable="1" target-value="panel:OutCC_val-840311955993"
+                         tooltip="Out CC: The CC number sent when a note arrives"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="OUT CH" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Out Ch: The MIDI channel the CC is sent on"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Out Ch--Out Ch" definitions="Ch 1 [1] | Ch 2 [2] | Ch 3 [3] | Ch 4 [4] | Ch 5 [5] | Ch 6 [6] | Ch 7 [7] | Ch 8 [8] | Ch 9 [9] | Ch 10 [10] | Ch 11 [11] | Ch 12 [12] | Ch 13 [13] | Ch 14 [14] | Ch 15 [15] | Ch 16 [16]"
+                         property-variable="1" target-value="panel:OutChan_val-840311955994"
+                         tooltip="Out Ch: The MIDI channel the CC is sent on"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="In Channel" value="panel:InChan_val-840311955992"/>
+      <OutputPort name="Out CC" value="panel:OutCC_val-840311955993"/>
+      <OutputPort name="Out Channel" value="panel:OutChan_val-840311955994"/>
+    </View>
+  </View>
+</_multiCopy>

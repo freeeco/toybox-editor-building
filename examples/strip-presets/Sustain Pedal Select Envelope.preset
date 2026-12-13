@@ -1,0 +1,14 @@
+<gui-patch selective-load="1">
+  <guiNodes>
+    <guiNode nodeID="Utility Strip" fast-load="1">
+      <nodeXML>
+        <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel"
+                opacity-value="panel:enable" opacity="0.5">
+          <MidiTrigger miditrigger-uid="MidiTrigger_840320465027" id="Select Envelope Bank" consume-mode-value="1" cc-to-select-enable-value="1"
+                       cc-to-select-cc-number-value="64" select-type-value="2" select-value-id="envelopes:b_envelopes_enabled"
+                       select-start-value="0" select-max-value="1"/>
+        </View>
+      </nodeXML>
+    </guiNode>
+  </guiNodes>
+</gui-patch>

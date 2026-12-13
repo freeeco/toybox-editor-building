@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="X-Y Pad: Drives up to three parameters from a single X-Y pad"
+      padding="6" display="contents" max-width="650" min-width="790"
+      id="XY Panel" view-uid="View_uid-839334253413" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Generator generator-uid="Gen1_839334253414" position="0" process-band="after_triggers"
+             note-mode="0" input-value="panel:XVal_out-839334253415" min-value="panel:ScaledStart1_out-839334253416"
+             max-value="panel:Max1_out-839334253417" enabled="panel:enable"/>
+  <Calculator id="Scaled Start 1" calculator-uid="Calculator_839334253418"
+              expression="a*b" input-a-value="panel:Start1_val-839334253419"
+              input-b-value="panel:ParamMax1_val-839334253420" output-value-1="panel:ScaledStart1_out-839334253416"/>
+  <Calculator id="Max 1" calculator-uid="Calculator_839334253421" expression="clip(a+c*b,0,1)*d"
+              input-a-value="panel:Start1_val-839334253419" input-b-value="panel:Amount1_val-839334253422"
+              input-c-value="panel:enable" input-d-value="panel:ParamMax1_val-839334253420"
+              output-value-1="panel:Max1_out-839334253417"/>
+  <Generator generator-uid="Gen2_839334253423" position="0" process-band="after_triggers"
+             note-mode="0" input-value="panel:YVal_out-839334253424" min-value="panel:ScaledStart2_out-839334253425"
+             max-value="panel:Max2_out-839334253426" enabled="panel:enable"/>
+  <Calculator id="Scaled Start 2" calculator-uid="Calculator_839334253427"
+              expression="a*b" input-a-value="panel:Start2_val-839334253428"
+              input-b-value="panel:ParamMax2_val-839334253429" output-value-1="panel:ScaledStart2_out-839334253425"/>
+  <Calculator id="Max 2" calculator-uid="Calculator_839334253430" expression="clip(a+c*b,0,1)*d"
+              input-a-value="panel:Start2_val-839334253428" input-b-value="panel:Amount2_val-839334253431"
+              input-c-value="panel:enable" input-d-value="panel:ParamMax2_val-839334253429"
+              output-value-1="panel:Max2_out-839334253426"/>
+  <Generator generator-uid="Gen3_839334253432" position="0" process-band="after_triggers"
+             note-mode="0" input-value="panel:ZVal_out-839334253433" min-value="panel:ScaledStart3_out-839334253434"
+             max-value="panel:Max3_out-839334253435" enabled="panel:enable"/>
+  <Calculator id="Scaled Start 3" calculator-uid="Calculator_839334253436"
+              expression="a*b" input-a-value="panel:Start3_val-839334253437"
+              input-b-value="panel:ParamMax3_val-839334253438" output-value-1="panel:ScaledStart3_out-839334253434"/>
+  <Calculator id="Max 3" calculator-uid="Calculator_839334253439" expression="clip(a+c*b,0,1)*d"
+              input-a-value="panel:Start3_val-839334253437" input-b-value="panel:Amount3_val-839334253440"
+              input-c-value="panel:enable" input-d-value="panel:ParamMax3_val-839334253438"
+              output-value-1="panel:Max3_out-839334253435"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ffc08383,64% ffc88888,100% ffc88888)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="X-Y PAD" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View id="5 Columns" min-width="650" max-width="650">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.15"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="xy-Item"
+              border-color="" background-color="00000000">
+          <XYDragComponent padding="6" xy-drag-handle="FFFFFFFF" xy-drag-handle-ring="FFFFFFFF"
+                           xy-horizontal="2AFFFFFF" xy-vertical="2AFFFFFF" xy-drag-handle-over="FFFFFFFF"
+                           xy-horizontal-over="76FFFFFF" xy-vertical-over="76FFFFFF" xy-drag-handle-selected="FFFFFFFF"
+                           xy-jump-to-click="1" xydragcomponent-uid="xydragcomponent-839334253441"
+                           parameter-x="macro_knob_1" parameter-y="macro_knob_2" parameter-z="macro_knob_3"
+                           output-value-x="panel:XVal_out-839334253415" output-value-y="panel:YVal_out-839334253424"
+                           output-value-z="panel:ZVal_out-839334253433" tooltip="X-Y Pad: Drag to sweep the X and Y parameters together; pressing the pad drives the Z parameter"
+                           xy-drag-handle-outer-ring="FFFFFFFF"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="X" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="0%" pos-y="34.2857%" pos-width="46%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                editable="1" font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter driven by the pad's horizontal axis"/>
+          <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen1_839334253414"
+                           destination-property="parameter" raw-value="panel:Param1_state-839334253442"
+                           destination-max="panel:ParamMax1_val-839334253420" tooltip="Parameter: The synth parameter driven by the pad's horizontal axis"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+          <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                destination-uid="Gen1_839334253414" destination-property="parameter"
+                                destination-max="panel:ParamMax1_val-839334253420" placeholder="None"
+                                lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                dragger-icon-line-width="1.6" parameter="None" dont-snap-to-pixels="1"
+                                short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set the synth parameter driven by the pad's horizontal axis"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: The value this parameter sits at when the pad is fully left"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start (X)--Start X" property-variable="0" target-value="panel:Start1_val-839334253419"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: The value this parameter sits at when the pad is fully left"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: How far up the horizontal axis pushes this parameter"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth (X)--Depth X" property-variable="1" target-value="panel:Amount1_val-839334253422"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: How far up the horizontal axis pushes this parameter"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="Y" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="0%" pos-y="34.2857%" pos-width="46%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                editable="1" font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter driven by the pad's vertical axis"/>
+          <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen2_839334253423"
+                           destination-property="parameter" raw-value="panel:Param2_state-839334253443"
+                           destination-max="panel:ParamMax2_val-839334253429" tooltip="Parameter: The synth parameter driven by the pad's vertical axis"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+          <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                destination-uid="Gen2_839334253423" destination-property="parameter"
+                                destination-max="panel:ParamMax2_val-839334253429" placeholder="None"
+                                lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                dragger-icon-line-width="1.6" parameter="None" dont-snap-to-pixels="1"
+                                short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set the synth parameter driven by the pad's vertical axis"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: The value this parameter sits at when the pad is fully down"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start (Y)--Start Y" property-variable="0" target-value="panel:Start2_val-839334253428"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: The value this parameter sits at when the pad is fully down"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: How far up the vertical axis pushes this parameter"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth (Y)--Depth Y" property-variable="1" target-value="panel:Amount2_val-839334253431"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: How far up the vertical axis pushes this parameter"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="Z" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="0%" pos-y="34.2857%" pos-width="46%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                editable="1" font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter driven by pressing the pad"/>
+          <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen3_839334253432"
+                           destination-property="parameter" raw-value="panel:Param3_state-839334253444"
+                           destination-max="panel:ParamMax3_val-839334253438" tooltip="Parameter: The synth parameter driven by pressing the pad"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+          <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                destination-uid="Gen3_839334253432" destination-property="parameter"
+                                destination-max="panel:ParamMax3_val-839334253438" placeholder="None"
+                                lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                dragger-icon-line-width="1.6" parameter="None" dont-snap-to-pixels="1"
+                                short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set the synth parameter driven by pressing the pad"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: The value this parameter sits at when the pad is not being touched"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start (Press)--Start Prs" property-variable="0" target-value="panel:Start3_val-839334253437"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: The value this parameter sits at when the pad is not being touched"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: How far up pressing the pad pushes this parameter"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth (Press)--Depth Prs" property-variable="1" target-value="panel:Amount3_val-839334253440"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: How far up pressing the pad pushes this parameter"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.12"/>
+    </View>
+    <OutputPort name="X" value="panel:XVal_out-839334253415"/>
+    <OutputPort name="Y" value="panel:YVal_out-839334253424"/>
+    <OutputPort name="Z" value="panel:ZVal_out-839334253433"/>
+    <OutputPort name="Param Max 1" value="panel:ParamMax1_val-839334253420"/>
+    <OutputPort name="Start (X)" value="panel:Start1_val-839334253419"/>
+    <OutputPort name="Depth (X)" value="panel:Amount1_val-839334253422"/>
+    <OutputPort name="Param Max 2" value="panel:ParamMax2_val-839334253429"/>
+    <OutputPort name="Start (Y)" value="panel:Start2_val-839334253428"/>
+    <OutputPort name="Depth (Y)" value="panel:Amount2_val-839334253431"/>
+    <OutputPort name="Param Max 3" value="panel:ParamMax3_val-839334253438"/>
+    <OutputPort name="Start (Press)" value="panel:Start3_val-839334253437"/>
+    <OutputPort name="Depth (Press)" value="panel:Amount3_val-839334253440"/>
+  </View>
+  <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents"
+        id="Options Icon" pass-mouse-clicks="1">
+    <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+    <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+    <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+  </View>
+  <PropertyChooser pos-x="0%" pos-y="86%" pos-width="24" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                   target-mode="menu" short-labels="1" definitions="Just Pad--JP[210] |All Controls--AC[650]"
+                   destination-uid="View_uid-839334253413" destination-property="max-width"
+                   combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size / number of controls"
+                   max-width="650"/>
+</View>

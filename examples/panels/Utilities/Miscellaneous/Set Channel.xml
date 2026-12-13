@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Set Channel: Sets the MIDI output channel for the notes passing through" padding="6" display="contents" max-width="200" min-width="200" id="Set Channel" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Mapper mapper-uid="Mapper_836400300000" position="0" process-band="after_triggers" id="Set Channel Mapper" input-low-note="0" input-high-note="127"
+            delay-input-for-settle="0" delay="0" sync-to-host="0" consume-mode="1"
+            chord="0" chord-mode="0" chord-bank-mode="0" output-channel="panel:Chan_val-836400300001" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff8e6ba6,64% ff9670ad,100% ff9670ad)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="SET CHANNEL" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+              lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+              pos-y="31.9149%" opacity="1"/>
+      </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+        border-color="" background-color="00000000">
+        <Text id="Label" text="CHANNEL" stretch="1" margin="0" padding="0" border="0"
+          background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+          pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+          justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+          tooltip="Channel: re-tags every note to this MIDI channel"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                 control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                 id="Channel--Channel" definitions="Ch 1 [1] | Ch 2 [2] | Ch 3 [3] | Ch 4 [4] | Ch 5 [5] | Ch 6 [6] | Ch 7 [7] | Ch 8 [8] | Ch 9 [9] | Ch 10 [10] | Ch 11 [11] | Ch 12 [12] | Ch 13 [13] | Ch 14 [14] | Ch 15 [15] | Ch 16 [16]"
+                 property-variable="1" target-value="panel:Chan_val-836400300001"
+                 tooltip="Channel: re-tags every note to this MIDI channel"/>
+      </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Blank"
+        border-color="" background-color="00000000"/>
+          <View margin="0" padding="0" border="0" display="contents" id="Blank"
+        border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Channel" value="panel:Chan_val-836400300001"/>
+    </View>
+  </View>
+</_multiCopy>

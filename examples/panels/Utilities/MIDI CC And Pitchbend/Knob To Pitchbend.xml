@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Knob To Pitchbend: Sends MIDI pitchbend messages from a knob"
+      padding="6" display="contents" max-width="200" min-width="200"
+      id="Knob To Pitchbend" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Generator generator-uid="Generator_838584470847" position="0" process-band="after_triggers"
+             id="Knob To Pitchbend" input-value="panel:Knob_val-838584470848"
+             min-value="0" max-value="16383" pitchbend-enable="1" midi-channel="panel:Chan_val-838584470849"
+             consume-mode="0" enabled="panel:enable"/>
+  <Calculator calculator-uid="Calculator_838585998219" id="Map Channel" input-a-parameter="pitchbend_mode"
+              output-value-1="panel:Chan_val-838584470849" input-b-value="panel:Chan_normal-838586144448"
+              input-d-value="panel:Chan_note-838586188772" input-c-value="panel:Chan_voice-838586169814"
+              expression="select(a,b,c,d)"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ffc08383,64% ffc88888,100% ffc88888)"
+             corner-radius="6" id="Background"/>
+  <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+        flex-direction="column">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="1">
+      <Text id="Label" text="KNOB TO PITCHBEND" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="PITCHBEND" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="Pitchbend: The bend position sent out. Centre = no bend, fully left = maximum bend down, fully right = maximum bend up."/>
+      <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                       control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                       id="Pitchbend--Pitchbend" property-variable="0.5" target-value="panel:Knob_val-838584470848"
+                       filmstrip="Blank_IconKnobV3_2_bi_png" num-filmstrip-images="128"
+                       slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                       parameter="macro_knob_1" tooltip="Pitchbend: The bend position sent out. Centre = no bend, fully left = maximum bend down, fully right = maximum bend up."/>
+    </View>
+    <View display="tabbed" tab-height="0" id="Tabbed" parameter="pitchbend_mode">
+      <View margin="0" padding="0" border="0" display="contents" id="Normal"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="CHANNEL" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Channel: The MIDI channel the pitchbend is sent out on."/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Channel--Channel" definitions="Ch 1 [1] | Ch 2 [2] | Ch 3 [3] | Ch 4 [4] | Ch 5 [5] | Ch 6 [6] | Ch 7 [7] | Ch 8 [8] | Ch 9 [9] | Ch 10 [10] | Ch 11 [11] | Ch 12 [12] | Ch 13 [13] | Ch 14 [14] | Ch 15 [15] | Ch 16 [16]"
+                         property-variable="1" tooltip="Channel: The MIDI channel the pitchbend is sent out on."
+                         target-value="panel:Chan_normal-838586144448"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Voice"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="TARGET" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Target: Sets the target for the pitchbend messages, in Voice Mode the pitchbend messages can target individual polyphonic voices, in Note Mode the pitchbend messages can target individual notes"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Target (Voice)--Trg Voice" definitions="All [1] | Voice 1 [2] | Voice 2 [3] | Voice 3 [4] | Voice 4 [5] | Voice 5 [6]"
+                         property-variable="1" target-value="panel:Chan_voice-838586169814"
+                         tooltip="Target: Sets the target for the pitchbend messages, in Voice Mode the pitchbend messages can target individual polyphonic voices, in Note Mode the pitchbend messages can target individual notes"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Note"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="TARGET" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Target: Sets the target for the pitchbend messages, in Voice Mode the pitchbend messages can target individual polyphonic voices, in Note Mode the pitchbend messages can target individual notes"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                         control-type="carousel" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Target (Pitch)--Trg Pitch" definitions="All [1] | C [2] | C# [3] | D [4] | D# [5] | E [6] | F [7] | F# [8] | G [9] | G# [10] | A [11] | A# [12] | B [13]"
+                         property-variable="1" target-value="panel:Chan_note-838586188772"
+                         tooltip="Target: Sets the target for the pitchbend messages, in Voice Mode the pitchbend messages can target individual polyphonic voices, in Note Mode the pitchbend messages can target individual notes"/>
+      </View>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="MODE" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="Pitchbend Mode: Sets how the synth responds to incoming MIDI pitchbend messages on different MIDI channels. Normal = The synth responds globally to pitchbend messages on any channel. Voice = pitchbend messages on channel 1 are applied globally to the synth, pitchbend messages on channel 2 to 6 are applied to each of the polyphonic voices independently. Note = pitchbend messages on channel 1 are applied globally to the synth, pitchbend messages on channel 2 to 13 are applied to each note (C, C#, D, D#, E, F etc) independently"/>
+      <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                       control-type="menu" lookAndFeel="PopupMenuLookAndFeel" id="Pitchbend Mode--PB Mode"
+                       definitions="Normal--Norm [0] | Voice [1] | Note [2]" property-variable="1"
+                       tooltip="Pitchbend Mode: Sets how the synth responds to incoming MIDI pitchbend messages on different MIDI channels. Normal = The synth responds globally to pitchbend messages on any channel. Voice = pitchbend messages on channel 1 are applied globally to the synth, pitchbend messages on channel 2 to 6 are applied to each of the polyphonic voices independently. Note = pitchbend messages on channel 1 are applied globally to the synth, pitchbend messages on channel 2 to 13 are applied to each note (C, C#, D, D#, E, F etc) independently"
+                       parameter="pitchbend_mode"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+          border-color="" background-color="00000000" flex-grow="0.15"
+          pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+    <OutputPort name="Pitchbend" value="panel:Knob_val-838584470848"/>
+    <OutputPort name="Channel" value="panel:Chan_normal-838586144448"/>
+    <OutputPort name="Target (Voice)" value="panel:Chan_voice-838586169814"/>
+    <OutputPort name="Target (Pitch)" value="panel:Chan_note-838586188772"/>
+  </View>
+</View>

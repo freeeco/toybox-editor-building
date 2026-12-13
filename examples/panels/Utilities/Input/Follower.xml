@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Follower: Follows an internal signal of the plugin, smooths it with Attack and Decay, and sends it to a parameter or control" padding="6" display="contents" max-width="340" min-width="340"
+      id="Follower" view-uid="view_839457839361" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <ImageMeter RNBO-buffer="meters" buffer-index="-1" imagemeter-uid="imagemeter-839457267244" refresh-hz="400"
+              output-value="panel:Source_out-839457839369" visible="0" id="Source Meter"/>
+  <Calculator id="Attack" calculator-uid="Calculator_839457839362" expression="20000*a*a*a"
+              input-a-value="panel:Attack_val-839457839363" output-value-1="panel:Attack_out-839457839364"/>
+  <Calculator id="Decay" calculator-uid="Calculator_839497950829" expression="20000*a*a*a"
+              input-a-value="panel:Decay_val-839497950830" output-value-1="panel:Decay_out-839497950831"/>
+  <Calculator id="Range" calculator-uid="Calculator_839457839365" expression="a+b*c"
+              input-a-value="panel:Start_val-839457839366" input-b-value="panel:Source_out-839457839369"
+              input-c-value="panel:Depth_val-839457839367" output-value-1="panel:Range_out-839457839368"/>
+  <Generator generator-uid="Gen1_839457839370" position="0" process-band="after_triggers"
+             note-mode="0" input-value="panel:Range_out-839457839368" max-value="panel:ParamMax_val-839457839371"
+             smooth-mode="1" smooth-up-ms="panel:Attack_out-839457839364"
+             smooth-down-ms="panel:Decay_out-839497950831" enabled="panel:enable"
+             parameter=""/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ff7a80a8,64% ff8086b0,100% ff8086b0)"
+             corner-radius="6" id="Background" tooltip="Follower: Follows an internal signal of the plugin, smooths it with attack and decay and sends it to a parameter"/>
+  <View flex-direction="column" id="Panel">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="FOLLOWER" stretch="1" margin="0" padding="0"
+            border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+            pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+            font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View id="2 Columns" min-width="340" max-width="340">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.18"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Evaluate input-a-value="panel:Source_out-839457839369" expression="0.15+0.85*clip(a,0,1)"
+                    output-value-1="panel:Source_led-839496301406"/>
+          <Circle pos-x="44.5%" pos-y="33.3333%" pos-width="15" pos-height="15" padding="4" glow-radius="5" glow-opacity="0.35"
+                  id="LED" opacity-value="panel:Source_led-839496301406" opacity="0"
+                  dont-snap-to-pixels="1"/>
+          <Text id="Label" text="SOURCE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="4.86111%" pos-y="33.3333%"
+                pos-width="40.2778%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Source: the internal plugin signal the follower tracks"/>
+          <PropertyChooser pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Source Menu" target-mode="menu"
+                           short-labels="1" destination-uid="imagemeter-839457267244"
+                           destination-property="buffer-index"
+                           definitions="system:plugin_function_names"
+                           tooltip="Source: the internal plugin signal the follower tracks"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="ATTACK" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Attack: how long the parameter takes to glide up to a rising source value - fully down is instant"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Attack--Attack" property-variable="0.1" parameter="macro_knob_1"
+                           target-value="panel:Attack_val-839457839363" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Attack: how long the parameter takes to glide up to a rising source value - fully down is instant"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DECAY" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Decay: how long the parameter takes to glide down to a falling source value - fully down is instant"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Decay--Decay" property-variable="0.1" parameter="macro_knob_4"
+                           target-value="panel:Decay_val-839497950830" filmstrip="Blank_IconKnobV3_2_png"
+                           num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Decay: how long the parameter takes to glide down to a falling source value - fully down is instant"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter the follower controls"/>
+          <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="Gen1_839457839370"
+                           destination-property="parameter" raw-value="panel:Param_state-839457839372"
+                           destination-max="panel:ParamMax_val-839457839371" tooltip="Parameter: The synth parameter the follower controls"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+          <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                                destination-uid="Gen1_839457839370" destination-property="parameter"
+                                destination-max="panel:ParamMax_val-839457839371" placeholder="None"
+                                lookAndFeel="PopupMenuLookAndFeel" label-text="00000000" dragger-icon="71FFFFFF"
+                                dragger-icon-line-width="1.6" parameter="None" dont-snap-to-pixels="1"
+                                short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set the synth parameter the follower controls"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Start: The value the parameter sits at when the source is at zero"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Start--Start" property-variable="0" target-value="panel:Start_val-839457839366"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Start: The value the parameter sits at when the source is at zero"
+                           parameter="macro_knob_2"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Depth: How far up the source pushes the parameter"/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Depth--Depth" property-variable="1" target-value="panel:Depth_val-839457839367"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           tooltip="Depth: How far up the source pushes the parameter" parameter="macro_knob_3"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.18"/>
+    </View>
+    <InputPort name="Source" value="panel:Source_out-839457839369"/>
+    <OutputPort name="Attack" value="panel:Attack_val-839457839363"/>
+    <OutputPort name="Decay" value="panel:Decay_val-839497950830"/>
+    <OutputPort name="Param Max" value="panel:ParamMax_val-839457839371"/>
+    <OutputPort name="Start" value="panel:Start_val-839457839366"/>
+    <OutputPort name="Depth" value="panel:Depth_val-839457839367"/>
+  </View>
+  <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents"
+        id="Options Icon">
+    <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+    <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+    <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+            fill="75FFFFFF"/>
+  </View>
+  <PropertyChooser pos-x="0%" pos-y="85%" pos-width="40" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                   target-mode="menu" short-labels="1" definitions="Minimize--MI[200] | Full--FL[340]"
+                   destination-uid="view_839457839361" destination-property="max-width"
+                   combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size / number of controls"
+                   max-width="200"/>
+</View>

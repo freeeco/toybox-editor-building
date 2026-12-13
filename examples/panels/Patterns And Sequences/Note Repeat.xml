@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319094223" id="Note Repeat" trigger-colour="ff8c7e45" trigger-label="REPEAT"
+               tooltip="This range of keys repeats the played notes" select-low-note-value="0"
+               select-high-note-value="127" consume-mode-value="0" select-enabled-value="panel:enable"/>
+  <View tooltip="Note Repeat: Repeats held notes at a synced or free-running rate" padding="6"
+        display="contents" max-width="200" min-width="200" id="Note Repeat"
+        view-uid="view_839534810135" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <LFO sync-to-host="panel:Sync_val-839578939446" input-low-note="0" input-high-note="127" trigger-mode="4"
+         lfo-uid="LFO_839171103273" position="0" process-band="after_triggers"
+         id="Note Repeat LFO" note-count="panel:Count_val-839578939449"
+         frequency="panel:Freq_val-839578939448"
+         note-number-min="panel:Select-Note-Count_target-value-839171103275"
+         note-number-max="panel:Select-Note-Count_target-value-839171103275"
+         use-input-note-number="panel:Fixed-Note_output-value-1-839171103276"
+         use-input-note-velocity="panel:Fixed-Vel_output-value-1-839534810138"
+         min-value="panel:Velocity_out-839534810141" max-value="panel:Velocity_out-839534810141"
+         consume-mode="1" note-mode="2" enabled="panel:enable"/>
+    <PropertyChooser visible="0" include-in-panel-menu="1" id="Speed Mode" target-mode="menu" definitions="Straight [1/4 [4] | 1/8 [8] | 1/16 [16] | 1/32 [32] | 1/64 [64]] | Straight &amp; Triplet [1/4 [4] | 1/4T [6] | 1/8 [8] | 1/8T [12] | 1/16 [16] | 1/16T [24] | 1/32 [32] | 1/32T [48] | 1/64 [64]]"
+
+                     destination-uid="PropertyControl-839328251388" destination-property="definitions"/>
+    <Calculator id="Fixed Note" expression="1-a" calculator-uid="Calculator_839171103277"
+                input-a-value="panel:Fixed-Note_input-a-value-839171103278" output-value-1="panel:Fixed-Note_output-value-1-839171103276"/>
+    <Calculator id="Fixed Vel" expression="1-a" calculator-uid="Calculator_839534810136"
+                input-a-value="panel:Fixed-Vel_input-a-value-839534810137" output-value-1="panel:Fixed-Vel_output-value-1-839534810138"/>
+    <Calculator id="Velocity" expression="1+126*a" calculator-uid="Calculator_839534810139"
+                input-a-value="panel:Velocity_val-839534810140" output-value-1="panel:Velocity_out-839534810141"/>
+    <Calculator id="Rate Freq" expression="select(a,exp2(6.643856*b),1)" calculator-uid="Calculator_839578939444"
+                input-a-value="panel:Sync_val-839578939446" input-b-value="panel:Rate_val-839578939447"
+                output-value-1="panel:Freq_val-839578939448"/>
+    <Calculator id="Note Count" expression="select(a,1,b)" calculator-uid="Calculator_839578939445"
+                input-a-value="panel:Sync_val-839578939446" input-b-value="panel:speed-value-839171103274"
+                output-value-1="panel:Count_val-839578939449"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffd7ca90,64% ffe0d296,100% ffe0d296)"
+               corner-radius="6" id="Background" tooltip="Note Repeat: Repeats held notes at a synced or free-running rate"/>
+    <View flex-direction="column" id="Panel">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="0.31">
+        <Text id="Label" text="NOTE REPEAT" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View id="2 Columns" min-width="340" max-width="340">
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.18"/>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View display="tabbed" tab-height="0" id="Tabbed" tab-selected="panel:Sync_val-839578939446">
+            <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                  border-color="" background-color="00000000">
+              <Text id="Label" text="RATE" stretch="1" margin="0" padding="0" border="0"
+                    background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                    pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                    justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                    tooltip="Rate: Free-running repeat rate, 1 Hz to 100 Hz"/>
+              <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                               control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                               id="Rate--Rate" property-variable="0.5" target-value="panel:Rate_val-839578939447"
+                               filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                               slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                               tooltip="Rate: Free-running repeat rate, 1 Hz to 100 Hz"
+                               parameter="macro_knob_2" presets="0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                  border-color="" background-color="00000000">
+              <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+                    background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                    pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                    justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                    tooltip="Speed: Selects the speed of the note repeat effect"/>
+              <PropertyControl propertycontrol-uid="PropertyControl-839328251388" pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                               control-type="menu" default="16" lookAndFeel="PopupMenuLookAndFeel"
+                               id="Speed--Speed" definitions="1/4 [4] | 1/4T [6] | 1/8 [8] | 1/8T [12] | 1/16 [16] | 1/16T [24] | 1/32 [32] | 1/32T [48] | 1/64 [64]"
+                               property-variable="2" target-value="panel:speed-value-839171103274"
+                               tooltip="Speed: Selects the speed of the note repeat effect"
+                               parameter="macro_select_1" presets="Kick Roll 8th[8],Kick Roll 16th[16],Kick Buzz[32],Tom Roll[16],Snare Rush[24],Triplet Kick[12],Hat Tick[32],Mid Roll[16],Slow Pulse[8],Held 16th[16],Held Triplet[12],Held Buzz[32]"/>
+            </View>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="FIXED NOTE" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Fixed Note: Sets whether or not the repeated notes will be fixed to a single pitch"/>
+            <PropertyControl pos-x="57.4468%" pos-y="5.71429%" pos-width="22.3404%" pos-height="100%"
+                             control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Fixed Note--Fix Note" property-variable="0" normal-image="Tickbox_Normal_svg"
+                             down-image="Tickbox_Down_svg" target-value="panel:Fixed-Note_input-a-value-839171103278"
+                             tooltip="Fixed Note: Sets whether or not the repeated notes will be fixed to a single pitch"
+                             parameter="macro_button_1" presets="1,1,1,1,1,1,1,1,1,0,0,0"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="NOTE" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Note: Selects the note to play when 'Fixed Note' is enabled"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="60" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Note--Note" definitions="C-2 (0) [0] | C#-2 (1) [1] | D-2 (2) [2] | D#-2 (3) [3] | E-2 (4) [4] | F-2 (5) [5] | F#-2 (6) [6] | G-2 (7) [7] | G#-2 (8) [8] | A-2 (9) [9] | A#-2 (10) [10] | B-2 (11) [11] | C-1 (12) [12] | C#-1 (13) [13] | D-1 (14) [14] | D#-1 (15) [15] | E-1 (16) [16] | F-1 (17) [17] | F#-1 (18) [18] | G-1 (19) [19] | G#-1 (20) [20] | A-1 (21) [21] | A#-1 (22) [22] | B-1 (23) [23] | C0 (24) [24] | C#0 (25) [25] | D0 (26) [26] | D#0 (27) [27] | E0 (28) [28] | F0 (29) [29] | F#0 (30) [30] | G0 (31) [31] | G#0 (32) [32] | A0 (33) [33] | A#0 (34) [34] | B0 (35) [35] | C1 (36) [36] | C#1 (37) [37] | D1 (38) [38] | D#1 (39) [39] | E1 (40) [40] | F1 (41) [41] | F#1 (42) [42] | G1 (43) [43] | G#1 (44) [44] | A1 (45) [45] | A#1 (46) [46] | B1 (47) [47] | C2 (48) [48] | C#2 (49) [49] | D2 (50) [50] | D#2 (51) [51] | E2 (52) [52] | F2 (53) [53] | F#2 (54) [54] | G2 (55) [55] | G#2 (56) [56] | A2 (57) [57] | A#2 (58) [58] | B2 (59) [59] | C3 (60) [60] | C#3 (61) [61] | D3 (62) [62] | D#3 (63) [63] | E3 (64) [64] | F3 (65) [65] | F#3 (66) [66] | G3 (67) [67] | G#3 (68) [68] | A3 (69) [69] | A#3 (70) [70] | B3 (71) [71] | C4 (72) [72] | C#4 (73) [73] | D4 (74) [74] | D#4 (75) [75] | E4 (76) [76] | F4 (77) [77] | F#4 (78) [78] | G4 (79) [79] | G#4 (80) [80] | A4 (81) [81] | A#4 (82) [82] | B4 (83) [83] | C5 (84) [84] | C#5 (85) [85] | D5 (86) [86] | D#5 (87) [87] | E5 (88) [88] | F5 (89) [89] | F#5 (90) [90] | G5 (91) [91] | G#5 (92) [92] | A5 (93) [93] | A#5 (94) [94] | B5 (95) [95] | C6 (96) [96] | C#6 (97) [97] | D6 (98) [98] | D#6 (99) [99] | E6 (100) [100] | F6 (101) [101] | F#6 (102) [102] | G6 (103) [103] | G#6 (104) [104] | A6 (105) [105] | A#6 (106) [106] | B6 (107) [107] | C7 (108) [108] | C#7 (109) [109] | D7 (110) [110] | D#7 (111) [111] | E7 (112) [112] | F7 (113) [113] | F#7 (114) [114] | G7 (115) [115] | G#7 (116) [116] | A7 (117) [117] | A#7 (118) [118] | B7 (119) [119] | C8 (120) [120] | C#8 (121) [121] | D8 (122) [122] | D#8 (123) [123] | E8 (124) [124] | F8 (125) [125] | F#8 (126) [126] | G8 (127) [127]"
+                             property-variable="60" tooltip="Note: Selects the note to play when 'Fixed Note' is enabled"
+                             target-value="panel:Select-Note-Count_target-value-839171103275"
+                             parameter="macro_select_2" presets="36,36,36,48,52,36,72,55,48,60,60,60"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="SYNC" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Sync: Locks the repeat rate to host tempo (note divisions); off = free-running rate in Hz"/>
+            <PropertyControl pos-x="57.4468%" pos-y="5.71429%" pos-width="22.3404%" pos-height="100%"
+                             control-type="button" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Sync--Sync" property-variable="1" normal-image="Tickbox_Normal_svg"
+                             down-image="Tickbox_Down_svg" target-value="panel:Sync_val-839578939446"
+                             tooltip="Sync: Locks the repeat rate to host tempo (note divisions); off = free-running rate in Hz"
+                             parameter="macro_button_3" presets="1,1,1,1,1,1,1,1,1,1,1,1"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="FIXED VEL" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Fixed Vel: Sets whether the repeated notes play at a fixed velocity instead of following the velocity of the played notes"/>
+            <PropertyControl pos-x="57.4468%" pos-y="5.71429%" pos-width="22.3404%" pos-height="100%"
+                             control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Fixed Vel--Fix Vel" property-variable="0" normal-image="Tickbox_Normal_svg"
+                             down-image="Tickbox_Down_svg" target-value="panel:Fixed-Vel_input-a-value-839534810137"
+                             tooltip="Fixed Vel: Sets whether the repeated notes play at a fixed velocity instead of following the velocity of the played notes"
+                             parameter="macro_button_2" presets="0,0,0,0,0,0,0,0,0,0,0,0"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="VELOCITY" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Velocity: Sets the velocity of the repeated notes when 'Fixed Vel' is enabled"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Velocity--Vel" property-variable="1" target-value="panel:Velocity_val-839534810140"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Velocity: Sets the velocity of the repeated notes when 'Fixed Vel' is enabled"
+                             parameter="macro_knob_1" presets="1,1,1,1,1,1,1,1,1,1,1,1"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.18"/>
+      </View>
+      <OutputPort name="Rate" value="panel:Rate_val-839578939447"/>
+      <OutputPort name="Speed" value="panel:speed-value-839171103274"/>
+      <OutputPort name="Fixed Note" value="panel:Fixed-Note_input-a-value-839171103278"/>
+      <OutputPort name="Note" value="panel:Select-Note-Count_target-value-839171103275"/>
+      <OutputPort name="Sync" value="panel:Sync_val-839578939446"/>
+      <OutputPort name="Fixed Vel" value="panel:Fixed-Vel_input-a-value-839534810137"/>
+      <OutputPort name="Velocity" value="panel:Velocity_val-839534810140"/>
+    </View>
+    <View pos-x="0.05%" pos-y="86%" pos-width="55" pos-height="22" display="contents"
+          id="Options Icon">
+      <Circle pos-x="7%" pos-y="30%" pos-width="20%" pos-height="20%" fill="75FFFFFF"/>
+      <Circle pos-x="15.7895%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+              fill="75FFFFFF"/>
+      <Circle pos-x="24.5614%" pos-y="31.8182%" pos-width="19.2982%" pos-height="18.1818%"
+              fill="75FFFFFF"/>
+    </View>
+    <PropertyChooser pos-x="0%" pos-y="85%" pos-width="40" pos-height="15%" lookAndFeel="PopupMenuLookAndFeel"
+                     target-mode="menu" short-labels="1" definitions="Basic--BA[200] | Advanced--AD[340]"
+                     destination-uid="view_839534810135" destination-property="max-width"
+                     combo-text="00000000" id="Options Menu" tooltip="Panel Options: Selects the panel size / number of controls"
+                     max-width="200"/>
+  </View>
+</_multiCopy>

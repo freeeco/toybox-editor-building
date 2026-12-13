@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Mod Wheel Vibrato: Adds pitch vibrato with the depth set by the mod wheel" padding="6" display="contents" max-width="200" min-width="200" id="Mod Wheel Vibrato" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="CC Input" calculator-uid="Calc_839618916835"
+                enable-midi="1" midi-filter="cc" consume-mode="3"
+                position="0" process-band="after_triggers"
+                input-channel="0" enabled="panel:enable"
+                expression="select(equal_to(cc_number, 1), dont_output, scale(cc_value, 0, 127, 0, 1))"
+                output-value-1="panel:ModWheel_val-835990136824"/>
+    <LFO id="Vibrato LFO" lfo-uid="LFO_835990136817" position="1" process-band="after_triggers"
+         sync-to-host="1" pitchbend-enable="1" consume-mode="0"
+         waveform="panel:Vibrato_waveform-835990136819"
+         frequency="panel:Freq_out-835990136820"
+         min-value="panel:Min_out-835990136821"
+         max-value="panel:Max_out-835990136822" enabled="panel:enable"/>
+    <Calculator id="Speed Map" calculator-uid="Calculator_835990136867"
+                expression="select(a,8,12,16,24,32,48,64)"
+                input-a-value="panel:Speed_index-835990136818"
+                output-value-1="panel:Freq_out-835990136820"/>
+    <Calculator id="Min" calculator-uid="Calculator_835990136868"
+                expression="8192-a*b*c*8192"
+                input-a-value="panel:enable"
+                input-b-value="panel:ModWheel_val-835990136824"
+                input-c-value="panel:Depth_val-835990136823"
+                output-value-1="panel:Min_out-835990136821"/>
+    <Calculator id="Max" calculator-uid="Calculator_835990136869"
+                expression="8192+a*b*c*8192"
+                input-a-value="panel:enable"
+                input-b-value="panel:ModWheel_val-835990136824"
+                input-c-value="panel:Depth_val-835990136823"
+                output-value-1="panel:Max_out-835990136822"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff7fb0c4,64% ff8dbcc8,100% ff8dbcc8)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="VIBRATO" stretch="1" margin="0"
+              padding="0" border="0" background-color="00000000" pos-x="7%"
+              pos-width="86%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred" font="NunitoBlack_ttf" pos-y="31.9149%"
+              opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Speed: Vibrato rate as a note division, synced to host tempo"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="2" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Speed--Speed" definitions="1/8 [0] | 1/8T [1] | 1/16 [2] | 1/16T [3] | 1/32 [4] | 1/32T [5] | 1/64 [6]"
+                         property-variable="2" control-value="panel:Speed_index-835990136818"
+                         tooltip="Speed: Vibrato rate as a note division, synced to host tempo" parameter="macro_select_1" presets="Subtle Sine[2],Classic Vibrato[2],Wide Sine[1],Fast Shimmer[4],Slow Swell[0],Deep Sine[2],Triangle Vib[2],Wide Triangle[1],Trill[2],Wide Trill[1],Fast Trill[4],Pitch Ramp Up[0],Pitch Ramp Down[0],Random Pitch[2],Drunken[1],Extreme Wobble[3]"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="SHAPE" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Shape: The LFO waveform the pitch follows"/>
+        <View pos-x="62%" pos-y="29.4118%" pos-width="27" pos-height="16.5"
+                dont-snap-to-pixels="1" display="tabbed" tab-height="0" id="Icons"
+                tab-selected="panel:shape_icons-836450000008">
+            <View display="contents" id="Sine">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="25.08%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="5.56%"
+                    pos-y="11.9%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="11.11%"
+                    pos-y="3.09%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="16.67%"
+                    pos-y="0%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="22.22%"
+                    pos-y="0%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="27.78%"
+                    pos-y="3.09%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="33.33%"
+                    pos-y="11.9%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="38.89%"
+                    pos-y="25.08%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="44.44%"
+                    pos-y="40.63%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="50%"
+                    pos-y="56.17%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="55.56%"
+                    pos-y="69.35%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="61.11%"
+                    pos-y="78.16%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="66.67%"
+                    pos-y="78.16%" pos-width="16.67%" pos-height="21.84%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="72.22%"
+                    pos-y="69.35%" pos-width="16.67%" pos-height="27.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="77.78%"
+                    pos-y="56.17%" pos-width="16.67%" pos-height="31.93%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="83.33%"
+                    pos-y="40.63%" pos-width="16.67%" pos-height="34.29%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Triangle">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="0%" pos-width="33.33%" pos-height="59.38%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="22.22%"
+                    pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="66.67%"
+                    pos-y="40.63%" pos-width="33.33%" pos-height="59.38%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Square">
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="0%"
+                    pos-width="4" pos-y="3.13%" pos-height="93.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="1.85%"
+                    pos-width="53.7%" pos-y="0%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="42.59%"
+                    pos-width="4" pos-y="3.13%" pos-height="93.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="44.44%"
+                    pos-width="53.7%" pos-y="75%" pos-height="4" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Saw Up">
+              <Line line-width="3" direction="angled-up" round-ends="1" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-width="4"
+                    pos-x="87%" pos-y="0%" pos-height="100%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Saw Down">
+              <Line line-width="3" direction="angled-down" round-ends="1" dont-snap-to-pixels="1"
+                    pos-x="3.7037%" pos-y="0%" pos-width="97%" pos-height="100%"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-width="4"
+                    pos-x="0%" pos-y="0%" pos-height="100%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="S+H">
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="1.85%"
+                    pos-width="31.48%" pos-y="6.25%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="20.37%"
+                    pos-width="4" pos-y="9.38%" pos-height="71.88%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="22.22%"
+                    pos-width="33.33%" pos-y="59.38%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="42.59%"
+                    pos-width="4" pos-y="31.25%" pos-height="50%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="44.44%"
+                    pos-width="33.33%" pos-y="28.13%" pos-height="4" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="vertical" round-ends="1" pos-x="64.81%"
+                    pos-width="4" pos-y="31.25%" pos-height="65.63%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="horizontal" round-ends="1" pos-x="66.67%"
+                    pos-width="31.48%" pos-y="75%" pos-height="4" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Random">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="12.19%" pos-width="28.89%" pos-height="55.31%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="17.78%"
+                    pos-y="12.19%" pos-width="28.89%" pos-height="71.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="35.56%"
+                    pos-y="24.38%" pos-width="28.89%" pos-height="59.38%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="53.33%"
+                    pos-y="24.38%" pos-width="28.89%" pos-height="71.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="71.11%"
+                    pos-y="40.63%" pos-width="28.89%" pos-height="55.31%" dont-snap-to-pixels="1"/>
+            </View>
+          </View>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Shape--Shape" definitions="Sine [0] | Triangle [1] | Square [2] | Saw Up [3] | Saw Down [4] | S&amp;H [5] | Random [6]"
+                         property-variable="0" target-value="panel:Vibrato_waveform-835990136819"
+                         tooltip="Shape: The LFO waveform the pitch follows" parameter="macro_select_2" presets="0,0,0,0,0,0,1,1,2,2,2,3,4,5,6,0" combo-text="00000000"
+                         control-value="panel:shape_icons-836450000008"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Depth: Maximum pitch wobble, scaled live by the mod wheel (CC 1)"/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="0.25" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Depth--Depth" property-variable="0.25" target-value="panel:Depth_val-835990136823"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         tooltip="Depth: Maximum pitch wobble, scaled live by the mod wheel (CC 1)" parameter="macro_knob_1" presets="0.1,0.2,0.4,0.15,0.3,0.6,0.25,0.5,0.2,0.4,0.15,0.3,0.3,0.3,0.25,0.9"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Speed" value="panel:Speed_index-835990136818"/>
+      <OutputPort name="Shape" value="panel:Vibrato_waveform-835990136819"/>
+      <OutputPort name="Depth" value="panel:Depth_val-835990136823"/>
+    </View>
+  </View>
+</_multiCopy>

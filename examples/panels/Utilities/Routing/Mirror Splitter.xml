@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Mirror Split: Stacks each incoming note across all of the mirror ranges and routes each range to its own routing chain (A to E), so every stacked voice can be processed separately. Set Polyphony to match the Polyphony menu in the main Options menu."
+      padding="6" display="contents" max-width="140" min-width="140"
+      id="Mirror Split" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Calculator id="Mirror Split Fold" calculator-uid="Calculator_838511077550"
+              enable-midi="1" position="0" process-band="after_triggers" midi-filter="note,polyphonic-aftertouch"
+              destination="note" input-channel="0" input-low-note="0" input-high-note="127"
+              consume-mode="1" input-a-parameter="max_poly" expression="modulo(note, select(a, 128, 60, 36, 24, 24, 128, 128))"
+              enabled="panel:enable"/>
+  <Calculator id="Mirror Split Chord Select" calculator-uid="Calculator_838511077551"
+              input-a-parameter="max_poly" expression="a" output-value-1="panel:PolySel_val-838511077552"/>
+  <Mapper id="Mirror Split Stack" pat-follow="1" mapper-uid="Mapper_838511077553"
+          position="1" process-band="after_triggers" consume-mode="1" input-channel="0"
+          input-low-note="0" input-high-note="127" chord="0|0,60|0,48,84|0,48,72,96|0,24,48,72,96|0|0"
+          chord-mode="1" select-chord="panel:PolySel_val-838511077552"
+          delay="0" sync-to-host="0" note-velocity="0" delay-input-for-settle="0"
+          enabled="panel:enable"/>
+  <Mapper id="Mirror Split A" pat-follow="1" mapper-uid="Mapper_838511077554"
+          position="2" process-band="after_triggers" output-buffer-uid="Routing_start-a"
+          input-low-note="0" input-high-note="panel:HighA_val-838511077555"
+          delay-input-for-settle="0" delay="0" sync-to-host="0" consume-mode="2"
+          chord="0" chord-mode="0" chord-bank-mode="0" enabled="panel:enable"/>
+  <Mapper id="Mirror Split B" pat-follow="1" mapper-uid="Mapper_838511077556"
+          position="3" process-band="after_triggers" output-buffer-uid="Routing_start-b"
+          input-low-note="panel:LowB_val-838511077557" input-high-note="panel:HighB_val-838511077558"
+          delay-input-for-settle="0" delay="0" sync-to-host="0" consume-mode="2"
+          chord="0" chord-mode="0" chord-bank-mode="0" enabled="panel:EnB_val-838511077559"/>
+  <Mapper id="Mirror Split C" pat-follow="1" mapper-uid="Mapper_838511077560"
+          position="4" process-band="after_triggers" output-buffer-uid="Routing_start-c"
+          input-low-note="panel:LowC_val-838511077561" input-high-note="panel:HighC_val-838511077562"
+          delay-input-for-settle="0" delay="0" sync-to-host="0" consume-mode="2"
+          chord="0" chord-mode="0" chord-bank-mode="0" enabled="panel:EnC_val-838511077563"/>
+  <Mapper id="Mirror Split D" pat-follow="1" mapper-uid="Mapper_838511077564"
+          position="5" process-band="after_triggers" output-buffer-uid="Routing_start-d"
+          input-low-note="panel:LowD_val-838511077565" input-high-note="panel:HighD_val-838511077566"
+          delay-input-for-settle="0" delay="0" sync-to-host="0" consume-mode="2"
+          chord="0" chord-mode="0" chord-bank-mode="0" enabled="panel:EnD_val-838511077567"/>
+  <Mapper id="Mirror Split E" pat-follow="1" mapper-uid="Mapper_838511077568"
+          position="6" process-band="after_triggers" output-buffer-uid="Routing_start-e"
+          input-low-note="panel:LowE_val-838511077569" input-high-note="127"
+          delay-input-for-settle="0" delay="0" sync-to-host="0" consume-mode="2"
+          chord="0" chord-mode="0" chord-bank-mode="0" enabled="panel:EnE_val-838511077570"/>
+  <Calculator id="Mirror Split High A" calculator-uid="Calculator_838511077571"
+              input-a-parameter="max_poly" expression="select(a,127,59,47,47,23,127,127)"
+              output-value-1="panel:HighA_val-838511077555"/>
+  <Calculator id="Mirror Split Low B" calculator-uid="Calculator_838511077572"
+              input-a-parameter="max_poly" expression="select(a,0,60,48,48,24,0,0)"
+              output-value-1="panel:LowB_val-838511077557"/>
+  <Calculator id="Mirror Split High B" calculator-uid="Calculator_838511077573"
+              input-a-parameter="max_poly" expression="select(a,127,127,83,71,47,127,127)"
+              output-value-1="panel:HighB_val-838511077558"/>
+  <Calculator id="Mirror Split Enable B" calculator-uid="Calculator_838511077574"
+              input-a-parameter="max_poly" input-b-value="panel:enable" expression="and(b,select(a,0,1,1,1,1,0,0))"
+              output-value-1="panel:EnB_val-838511077559"/>
+  <Calculator id="Mirror Split Low C" calculator-uid="Calculator_838511077575"
+              input-a-parameter="max_poly" expression="select(a,0,0,84,72,48,0,0)"
+              output-value-1="panel:LowC_val-838511077561"/>
+  <Calculator id="Mirror Split High C" calculator-uid="Calculator_838511077576"
+              input-a-parameter="max_poly" expression="select(a,127,127,127,95,71,127,127)"
+              output-value-1="panel:HighC_val-838511077562"/>
+  <Calculator id="Mirror Split Enable C" calculator-uid="Calculator_838511077577"
+              input-a-parameter="max_poly" input-b-value="panel:enable" expression="and(b,select(a,0,0,1,1,1,0,0))"
+              output-value-1="panel:EnC_val-838511077563"/>
+  <Calculator id="Mirror Split Low D" calculator-uid="Calculator_838511077578"
+              input-a-parameter="max_poly" expression="select(a,0,0,0,96,72,0,0)"
+              output-value-1="panel:LowD_val-838511077565"/>
+  <Calculator id="Mirror Split High D" calculator-uid="Calculator_838511077579"
+              input-a-parameter="max_poly" expression="select(a,127,127,127,127,95,127,127)"
+              output-value-1="panel:HighD_val-838511077566"/>
+  <Calculator id="Mirror Split Enable D" calculator-uid="Calculator_838511077580"
+              input-a-parameter="max_poly" input-b-value="panel:enable" expression="and(b,select(a,0,0,0,1,1,0,0))"
+              output-value-1="panel:EnD_val-838511077567"/>
+  <Calculator id="Mirror Split Low E" calculator-uid="Calculator_838511077581"
+              input-a-parameter="max_poly" expression="select(a,0,0,0,0,96,0,0)"
+              output-value-1="panel:LowE_val-838511077569"/>
+  <Calculator id="Mirror Split Enable E" calculator-uid="Calculator_838511077582"
+              input-a-parameter="max_poly" input-b-value="panel:enable" expression="and(b,select(a,0,0,0,0,1,0,0))"
+              output-value-1="panel:EnE_val-838511077570"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ff2b2b2b,64% ff363636,100% ff363636)"
+             corner-radius="6" id="Background A" tooltip="Use this panel to split the MIDI signal into separate streams A to E, one per mirror range/voice. Requires a Mirror Mode to be enabled."/>
+  <Rectangle id="Background B" tooltip="Use this panel to split the MIDI signal into separate streams A to E, one per mirror range/voice. Requires a Mirror Mode to be enabled."
+             pos-height="25%" pos-y="25%" fill="FF515151"/>
+  <Rectangle id="Background D" tooltip="Use this panel to split the MIDI signal into separate streams A to E, one per mirror range/voice. Requires a Mirror Mode to be enabled."
+             pos-height="50%" pos-y="50%" fill="FFBABABA" corner-radius="6"/>
+  <Rectangle id="Background C" tooltip="Use this panel to split the MIDI signal into separate streams A to E, one per mirror range/voice. Requires a Mirror Mode to be enabled."
+             pos-height="25%" pos-y="50%" fill="FF7E7E7E"/>
+  <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+        flex-direction="column">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="1">
+      <Text id="Label" text="MIRROR" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+            lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+            pos-y="31.9149%" opacity="1"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="POLY" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="Polyphony: The same Polyphony parameter as the main Options menu. Sets how the keyboard is split into the routing chains, one per mirror range."/>
+      <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                       control-type="menu" lookAndFeel="PopupMenuLookAndFeel" id="Polyphony--Polyphony"
+                       definitions="1 [0] | 2 [1] | 3 [2] | 4 [3] | 5 [4] | Stack 3 [5] | Stack 5 [6]"
+                       parameter="max_poly" tooltip="Polyphony: The same Polyphony parameter as the main Options menu. Sets how the keyboard is split into the routing chains, one per mirror range."/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="MODE" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="Mirror Mode: Repeats or mirrors ranges of MIDI notes across the keyboard range. Off = full range of MIDI notes. Repeat = depending on the polyphony setting the ranges of MIDI notes are repeated across the whole keyboard, so for example if polyphony is set to 5 then there will be 5 2-octave note ranges spread across the keyboard, each of the 5 note ranges will have the same pitch, perfect if you want 5 stacked baselines all playing the same notes at the same time. Mirror = same as Repeat except even numbered ranges will have their notes reversed in direction so higher keys on the keyboard will result in lower notes being heard! This is definitely a more experimental mode!"/>
+      <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                       control-type="menu" lookAndFeel="PopupMenuLookAndFeel" id="Mirror Mode--Mirror"
+                       definitions="Off [0] | Repeat [1] | Mirror [2]" parameter="mirror_mode"
+                       tooltip="Mirror Mode: Repeats or mirrors ranges of MIDI notes across the keyboard range. Off = full range of MIDI notes. Repeat = depending on the polyphony setting the ranges of MIDI notes are repeated across the whole keyboard, so for example if polyphony is set to 5 then there will be 5 2-octave note ranges spread across the keyboard, each of the 5 note ranges will have the same pitch, perfect if you want 5 stacked baselines all playing the same notes at the same time. Mirror = same as Repeat except even numbered ranges will have their notes reversed in direction so higher keys on the keyboard will result in lower notes being heard! This is definitely a more experimental mode!"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+          border-color="" background-color="00000000">
+      <Text id="Label" text="DETUNE" stretch="1" margin="0" padding="0" border="0"
+            background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+            pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+            tooltip="Stack And Mirror Detune: Sets the amount the individual stacked voices are detuned when either Stack 3 or Stack 5 is selected in the Polyphony menu or when a Mirror Mode is enabled"/>
+      <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                       control-type="slider" lookAndFeel="PopupMenuLookAndFeel" id="Mirror Detune--Detune"
+                       parameter="stack_mode_detune" filmstrip="Blank_IconKnobV3_2_png"
+                       num-filmstrip-images="128" slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                       tooltip="Stack And Mirror Detune: Sets the amount the individual stacked voices are detuned when either Stack 3 or Stack 5 is selected in the Polyphony menu or when a Mirror Mode is enabled"/>
+    </View>
+    <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+          border-color="" background-color="00000000" flex-grow="0.15"
+          pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+  </View>
+</View>

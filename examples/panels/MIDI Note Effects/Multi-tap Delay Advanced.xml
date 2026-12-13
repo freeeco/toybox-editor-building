@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View tooltip="Multi-tap Delay Advanced: Echoes each note through three taps with per-tap timing, velocity and transpose" padding="6" display="contents" max-width="620" min-width="620"
+      id="Multi-tap Delay Advanced" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+  <Mapper mapper-uid="Mapper_836555184044" position="0" process-band="after_triggers"
+          id="Dry" input-low-note="0" input-high-note="127" chord="0" chord-mode="1"
+          delay="0" sync-to-host="0" consume-mode="1" note-probability="panel:Thru_val-836555184045"
+          delay-input-for-settle="0" output-buffer-uid="Routing_836555184046"/>
+  <Mapper mapper-uid="Mapper_836555184047" position="1" process-band="after_triggers"
+          id="Tap 1" input-low-note="0" input-high-note="127" chord="0"
+          chord-mode="1" inversion="panel:Inv_val-836555184048" transpose-semitones="panel:Trans1_val-836555184049"
+          note-velocity="panel:Vel1_val-836555184050" delay-input-for-settle="0"
+          delay="panel:Delay1_val-836555184051" sync-to-host="panel:Sync_val-836555184052"
+          enabled="panel:Enabled1_val-836555184053" consume-mode="1" output-buffer-uid="Routing_836555184054"/>
+  <Mapper mapper-uid="Mapper_836555184055" position="2" process-band="after_triggers"
+          id="Tap 2" input-low-note="0" input-high-note="127" chord="0"
+          chord-mode="1" inversion="panel:Inv_val-836555184048" transpose-semitones="panel:Trans2_val-836555184056"
+          note-velocity="panel:Vel2_val-836555184057" delay-input-for-settle="0"
+          delay="panel:Delay2_val-836555184058" sync-to-host="panel:Sync_val-836555184052"
+          enabled="panel:Enabled2_val-836555184059" consume-mode="1" output-buffer-uid="Routing_836555184060"/>
+  <Mapper mapper-uid="Mapper_836555184061" position="3" process-band="after_triggers"
+          id="Tap 3" input-low-note="0" input-high-note="127" chord="0"
+          chord-mode="1" inversion="panel:Inv_val-836555184048" transpose-semitones="panel:Trans3_val-836555184062"
+          note-velocity="panel:Vel3_val-836555184063" delay-input-for-settle="0"
+          delay="panel:Delay3_val-836555184064" sync-to-host="panel:Sync_val-836555184052"
+          enabled="panel:Enabled3_val-836555184065" consume-mode="1" output-buffer-uid="Routing_836555184066"/>
+  <Mapper mapper-uid="Mapper_836555184067" position="4" process-band="after_triggers"
+          id="Combine Dry" input-buffer-uid="Routing_836555184046" merge-midi-output="0"
+          input-low-note="0" input-high-note="127" consume-mode="1" delay-input-for-settle="0"/>
+  <Mapper mapper-uid="Mapper_836555184068" position="5" process-band="after_triggers"
+          id="Combine 1" input-buffer-uid="Routing_836555184054" merge-midi-output="1"
+          input-low-note="0" input-high-note="127" consume-mode="1" delay-input-for-settle="0"
+          note-probability="panel:Enabled1_val-836555184053"/>
+  <Mapper mapper-uid="Mapper_836555184070" position="6" process-band="after_triggers"
+          id="Combine 2" input-buffer-uid="Routing_836555184060" merge-midi-output="1"
+          input-low-note="0" input-high-note="127" consume-mode="1" delay-input-for-settle="0"
+          note-probability="panel:Enabled2_val-836555184059"/>
+  <Mapper mapper-uid="Mapper_836555184072" position="7" process-band="after_triggers"
+          id="Combine 3" input-buffer-uid="Routing_836555184066" merge-midi-output="1"
+          input-low-note="0" input-high-note="127" consume-mode="1" delay-input-for-settle="0"
+          note-probability="panel:Enabled3_val-836555184065"/>
+  <Calculator id="Map Time" calculator-uid="Calculator_836555184074" expression="select(a,b,c)"
+              input-a-value="panel:Sync_val-836555184052" input-b-value="panel:Time1ms_val-836555184075"
+              input-c-value="panel:Time1bars_val-836555184076" output-value-1="panel:Delay1_val-836555184051"/>
+  <Calculator id="Map Time" calculator-uid="Calculator_836555184077" expression="select(a,b,c)"
+              input-a-value="panel:Sync_val-836555184052" input-b-value="panel:Time2ms_val-836555184078"
+              input-c-value="panel:Time2bars_val-836555184079" output-value-1="panel:Delay2_val-836555184058"/>
+  <Calculator id="Map Time" calculator-uid="Calculator_836555184080" expression="select(a,b,c)"
+              input-a-value="panel:Sync_val-836555184052" input-b-value="panel:Time3ms_val-836555184081"
+              input-c-value="panel:Time3bars_val-836555184082" output-value-1="panel:Delay3_val-836555184064"/>
+  <Calculator id="Tap Enable" calculator-uid="Calculator_836555184083" expression="(select(a,b,c) &gt; 0) &amp;&amp; d"
+              input-a-value="panel:Sync_val-836555184052" input-b-value="panel:Time1ms_val-836555184075"
+              input-c-value="panel:Time1bars_val-836555184076" input-d-value="panel:enable"
+              output-value-1="panel:Enabled1_val-836555184053"/>
+  <Calculator id="Tap Enable" calculator-uid="Calculator_836555184084" expression="(select(a,b,c) &gt; 0) &amp;&amp; d"
+              input-a-value="panel:Sync_val-836555184052" input-b-value="panel:Time2ms_val-836555184078"
+              input-c-value="panel:Time2bars_val-836555184079" input-d-value="panel:enable"
+              output-value-1="panel:Enabled2_val-836555184059"/>
+  <Calculator id="Tap Enable" calculator-uid="Calculator_836555184085" expression="(select(a,b,c) &gt; 0) &amp;&amp; d"
+              input-a-value="panel:Sync_val-836555184052" input-b-value="panel:Time3ms_val-836555184081"
+              input-c-value="panel:Time3bars_val-836555184082" input-d-value="panel:enable"
+              output-value-1="panel:Enabled3_val-836555184065"/>
+  <Calculator id="Mode Inversion" calculator-uid="Calculator_836555184086"
+              expression="select(a,0,10,0,0,0,0)" input-a-value="panel:Mode_val-836555184087"
+              output-value-1="panel:Inv_val-836555184048"/>
+  <Calculator id="Mode Transpose" calculator-uid="Calculator_836555184088"
+              expression="select(a,0,0,12,0-12,12,0-12)+b" input-a-value="panel:Mode_val-836555184087"
+              input-b-value="panel:ManualTrans1_val-836555184089" output-value-1="panel:Trans1_val-836555184049"/>
+  <Calculator id="Mode Transpose" calculator-uid="Calculator_836555184090"
+              expression="select(a,0,0,24,0-24,12,0-12)+b" input-a-value="panel:Mode_val-836555184087"
+              input-b-value="panel:ManualTrans2_val-836555184091" output-value-1="panel:Trans2_val-836555184056"/>
+  <Calculator id="Mode Transpose" calculator-uid="Calculator_836555184092"
+              expression="select(a,0,0,36,0-36,12,0-12)+b" input-a-value="panel:Mode_val-836555184087"
+              input-b-value="panel:ManualTrans3_val-836555184093" output-value-1="panel:Trans3_val-836555184062"/>
+  <Rectangle fill-gradient="linear-gradient(0,0% ffd5c98f,64% ffded195,100% ffded195)"
+             corner-radius="6" id="Background"/>
+  <View flex-direction="column" id="Panel">
+    <View margin="0" padding="0" border="0" display="contents" id="Label"
+          background-color="00000000" flex-grow="0.31">
+      <Text id="Label" text="MULTI-TAP DELAY ADVANCED" stretch="1" margin="0"
+            padding="0" border="0" background-color="00000000" pos-x="7%"
+            pos-width="86%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+            justification="centred" font="NunitoBlack_ttf" pos-y="31.9149%"
+            opacity="1"/>
+    </View>
+    <View id="4 Columns">
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.12"/>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View display="tabbed" tab-height="0" id="Tabbed" tab-selected="panel:Sync_val-836555184052">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="TIME 1" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Time 1: Delay time of tap 1 in milliseconds (free-running). OFF switches tap 1 off."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0.15" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Time 1 (Free)--T1 Free" definitions="OFF [0] | 10 ms [0.01] | 20 ms [0.02] | 30 ms [0.03] | 40 ms [0.04] | 50 ms [0.05] | 60 ms [0.06] | 70 ms [0.07] | 80 ms [0.08] | 90 ms [0.09] | 100 ms [0.1] | 110 ms [0.11] | 120 ms [0.12] | 130 ms [0.13] | 140 ms [0.14] | 150 ms [0.15] | 160 ms [0.16] | 170 ms [0.17] | 180 ms [0.18] | 190 ms [0.19] | 200 ms [0.2] | 210 ms [0.21] | 220 ms [0.22] | 230 ms [0.23] | 240 ms [0.24] | 250 ms [0.25] | 260 ms [0.26] | 270 ms [0.27] | 280 ms [0.28] | 290 ms [0.29] | 300 ms [0.3] | 310 ms [0.31] | 320 ms [0.32] | 330 ms [0.33] | 340 ms [0.34] | 350 ms [0.35] | 360 ms [0.36] | 370 ms [0.37] | 380 ms [0.38] | 390 ms [0.39] | 400 ms [0.4] | 410 ms [0.41] | 420 ms [0.42] | 430 ms [0.43] | 440 ms [0.44] | 450 ms [0.45] | 460 ms [0.46] | 470 ms [0.47] | 480 ms [0.48] | 490 ms [0.49] | 500 ms [0.5] | 510 ms [0.51] | 520 ms [0.52] | 530 ms [0.53] | 540 ms [0.54] | 550 ms [0.55] | 560 ms [0.56] | 570 ms [0.57] | 580 ms [0.58] | 590 ms [0.59] | 600 ms [0.6] | 610 ms [0.61] | 620 ms [0.62] | 630 ms [0.63] | 640 ms [0.64] | 650 ms [0.65] | 660 ms [0.66] | 670 ms [0.67] | 680 ms [0.68] | 690 ms [0.69] | 700 ms [0.7] | 710 ms [0.71] | 720 ms [0.72] | 730 ms [0.73] | 740 ms [0.74] | 750 ms [0.75] | 760 ms [0.76] | 770 ms [0.77] | 780 ms [0.78] | 790 ms [0.79] | 800 ms [0.8] | 810 ms [0.81] | 820 ms [0.82] | 830 ms [0.83] | 840 ms [0.84] | 850 ms [0.85] | 860 ms [0.86] | 870 ms [0.87] | 880 ms [0.88] | 890 ms [0.89] | 900 ms [0.9] | 910 ms [0.91] | 920 ms [0.92] | 930 ms [0.93] | 940 ms [0.94] | 950 ms [0.95] | 960 ms [0.96] | 970 ms [0.97] | 980 ms [0.98] | 990 ms [0.99] | 1000 ms [1]"
+                             property-variable="0.15" parameter="macro_select_1" target-value="panel:Time1ms_val-836555184075"
+                             tooltip="Time 1: Delay time of tap 1 in milliseconds (free-running). OFF switches tap 1 off."/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="TIME 1" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Time 1: Delay time of tap 1 as a note division, synced to host tempo. OFF switches tap 1 off."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0.125" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Time 1 (Synced)--T1 Sync" definitions="OFF [0] | 1/64 [0.015625] | 1/32T [0.02083333] | 1/32 [0.03125] | 1/16T [0.04166667] | 1/16 [0.0625] | 1/8T [0.08333333] | 1/8 [0.125] | 1/4T [0.16666667] | 1/8. [0.1875] | 1/4 [0.25] | 1/2T [0.33333333] | 1/4. [0.375] | 1/2 [0.5] | 1/2. [0.75] | 1 Bar [1]"
+                             property-variable="0.125" parameter="macro_select_2" target-value="panel:Time1bars_val-836555184076"
+                             tooltip="Time 1: Delay time of tap 1 as a note division, synced to host tempo. OFF switches tap 1 off."
+                             presets="Eighths[0.125],Slapback[0.0625],Octave Stack[0.125],Fifth Climb[0.125],Sub Drops[0.25],Triplet Roll[0.08333333],Dotted Cascade[0.1875],Quarter Decay[0.25],Shimmer Up[0.0625],Maj Triad[0.125],Octave Down[0.125],Random Oct[0.125],Dry Off[0.125],Fifth Spread[0.5],Tight Triplets[0.04166667],Single Tap[0.25]"/>
+          </View>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="VELOCITY 1" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Velocity 1: Forces the velocity of tap 1's echoes. Played = keep the played velocity."/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Velocity 1--Vel 1" definitions="As Played--Played [0] | 8 | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80 | 88 | 96 | 104 | 112 | 120 | 127"
+                           property-variable="0" parameter="macro_select_3" target-value="panel:Vel1_val-836555184050"
+                           tooltip="Velocity 1: Forces the velocity of tap 1's echoes. Played = keep the played velocity."
+                           presets="0,0,0,0,0,0,0,112,0,0,0,0,0,0,0,0"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="TRANSP 1" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Transpose 1: Semitone offset added to tap 1's echoes, on top of the Mode pattern."/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                           control-type="carousel" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Transpose 1--Transp 1" definitions="-36 [-36] | -35 [-35] | -34 [-34] | -33 [-33] | -32 [-32] | -31 [-31] | -30 [-30] | -29 [-29] | -28 [-28] | -27 [-27] | -26 [-26] | -25 [-25] | -24 [-24] | -23 [-23] | -22 [-22] | -21 [-21] | -20 [-20] | -19 [-19] | -18 [-18] | -17 [-17] | -16 [-16] | -15 [-15] | -14 [-14] | -13 [-13] | -12 [-12] | -11 [-11] | -10 [-10] | -9 [-9] | -8 [-8] | -7 [-7] | -6 [-6] | -5 [-5] | -4 [-4] | -3 [-3] | -2 [-2] | -1 [-1] | 0 [0] | +1 [1] | +2 [2] | +3 [3] | +4 [4] | +5 [5] | +6 [6] | +7 [7] | +8 [8] | +9 [9] | +10 [10] | +11 [11] | +12 [12] | +13 [13] | +14 [14] | +15 [15] | +16 [16] | +17 [17] | +18 [18] | +19 [19] | +20 [20] | +21 [21] | +22 [22] | +23 [23] | +24 [24] | +25 [25] | +26 [26] | +27 [27] | +28 [28] | +29 [29] | +30 [30] | +31 [31] | +32 [32] | +33 [33] | +34 [34] | +35 [35] | +36 [36]"
+                           property-variable="0" parameter="macro_select_4" target-value="panel:ManualTrans1_val-836555184089"
+                           tooltip="Transpose 1: Semitone offset added to tap 1's echoes, on top of the Mode pattern."
+                           presets="0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0" menu-order="reversed"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View display="tabbed" tab-height="0" id="Tabbed" tab-selected="panel:Sync_val-836555184052">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="TIME 2" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Time 2: Delay time of tap 2 in milliseconds (free-running). OFF switches tap 2 off."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0.3" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Time 2 (Free)--T2 Free" definitions="OFF [0] | 10 ms [0.01] | 20 ms [0.02] | 30 ms [0.03] | 40 ms [0.04] | 50 ms [0.05] | 60 ms [0.06] | 70 ms [0.07] | 80 ms [0.08] | 90 ms [0.09] | 100 ms [0.1] | 110 ms [0.11] | 120 ms [0.12] | 130 ms [0.13] | 140 ms [0.14] | 150 ms [0.15] | 160 ms [0.16] | 170 ms [0.17] | 180 ms [0.18] | 190 ms [0.19] | 200 ms [0.2] | 210 ms [0.21] | 220 ms [0.22] | 230 ms [0.23] | 240 ms [0.24] | 250 ms [0.25] | 260 ms [0.26] | 270 ms [0.27] | 280 ms [0.28] | 290 ms [0.29] | 300 ms [0.3] | 310 ms [0.31] | 320 ms [0.32] | 330 ms [0.33] | 340 ms [0.34] | 350 ms [0.35] | 360 ms [0.36] | 370 ms [0.37] | 380 ms [0.38] | 390 ms [0.39] | 400 ms [0.4] | 410 ms [0.41] | 420 ms [0.42] | 430 ms [0.43] | 440 ms [0.44] | 450 ms [0.45] | 460 ms [0.46] | 470 ms [0.47] | 480 ms [0.48] | 490 ms [0.49] | 500 ms [0.5] | 510 ms [0.51] | 520 ms [0.52] | 530 ms [0.53] | 540 ms [0.54] | 550 ms [0.55] | 560 ms [0.56] | 570 ms [0.57] | 580 ms [0.58] | 590 ms [0.59] | 600 ms [0.6] | 610 ms [0.61] | 620 ms [0.62] | 630 ms [0.63] | 640 ms [0.64] | 650 ms [0.65] | 660 ms [0.66] | 670 ms [0.67] | 680 ms [0.68] | 690 ms [0.69] | 700 ms [0.7] | 710 ms [0.71] | 720 ms [0.72] | 730 ms [0.73] | 740 ms [0.74] | 750 ms [0.75] | 760 ms [0.76] | 770 ms [0.77] | 780 ms [0.78] | 790 ms [0.79] | 800 ms [0.8] | 810 ms [0.81] | 820 ms [0.82] | 830 ms [0.83] | 840 ms [0.84] | 850 ms [0.85] | 860 ms [0.86] | 870 ms [0.87] | 880 ms [0.88] | 890 ms [0.89] | 900 ms [0.9] | 910 ms [0.91] | 920 ms [0.92] | 930 ms [0.93] | 940 ms [0.94] | 950 ms [0.95] | 960 ms [0.96] | 970 ms [0.97] | 980 ms [0.98] | 990 ms [0.99] | 1000 ms [1]"
+                             property-variable="0.3" parameter="macro_select_5" target-value="panel:Time2ms_val-836555184078"
+                             tooltip="Time 2: Delay time of tap 2 in milliseconds (free-running). OFF switches tap 2 off."/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="TIME 2" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Time 2: Delay time of tap 2 as a note division, synced to host tempo. OFF switches tap 2 off."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0.25" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Time 2 (Synced)--T2 Sync" definitions="OFF [0] | 1/64 [0.015625] | 1/32T [0.02083333] | 1/32 [0.03125] | 1/16T [0.04166667] | 1/16 [0.0625] | 1/8T [0.08333333] | 1/8 [0.125] | 1/4T [0.16666667] | 1/8. [0.1875] | 1/4 [0.25] | 1/2T [0.33333333] | 1/4. [0.375] | 1/2 [0.5] | 1/2. [0.75] | 1 Bar [1]"
+                             property-variable="0.25" parameter="macro_select_6" target-value="panel:Time2bars_val-836555184079"
+                             tooltip="Time 2: Delay time of tap 2 as a note division, synced to host tempo. OFF switches tap 2 off."
+                             presets="0.25,0.125,0.25,0.25,0.5,0.16666667,0.375,0.5,0.125,0.25,0.25,0.25,0.25,0.75,0.08333333,0"/>
+          </View>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="VELOCITY 2" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Velocity 2: Forces the velocity of tap 2's echoes. Played = keep the played velocity."/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Velocity 2--Vel 2" definitions="As Played--Played [0] | 8 | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80 | 88 | 96 | 104 | 112 | 120 | 127"
+                           property-variable="0" parameter="macro_select_7" target-value="panel:Vel2_val-836555184057"
+                           tooltip="Velocity 2: Forces the velocity of tap 2's echoes. Played = keep the played velocity."
+                           presets="0,96,0,0,0,0,0,72,0,0,0,0,0,0,0,0"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="TRANSP 2" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Transpose 2: Semitone offset added to tap 2's echoes, on top of the Mode pattern."/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                           control-type="carousel" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Transpose 2--Transp 2" definitions="-36 [-36] | -35 [-35] | -34 [-34] | -33 [-33] | -32 [-32] | -31 [-31] | -30 [-30] | -29 [-29] | -28 [-28] | -27 [-27] | -26 [-26] | -25 [-25] | -24 [-24] | -23 [-23] | -22 [-22] | -21 [-21] | -20 [-20] | -19 [-19] | -18 [-18] | -17 [-17] | -16 [-16] | -15 [-15] | -14 [-14] | -13 [-13] | -12 [-12] | -11 [-11] | -10 [-10] | -9 [-9] | -8 [-8] | -7 [-7] | -6 [-6] | -5 [-5] | -4 [-4] | -3 [-3] | -2 [-2] | -1 [-1] | 0 [0] | +1 [1] | +2 [2] | +3 [3] | +4 [4] | +5 [5] | +6 [6] | +7 [7] | +8 [8] | +9 [9] | +10 [10] | +11 [11] | +12 [12] | +13 [13] | +14 [14] | +15 [15] | +16 [16] | +17 [17] | +18 [18] | +19 [19] | +20 [20] | +21 [21] | +22 [22] | +23 [23] | +24 [24] | +25 [25] | +26 [26] | +27 [27] | +28 [28] | +29 [29] | +30 [30] | +31 [31] | +32 [32] | +33 [33] | +34 [34] | +35 [35] | +36 [36]"
+                           property-variable="0" parameter="macro_select_8" target-value="panel:ManualTrans2_val-836555184091"
+                           tooltip="Transpose 2: Semitone offset added to tap 2's echoes, on top of the Mode pattern."
+                           presets="0,0,12,7,-12,0,0,0,12,4,0,0,0,7,0,0" menu-order="reversed"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View display="tabbed" tab-height="0" id="Tabbed" tab-selected="panel:Sync_val-836555184052">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="TIME 3" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Time 3: Delay time of tap 3 in milliseconds (free-running). OFF switches tap 3 off."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0.45" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Time 3 (Free)--T3 Free" definitions="OFF [0] | 10 ms [0.01] | 20 ms [0.02] | 30 ms [0.03] | 40 ms [0.04] | 50 ms [0.05] | 60 ms [0.06] | 70 ms [0.07] | 80 ms [0.08] | 90 ms [0.09] | 100 ms [0.1] | 110 ms [0.11] | 120 ms [0.12] | 130 ms [0.13] | 140 ms [0.14] | 150 ms [0.15] | 160 ms [0.16] | 170 ms [0.17] | 180 ms [0.18] | 190 ms [0.19] | 200 ms [0.2] | 210 ms [0.21] | 220 ms [0.22] | 230 ms [0.23] | 240 ms [0.24] | 250 ms [0.25] | 260 ms [0.26] | 270 ms [0.27] | 280 ms [0.28] | 290 ms [0.29] | 300 ms [0.3] | 310 ms [0.31] | 320 ms [0.32] | 330 ms [0.33] | 340 ms [0.34] | 350 ms [0.35] | 360 ms [0.36] | 370 ms [0.37] | 380 ms [0.38] | 390 ms [0.39] | 400 ms [0.4] | 410 ms [0.41] | 420 ms [0.42] | 430 ms [0.43] | 440 ms [0.44] | 450 ms [0.45] | 460 ms [0.46] | 470 ms [0.47] | 480 ms [0.48] | 490 ms [0.49] | 500 ms [0.5] | 510 ms [0.51] | 520 ms [0.52] | 530 ms [0.53] | 540 ms [0.54] | 550 ms [0.55] | 560 ms [0.56] | 570 ms [0.57] | 580 ms [0.58] | 590 ms [0.59] | 600 ms [0.6] | 610 ms [0.61] | 620 ms [0.62] | 630 ms [0.63] | 640 ms [0.64] | 650 ms [0.65] | 660 ms [0.66] | 670 ms [0.67] | 680 ms [0.68] | 690 ms [0.69] | 700 ms [0.7] | 710 ms [0.71] | 720 ms [0.72] | 730 ms [0.73] | 740 ms [0.74] | 750 ms [0.75] | 760 ms [0.76] | 770 ms [0.77] | 780 ms [0.78] | 790 ms [0.79] | 800 ms [0.8] | 810 ms [0.81] | 820 ms [0.82] | 830 ms [0.83] | 840 ms [0.84] | 850 ms [0.85] | 860 ms [0.86] | 870 ms [0.87] | 880 ms [0.88] | 890 ms [0.89] | 900 ms [0.9] | 910 ms [0.91] | 920 ms [0.92] | 930 ms [0.93] | 940 ms [0.94] | 950 ms [0.95] | 960 ms [0.96] | 970 ms [0.97] | 980 ms [0.98] | 990 ms [0.99] | 1000 ms [1]"
+                             property-variable="0.45" parameter="macro_select_9" target-value="panel:Time3ms_val-836555184081"
+                             tooltip="Time 3: Delay time of tap 3 in milliseconds (free-running). OFF switches tap 3 off."/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="TIME 3" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Time 3: Delay time of tap 3 as a note division, synced to host tempo. OFF switches tap 3 off."/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0.375" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Time 3 (Synced)--T3 Sync" definitions="OFF [0] | 1/64 [0.015625] | 1/32T [0.02083333] | 1/32 [0.03125] | 1/16T [0.04166667] | 1/16 [0.0625] | 1/8T [0.08333333] | 1/8 [0.125] | 1/4T [0.16666667] | 1/8. [0.1875] | 1/4 [0.25] | 1/2T [0.33333333] | 1/4. [0.375] | 1/2 [0.5] | 1/2. [0.75] | 1 Bar [1]"
+                             property-variable="0.375" parameter="macro_select_10" target-value="panel:Time3bars_val-836555184082"
+                             tooltip="Time 3: Delay time of tap 3 as a note division, synced to host tempo. OFF switches tap 3 off."
+                             presets="0.375,0,0.375,0.375,0.75,0.33333333,0.75,0.75,0.1875,0.375,0.375,0.375,0.375,1,0.16666667,0"/>
+          </View>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="VELOCITY 3" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Velocity 3: Forces the velocity of tap 3's echoes. Played = keep the played velocity."/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Velocity 3--Vel 3" definitions="As Played--Played [0] | 8 | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80 | 88 | 96 | 104 | 112 | 120 | 127"
+                           property-variable="0" parameter="macro_select_11" target-value="panel:Vel3_val-836555184063"
+                           tooltip="Velocity 3: Forces the velocity of tap 3's echoes. Played = keep the played velocity."
+                           presets="0,0,0,0,0,0,0,40,0,0,0,0,0,0,0,0"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="TRANSP 3" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Transpose 3: Semitone offset added to tap 3's echoes, on top of the Mode pattern."/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                           control-type="carousel" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Transpose 3--Transp 3" definitions="-36 [-36] | -35 [-35] | -34 [-34] | -33 [-33] | -32 [-32] | -31 [-31] | -30 [-30] | -29 [-29] | -28 [-28] | -27 [-27] | -26 [-26] | -25 [-25] | -24 [-24] | -23 [-23] | -22 [-22] | -21 [-21] | -20 [-20] | -19 [-19] | -18 [-18] | -17 [-17] | -16 [-16] | -15 [-15] | -14 [-14] | -13 [-13] | -12 [-12] | -11 [-11] | -10 [-10] | -9 [-9] | -8 [-8] | -7 [-7] | -6 [-6] | -5 [-5] | -4 [-4] | -3 [-3] | -2 [-2] | -1 [-1] | 0 [0] | +1 [1] | +2 [2] | +3 [3] | +4 [4] | +5 [5] | +6 [6] | +7 [7] | +8 [8] | +9 [9] | +10 [10] | +11 [11] | +12 [12] | +13 [13] | +14 [14] | +15 [15] | +16 [16] | +17 [17] | +18 [18] | +19 [19] | +20 [20] | +21 [21] | +22 [22] | +23 [23] | +24 [24] | +25 [25] | +26 [26] | +27 [27] | +28 [28] | +29 [29] | +30 [30] | +31 [31] | +32 [32] | +33 [33] | +34 [34] | +35 [35] | +36 [36]"
+                           property-variable="0" parameter="macro_select_12" target-value="panel:ManualTrans3_val-836555184093"
+                           tooltip="Transpose 3: Semitone offset added to tap 3's echoes, on top of the Mode pattern."
+                           presets="0,0,24,12,-24,0,0,0,12,7,-12,0,0,12,0,0" menu-order="reversed"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="SYNC" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Sync: Locks all three tap times to host tempo (note divisions); off = free-running milliseconds"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Sync--Sync" property-variable="1" normal-image="Tickbox_Normal_svg"
+                           down-image="Tickbox_Down_svg" target-value="panel:Sync_val-836555184052"
+                           tooltip="Sync: Locks all three tap times to host tempo (note divisions); off = free-running milliseconds"
+                           presets="1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="THRU" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Thru: Passes the original (dry) note through; off = only the delayed taps are heard"/>
+          <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                           control-type="button" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Thru--Thru" property-variable="1" normal-image="Tickbox_Normal_svg"
+                           down-image="Tickbox_Down_svg" target-value="panel:Thru_val-836555184045"
+                           tooltip="Thru: Passes the original (dry) note through; off = only the delayed taps are heard"
+                           presets="1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="MODE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Mode: Normal; Random Octave (per-tap random octave); Increasing/Decreasing or Up/Down octave patterns. Adds to the per-tap Transpose."/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Mode--Mode" definitions="Normal [0] | Random Octave--Rand Oct [1] | Increasing Octaves--Inc Oct [2] | Decreasing Octaves--Dec Oct [3] | Octave Up--Oct Up [4] | Octave Down--Oct Down [5]"
+                           property-variable="0" parameter="macro_select_13" target-value="panel:Mode_val-836555184087"
+                           tooltip="Mode: Normal; Random Octave (per-tap random octave); Increasing/Decreasing or Up/Down octave patterns. Adds to the per-tap Transpose."
+                           presets="0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      </View>
+      <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column" flex-grow="0.12"/>
+    </View>
+    <OutputPort name="Time 1 (Free)" value="panel:Time1ms_val-836555184075"/>
+    <OutputPort name="Time 1 (Synced)" value="panel:Time1bars_val-836555184076"/>
+    <OutputPort name="Velocity 1" value="panel:Vel1_val-836555184050"/>
+    <OutputPort name="Transpose 1" value="panel:ManualTrans1_val-836555184089"/>
+    <OutputPort name="Time 2 (Free)" value="panel:Time2ms_val-836555184078"/>
+    <OutputPort name="Time 2 (Synced)" value="panel:Time2bars_val-836555184079"/>
+    <OutputPort name="Velocity 2" value="panel:Vel2_val-836555184057"/>
+    <OutputPort name="Transpose 2" value="panel:ManualTrans2_val-836555184091"/>
+    <OutputPort name="Time 3 (Free)" value="panel:Time3ms_val-836555184081"/>
+    <OutputPort name="Time 3 (Synced)" value="panel:Time3bars_val-836555184082"/>
+    <OutputPort name="Velocity 3" value="panel:Vel3_val-836555184063"/>
+    <OutputPort name="Transpose 3" value="panel:ManualTrans3_val-836555184093"/>
+    <OutputPort name="Sync" value="panel:Sync_val-836555184052"/>
+    <OutputPort name="Thru" value="panel:Thru_val-836555184045"/>
+    <OutputPort name="Mode" value="panel:Mode_val-836555184087"/>
+  </View>
+</View>

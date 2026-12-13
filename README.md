@@ -10,6 +10,12 @@ https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-bui
 
 That file is long (about 30,000 words) and ends with the line `<!-- END OF TOYBOX-BUILDING -->`. Many web tools only return the first part of a long file. If you can't see that last line, ask the user to download `toybox-building.md` and attach it to the chat, and don't guess module or port names. Example patches for each plugin are in `examples/`, and `tools/check_mode.py` checks a finished file.
 
+**Utility Strip panels** (the small modules along the bottom of every plugin) have their own reference, **toybox-panels.md**, with 138 factory panels in `examples/panels/`:
+
+https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-panels.md
+
+It ends with the line `<!-- END OF TOYBOX-PANELS -->`.
+
 ## For people
 
 Paste the link to this page into a chat with your AI assistant (ChatGPT, Claude, Gemini and so on), and say which plugin it's for and what you want. Describe the sound and what the controls should do (for Mega Tune, the five Effect and Tweak knobs). For example:
@@ -23,6 +29,8 @@ The AI gives you a file (or text to save as a file with the name it gives):
 - **Mega Tune**: a `.mode` file. In Mega Tune, open the Mode menu and choose **Manage Modes > Load Mode...**, or put the file in the Modes folder (**Manage Modes > Open Modes Folder**) and it appears in the Mode menu.
 - **Thump One and Buzz Zone**: a `.preset` file. Open the preset menu, choose **Manage Presets > Open Presets Folder**, put the file there and pick it from the preset menu. Open the Editor to see the patch and turn its controls.
 
+- **A Utility Strip panel**: an `.xml` file. Put it in the plugin's Panels folder (macOS `~/Library/Application Support/Toybox/<Plugin>/Panels/`, Windows `%LOCALAPPDATA%\Toybox\<Plugin>\Panels\`), then click an empty part of the Utility Strip and choose it from **Add Panel**. For panels, link the AI to this page and ask for a panel, for example: *Build me a Utility Strip panel that slowly moves any parameter up and down in time with the song, with Rate, Depth and Start knobs.*
+
 Each plugin's manual explains its Editor in detail.
 
 ## What's here
@@ -32,5 +40,8 @@ Each plugin's manual explains its Editor in detail.
 | `toybox-building.md` | The full building reference: patch rules, Mega Tune's base patch and controls, recipes, the module reference and a complete example |
 | `examples/mega-tune/` | Every factory Mega Tune Mode, to learn from or adapt |
 | `examples/thump-one/`, `examples/buzz-zone/` | Example presets for Thump One (its factory Editor Demos) and Buzz Zone |
+| `toybox-panels.md` | The Utility Strip panel reference: panel file rules, engines, Calculator expressions, controls, layout and loading |
+| `examples/panels/` | The factory Utility Strip panels, in their menu folders |
+| `examples/strip-presets/` | Factory Utility Strip presets (several panels saved together) |
 | `templates/` | The starting preset for each plugin, which an AI builds Thump One and Buzz Zone presets from |
 | `tools/check_mode.py` | Checks a Mode or preset for wiring and format mistakes (Python 3) |

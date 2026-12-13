@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <View tooltip="Note Probability: Passes or mutes each note according to a probability amount" padding="6" display="contents" max-width="200" min-width="200" id="Note Probability" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Mapper mapper-uid="Mapper_835838060343" position="0" process-band="after_triggers" id="Note Probability Mapper" input-low-note="0" input-high-note="127"
+            delay-input-for-settle="0" delay="0" sync-to-host="0" consume-mode="1"
+            note-probability="panel:Prob_val-835838060344" enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff5e9a6b,64% ff6bad7e,100% ff6bad7e)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="NOTE PROBABILITY" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+              lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+              pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="PROBABILITY" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%" pos-width="53.7234%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+              font="NunitoBold_ttf" opacity="0.55" tooltip="Probability: The chance each note passes through - 1 plays every note, 0 mutes all, 0.5 passes about half."/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Probability--Prob" property-variable="1" target-value="panel:Prob_val-835838060344"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         parameter="macro_knob_1" tooltip="Probability: The chance each note passes through - 1 plays every note, 0 mutes all, 0.5 passes about half."/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank" border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank" border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Probability" value="panel:Prob_val-835838060344"/>
+    </View>
+  </View>
+</_multiCopy>
