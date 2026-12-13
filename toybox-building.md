@@ -54,7 +54,7 @@ Each port is an attribute, named by its port id. Its value says what is on the p
 
 ## A.3 Node layout: `node-data`
 
-Every node has `node-data="x=...,y=..."`, its top-left position on the canvas in pixels, on multiples of 4. Add `,minimise=1` for the types the reference marks `(minimised)`. Layout only affects how the patch looks in the Editor, never the sound, but keep boxes from piling on top of each other: a grid of about 128 px across and 96 px down works for minimised boxes, and about 240 px across for full ones. `display-colour="<Colour>"` tints a node (Red, Orange, Amber, Yellow, Lime, Green, Mint, Aqua, Cyan, Sky, Blue, Indigo, Violet, Purple, Magenta, Pink). Give every node you add to a Mode the same colour, so the Mode's own part stands out from the base graph.
+Every node has `node-data="x=...,y=..."`, its top-left position on the canvas in pixels, on multiples of 4. Add `,minimise=1` for the types the reference marks `(minimised)`. Layout only affects how the patch looks in the Editor, never the sound, but keep boxes from piling on top of each other. A minimised box is 80 px wide and about 50 px tall. A full box is 180 px wide (oscillators about 260) and about 24 px plus 20 px for each port it shows tall, so a Pitch Quantizer or PSOLA Shifter is around 200 px. A grid of 128 px across and 96 px down works for minimised boxes; for full boxes leave 240 px across and their height plus 24 px down. The factory Modes put the Mode's own PropertyControls in a column at x=36 from y=1240, 100 px apart, and its modules in columns to the right of them, below the base graph. `display-colour="<Colour>"` tints a node (Red, Orange, Amber, Yellow, Lime, Green, Mint, Aqua, Cyan, Sky, Blue, Indigo, Violet, Purple, Magenta, Pink). Give every node you add to a Mode the same colour, so the Mode's own part stands out from the base graph.
 
 ## A.4 Signal conventions
 
@@ -85,6 +85,7 @@ A `PropertyControl` node reads a plugin parameter and puts its value on a value 
 - `default` and `property-variable` are both the value the parameter is set to when the patch loads.
 - `control-type` is `slider` for a knob, `menu` for a list (then also `definitions="NAME A [0] | NAME B [1] | ..."`, and the value is the index), or `button` for an on/off switch (0 or 1).
 - Keep `visible="0"` and the four `pos-` attributes as shown.
+- Some base-graph PropertyControls carry `dont-init-parameter="1"`: they read a main plugin knob without resetting it when the patch loads. Leave those as they are, and don't add the attribute to a Mode's own controls, so each Mode knob starts at its `default`.
 - Every value name a module reads must have its PropertyControl in the same patch.
 
 ## A.6 Notes on the canvas
@@ -351,7 +352,7 @@ Conventions the factory Modes follow:
 - **Blend** means the tuned lead against the effect, with both at full level in the middle (default 50). It goes on Effect 1, unless the two Effect knobs are a strong pair, in which case it goes on a Tweak slot.
 - On/off settings such as Freeze are buttons. Tempo-synced and stepped settings stay knobs where possible (a `macro_knob_6x` scaled and quantised in the patch, with a stepped readout); use a menu when the choices are names (voicings, chords, patterns).
 - Each slot is used once. Every slot should be used.
-- Labels are one short word in capitals (BLEND, VOICING, FORMANT, SPREAD). Menu item names are short capitals (3RD UP, OCT DWN) and must fit a narrow carousel: about 7 characters.
+- Labels are one short word in capitals (BLEND, VOICING, FORMANT, SPREAD). If the user names a knob with two words, shorten it to the word that matters ("Baritone Lag" becomes LAG) and use that same word as the tooltip's prefix; the tooltip sentence can say the rest. Menu item names are short capitals (3RD UP, OCT DWN) and must fit a narrow carousel: about 7 characters.
 - Tooltips: `"<Label>: <one plain sentence>"`, British spelling, no full stop at the end, for example `"Blend: Fades from the tuned lead to the harmony, both at full in the centre"`.
 
 ## B.5 The Panels
@@ -360,7 +361,7 @@ These are the two control views with every slot as a knob. Copy them, then for e
 
 - **Knob**: set the Slider's `parameter` and `tooltip`, and the ParameterLabel's `parameter` and `text`. The two `parameter` values are the same. Set the readout (below).
 - **Menu** or **button**: replace the slot's `SvgPath ... Dots` and `Slider ... Knob` elements with the carousel or toggle block below, and replace its `ParameterLabel` with the `Text` label shown.
-- Set the Effect Type label (the `text="TYPE"` placeholder in the Effect Type View) to one word naming the **kind** of effect, for example HARMONY, CHOIR, STACK, STUTTER. Never the Mode's name.
+- Set the Effect Type label (the `text="TYPE"` placeholder in the Effect Type View) to one word of up to 8 letters naming the **kind** of effect, for example HARMONY, STACK, VOICES, STUTTER, SYNTH. Most factory harmony Modes simply use HARMONY. Never the Mode's name.
 - Leave every other attribute as it is: positions, fonts and colours are the plugin's layout.
 
 ```xml
@@ -576,17 +577,28 @@ How it works:
 The `in-a` of the step Add is always the interval x 100 (3.5 gives 350, -6.6 gives -660).
 
 **Settings on the harmony's Pitch Quantizer:**
-- `hysteresis="30"` (cents) stops vibrato flipping the harmony between two scale notes. Always set it.
-- `hold` (ms) is how long a harmony note is held before it may change. 60 suits a harmony that follows the lead closely. A larger value, 300 to 1000, gives a voice that **changes note less often** and ignores quick passing notes. Bigger `hysteresis` (60 to 100) does the same for small pitch movements. Drive `hold` from a knob for a "lazy voice" control (a 0 to 1 knob through Range to, for example, 60 to 1500).
+- `hysteresis="30"` and `hold="60"`: set them as the factory Modes do. They only take effect when slide detection is off (see the lazy voice below).
+- `hold` (ms) is the shortest time a harmony note is kept after it changes. After that, it changes only when another scale note is closer to the wanted note by more than the hysteresis. A held note keeps its note name; its octave still follows the lead, so a big leap in the lead is never cut short.
 - `flex="0" humanize="0"` keep the harmony's snapping exact; without them the quantizer follows the plugin's Flex and Humanize knobs.
 
-**Moving intervals.** When the interval itself changes (from a menu, a sequencer or an LFO), wire the interval net into the first Add, multiply it by 100 with `mono_mult` for the step's `in-a`, set `hold="0"`, and leave out the Pitch Slew: feed the step straight into the last Add.
+**A voice that changes note less often** (a lazy voice). Hold and hysteresis only apply while the quantizer doesn't see a slide, and the quantizer's `slide-sens` follows the plugin's own setting (0) unless it is wired, so on its own every pitch movement counts as a slide and switches the note straight away. For a lazy voice, set three ports on that voice's quantizer:
+- `slide-sens="100000"` (semitones per second), which turns slide detection off. It has to be this high because the lead target jumps in a single step on every new note, which would otherwise count as a slide and switch the voice at once;
+- `hold` of 300 to 1500 ms, so passing notes are ignored;
+- `hysteresis` of 60 to 100 cents.
+
+For a control, drive `hold` from a 0 to 1 knob through `mono_range` (for example `low="60" high="1500"`), and `hysteresis` from the same knob through a second Range (`low="30" high="100"`). Give the knob a readout of `value-min="60" value-max="1500" decimal-places="0" postfix=" ms"`.
+
+**Intervals from a menu** (a Voicing or Interval menu) are still fixed between changes: turn the menu index into an interval with a Scanner (B.6.5), wire it into the first Add, multiply it by 100 with `mono_mult` for the step's `in-a`, and keep `hold="60"` and the Pitch Slew, as the Harmony example does.
+
+**Moving intervals** (from a sequencer, an LFO or a random source, changing while a note is held): wire it in the same way, but set `hold="0"` and leave out the Pitch Slew, feeding the step straight into the last Add, so each step lands at once.
+
+**Chords.** The quantizer snaps each voice to the scale on its own, so a set of intervals makes chords from the key: 3.5 and 6.6 above give the triad on whatever scale note the lead sings. A Voicing menu that offers a few interval sets (for example a triad above, a triad below, a spread voicing with an octave below) is the usual way to give the user a choice of chords. Chords from outside the key need the quantizer's `include-*` ports (B.8), which replace the plugin's scale for that voice.
 
 **Instance limits matter here**: 8 PSOLA Shifters (one is used if the lead is on PSOLA) and 16 Pitch Quantizers (the base graph uses 1). Mono and stereo don't matter: one PSOLA Shifter per voice.
 
 ### B.6.3 Voice character and placement
 
-- **Formant**: the PSOLA Shifter's `formant`, in cents. A Formant knob on `macro_formant` times 100 moves every voice. For a different character per voice, add a fixed offset per voice (`mono_add` with, say, -300 for a deeper voice and +250 for a lighter one) to the knob's cents. Negative is bigger and darker, positive smaller and brighter.
+- **Formant**: the PSOLA Shifter's `formant`, in cents, clamped to -2400 to 2400. A Formant knob on `macro_formant` times 100 moves the voices it is wired to. The lead is on the Circular Buffer, which has no formant, so the knob only moves the harmony voices unless the lead is moved to PSOLA (B.3, change 2). For a different character per voice, add a fixed offset per voice to the knob's cents with `mono_add`: roughly -400 to -200 for a deeper voice (bass, baritone), +150 to +300 for a lighter one (tenor). Negative is bigger and darker, positive smaller and brighter.
 - **Level**: multiply a voice by a level with `mono_mult`.
 - **Pan**: `mono_pan` takes a mono voice on `in` and a position on `pos` (0 left, 0.5 centre, 1 right), and has `out-l` and `out-r`. For a Width knob, set each voice's position with `mono_range`: `in` = the width knob value (0 to 1), `low="0.5"`, `high` = the voice's far position (0, 0.25, 0.75 or 1), so at zero width every voice is in the centre.
 - **Summing**: add the left outputs together and the right outputs together with `mono_add` (or a `mono_mixer` for four inputs), giving one stereo pair for the effect.

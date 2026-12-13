@@ -52,6 +52,7 @@ def check(path):
 
     drivers, readers, counts, targets, value_reads, warns = {}, {}, {}, {}, set(), []
     passthrough = set()
+    menus = {}
     for e in ec.iter():
         t = e.tag
         if e is ec or t in ('View', 'Arrow', 'Comment'):
@@ -68,6 +69,8 @@ def check(path):
             elif tv in targets:
                 errs.append(f'target-value {tv} is used by two PropertyControls')
             targets[tv] = e.get('parameter')
+            if e.get('control-type') == 'menu':
+                menus[e.get('parameter')] = e.get('definitions', '')
             continue
         if t in NOTES:
             continue
@@ -133,6 +136,12 @@ def check(path):
             for e in nodes[n].iter():
                 if e.tag in ('Slider', 'PropertyControl') and e.get('parameter'):
                     panel_params.append(e.get('parameter'))
+                    if e.get('control-type') == 'carousel':
+                        want = menus.get(e.get('parameter'))
+                        if want is None:
+                            errs.append(f'the panel menu for {e.get("parameter")} has no menu PropertyControl in the patch')
+                        elif want.replace(' ', '') != e.get('definitions', '').replace(' ', ''):
+                            errs.append(f'the menu items for {e.get("parameter")} differ between the patch and the panel')
     patch_params = {p for p in targets.values() if p in SLOT_PARAMS}
     for p in patch_params - set(panel_params):
         errs.append(f'{p} is used in the patch but has no control on the panels')
