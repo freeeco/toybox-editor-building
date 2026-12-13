@@ -155,6 +155,8 @@ Copy the Body from `examples/gui/<Plugin> Root.xml` into the template and restyl
 
 Only these resources exist; any other image name draws nothing. Names are written as here (the file name with `.` and spaces turned into `_`). Frame counts are those the plugins use.
 
+`examples/gui/filmstrips.png` shows the first, middle and last frame of each knob filmstrip. The names don't always match the colours: the `orange_dark` knobs are purple and dark grey, and the `Blank_IconKnobV3` ones are plain arcs with a dot, for drawing your own knob body underneath.
+
 ### Thump One
 
 **Filmstrips** (knob and switch images; `filmstrip` plus `num-filmstrip-images`):
