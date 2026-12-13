@@ -16,12 +16,12 @@ Paste the link to this page into a chat with your AI assistant (ChatGPT, Claude,
 
 > Build me a Mega Tune Mode for a barber shop quartet: the lead plus tenor, baritone and bass voices in close harmony, each with its own voice character. The baritone should change note less often than the others. Knobs: Blend, Voicing, Formant, Baritone Lag, Space. https://github.com/freeeco/toybox-editor-building
 
-If the AI can't open the link, or its answer doesn't load, download **toybox-building.md** from this page and attach it to the chat with the same request. Attaching works with any AI assistant.
+If the AI can't open the link, or its file doesn't load, download **toybox-building.md** from this page and attach it to the chat with the same request. Attaching works with any AI assistant.
 
-To load the result:
+The AI gives you a file (or text to save as a file with the name it gives):
 
-- **Mega Tune**: copy the XML the AI gives you, then open the Mode menu and choose **Manage Modes > Paste Mode**. If you like it, keep it with **Manage Modes > Save Mode As**.
-- **Thump One and Buzz Zone**: copy the XML, open the Editor (**Open Editor Window** in the Settings menu), click an empty part of the canvas and press Command+V (Ctrl+V on Windows). Save the preset to keep it.
+- **Mega Tune**: a `.mode` file. In Mega Tune, open the Mode menu and choose **Manage Modes > Load Mode...**, or put the file in the Modes folder (**Manage Modes > Open Modes Folder**) and it appears in the Mode menu.
+- **Thump One and Buzz Zone**: a `.preset` file. Open the preset menu, choose **Manage Presets > Open Presets Folder**, put the file there and pick it from the preset menu. Open the Editor to see the patch and turn its controls.
 
 Each plugin's manual explains its Editor in detail.
 
@@ -31,5 +31,6 @@ Each plugin's manual explains its Editor in detail.
 |---|---|
 | `toybox-building.md` | The full building reference: patch rules, Mega Tune's base patch and controls, recipes, the module reference and a complete example |
 | `examples/mega-tune/` | Every factory Mega Tune Mode, to learn from or adapt |
-| `examples/thump-one/`, `examples/buzz-zone/` | Example patches for Thump One and Buzz Zone |
-| `tools/check_mode.py` | Checks a Mode or patch for wiring and format mistakes (Python 3) |
+| `examples/thump-one/`, `examples/buzz-zone/` | Example presets for Thump One (its factory Editor Demos) and Buzz Zone |
+| `templates/` | The starting preset for each plugin, which an AI builds Thump One and Buzz Zone presets from |
+| `tools/check_mode.py` | Checks a Mode or preset for wiring and format mistakes (Python 3) |

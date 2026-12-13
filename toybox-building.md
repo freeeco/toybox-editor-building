@@ -6,9 +6,9 @@ How to build patches for the Toybox Editor, the modular patcher built into every
 
 - **Read the whole file before writing anything.** It is about 31,000 words long and its last line is `<!-- END OF TOYBOX-BUILDING -->`. If you can't see that line, your tool cut the file short. Don't guess module or port names: ask the user to download this file and attach it to the chat. Download it from https://github.com/freeeco/toybox-editor-building (the green Code button, then Download ZIP), or open the raw file and save it.
 - **Which plugin?** Use the section for the plugin the user names. If they don't say, ask.
-- **What to deliver.** One complete file as a single `xml` code block, written out in full with no `...` and no "unchanged" placeholders, and named in a line above the block. For Mega Tune that is a Mode file (B.2), for example `Barber Shop.mode`. For Thump One and Buzz Zone it is a patch snippet (C.2), for example `Acid Bass Patch.xml`. Then tell the user in a sentence or two how to load it (B.1 or C.2) and what each control does.
+- **What to deliver.** One complete file, written out in full with no `...` and no "unchanged" placeholders. For Mega Tune it is a Mode file (B.2), for example `Barber Shop.mode`. For Thump One and Buzz Zone it is a preset file (C.2), for example `Acid Bass.preset`. If you can create downloadable files, deliver it as a file with that name; otherwise give it as a single `xml` code block and tell the user to save it with that exact file name. Then tell the user in a sentence or two how to load it (B.1 or C.2) and what each control does.
 - **Build by adapting, not inventing.** Start from the plugin's starting patch (B.3 for Mega Tune, C.3 for Thump One, D.3 for Buzz Zone), add modules using the recipes, and use only module types and port ids listed in Section E for that plugin. The `examples/` folder of the repository holds working patches for each plugin; the closest one is usually the best starting point.
-- **Before answering, run the Checklist (B.7)** against your file. If you can run Python, also check it with `tools/check_mode.py` from the repository (it needs `tools/ports.json` beside it): `python3 check_mode.py "Barber Shop.mode"`, or `python3 check_mode.py --plugin thump-one "Acid Bass Patch.xml"` for a patch snippet.
+- **Before answering, run the Checklist (B.7)** against your file. If you can run Python, also check it with `tools/check_mode.py` from the repository (it needs `tools/ports.json` beside it): `python3 check_mode.py "Barber Shop.mode"`, or `python3 check_mode.py --plugin thump-one "Acid Bass.preset"` for a Thump One or Buzz Zone preset.
 - If the user pastes back an error or says it doesn't sound right, check the file against the Checklist and the Recipes again, and fix the cause rather than the symptom.
 
 ---
@@ -42,7 +42,7 @@ Each port is an attribute, named by its port id. Its value says what is on the p
 - contain no colon and no spaces;
 - end in a run of at least 5 digits (the stamp).
 
-`Audio_849298857443` and `Audio_Tenor_850600000012` are both valid; `Audio_Tenor` is not, because it has no digits at the end and the Editor reads it as plain text. Stamps are normally milliseconds since 2000-01-01 UTC (12 digits in 2026). Any unique 12-digit number works; an easy rule is to pick one starting number and count up by 1 for each new name. A readable stem (`Audio_TenorShift_850600000012`) makes a big patch easier to follow and is kept when the user copies and pastes nodes in the Editor.
+`Audio_849298857443` and `Audio_Tenor_850600000012` both follow it. (Any other name without a colon, such as `Gate`, also connects every port that holds it: the Editor calls this a named connection and draws a label at each port instead of a cable. Use the `Audio_` form for everything you add.) Stamps are normally milliseconds since 2000-01-01 UTC (12 digits in 2026). Any unique 12-digit number works; an easy rule is to pick one starting number and count up by 1 for each new name. A readable stem (`Audio_TenorShift_850600000012`) makes a big patch easier to follow and is kept when the user copies and pastes nodes in the Editor.
 
 **Wiring rules:**
 - An output port gets a new net name. Inputs that should hear it repeat the same name. One output can feed any number of inputs.
@@ -112,7 +112,11 @@ Mega Tune is a pitch corrector whose whole sound is an Editor patch. A **Mode** 
 
 The main controls (Depth, Speed, Humanize, Flex, Detune), the key, scale and keyboard settings are not part of a Mode; the base graph reads them.
 
-**Loading a Mode.** The user copies the XML, then in Mega Tune chooses Manage Modes > Paste Mode from the Mode menu, and keeps it with Manage Modes > Save Mode As. Or they save the text as `<Name>.mode` in the Modes folder: `~/Library/Application Support/Toybox/Mega Tune/Modes` on macOS, `%LOCALAPPDATA%\Toybox\Mega Tune\Modes` on Windows.
+**Loading a Mode.** The user saves the file as `<Name>.mode`, then either:
+- in Mega Tune, opens the Mode menu and chooses **Manage Modes > Load Mode...** and picks the file; or
+- puts the file in the Modes folder (**Manage Modes > Open Modes Folder** opens it: `~/Library/Application Support/Toybox/Mega Tune/Modes` on macOS, `%LOCALAPPDATA%\Toybox\Mega Tune\Modes` on Windows). The Mode menu lists every file in that folder each time it opens, so the new Mode is there from then on, with the factory Modes.
+
+Name the file after the Mode (`Barber Shop.mode`): the file name is the name the Mode menu shows.
 
 ## B.2 File layout
 
@@ -700,37 +704,35 @@ The engine's control inputs take the same values as the panel knobs, all 0 to 1 
 
 Thump One has a single collection (the `mono_` and `fx_` types in Section E listed as Thump One).
 
-## C.2 Delivering a Thump One or Buzz Zone patch: snippets
+## C.2 Delivering a Thump One or Buzz Zone patch: a preset file
 
-A Thump One or Buzz Zone patch is delivered as a **snippet**: the nodes wrapped in `<_multiCopy>`, written out in full:
+A Thump One or Buzz Zone patch is delivered as a complete **preset file**. Build it from the plugin's template in the repository:
 
-```xml
-<_multiCopy>
-  <mono_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850600000001" midi_gate="Audio_Gate_850600000002" display-colour="Lime"/>
-  ...more nodes...
-</_multiCopy>
-```
+- `templates/Thump One Template.preset`
+- `templates/Buzz Zone Template.preset`
 
-The rules of Section A apply: every net driven once and read at least once, inside the snippet; every value name from a PropertyControl in the snippet; layout on a 4 px grid.
+Each template is the plugin's Init preset, ready to take a patch. Copy it **unchanged** and replace its one comment line, `<!-- The patch nodes go here -->`, with the patch's nodes (Section A rules), indented to match. Everything else stays as it is: the PARAM lines, the envelope and sequencer data, Buzz Zone's sample reference (it points at the factory wavetable by path, which the plugin finds on any computer) and Buzz Zone's Select Snapshot panel at the start of the Utility Strip. The nodes go inside `<View id="Utility Strip" ...>`, which is the Editor's patch for these plugins.
+
+**Panel settings.** To set an engine control or other plugin parameter in the preset, change the value of its PARAM line, or add a line in the same form (`<PARAM id="disable_engine" value="1.0"/>`) if the template doesn't have it. Values are in the parameter's own units (C.1 and D.1 list the engine controls).
 
 **How the user loads it:**
-1. Copy the XML.
-2. In the plugin, open the Editor ('Open Editor Window' in the Settings menu, or Shift+Option+E).
-3. Click an empty part of the Editor's canvas, then press Command+V (Ctrl+V on Windows). The nodes are added to the patch already there.
-4. Save the result with the preset (Save Preset As in the preset menu).
+1. Save the file as `<Name>.preset`, named after the sound: the file name is the name the preset menu shows.
+2. In the plugin, open the preset menu and choose **Manage Presets > Open Presets Folder**, and put the file there (or in a folder inside it, which shows as a submenu). The preset menu lists every preset in that folder each time it opens.
+3. Pick the preset from the preset menu. **Manage Presets > Load Preset File...** loads a file from anywhere instead.
+4. Open the Editor (**Open Editor Window** in the Settings menu) to see the patch and turn its controls.
 
-**Controls.** A Thump One or Buzz Zone patch can have any number of controls (Mega Tune's five fixed knobs are a Mode feature). Bring a value the player can turn into the patch with a PropertyControl (A.5) bound to a spare macro parameter: `macro_knob_1`, `macro_knob_2` and so on for knobs (value 0 to 1), `macro_select_1` ... for menus (value = item index), `macro_button_1` ... for on/off buttons. When the snippet is pasted, the Editor gives each one a free macro parameter of that kind, so number them from 1 in each snippet. With `visible="0"` the control shows on the Editor canvas, where the player can turn it, but not on the plugin's panel. Name each control (`id`) after what it does, for example `Cutoff`. A canvas control shows its raw value (0 to 1 for a knob), so map it to real units inside the patch, and name a stepped control's choices in the comment next to it.
+The Thump One factory **Editor Demos** presets (`examples/thump-one/`) are built the same way and are the best guide to a working patch.
+
+**Controls.** A Thump One or Buzz Zone patch can have any number of controls (Mega Tune's five fixed knobs are a Mode feature). A PropertyControl (A.5) with no `parameter` is a control on the Editor canvas that keeps its value in its own `property-variable`, saved with the preset: this is what the factory Editor Demos use. To make a control the host can automate, bind it to a spare macro parameter instead: `macro_knob_1` to `macro_knob_32` (value 0 to 1), `macro_select_1` ... (value = item index) or `macro_button_1` ... (0 or 1), each used once in the preset. With `visible="0"` a control shows on the Editor canvas, where the player turns it, but not on the plugin's panel. Name each control (`id`) after what it does, for example `Cutoff`. A canvas control shows its raw value (0 to 1 for a knob, unless its `min-value` and `max-value` are set), so map it to real units inside the patch, and name a stepped control's choices in the comment next to it.
 
 ## C.3 The starting patch
 
-The smallest patch that plays Thump One as normal: MIDI In into the engine's Pitch and Gate, and the engine's outputs into an Output. Every Thump One patch that keeps the kick starts from this (it is `examples/thump-one/Thump One Through.xml`):
+The smallest patch that plays Thump One as normal: MIDI In into the engine's Pitch and Gate, and the engine's outputs into an Output. Every Thump One patch that keeps the kick starts from this (the nodes to put in the template):
 
 ```xml
-<_multiCopy>
   <mono_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850600000001" midi_gate="Audio_Gate_850600000002" display-colour="Lime"/>
   <mono_synth node-data="x=260,y=132" pitch="Audio_Pitch_850600000001" gate="Audio_Gate_850600000002" out-l="Audio_KickL_850600000003" out-r="Audio_KickR_850600000004" display-colour="Lime"/>
   <mono_out node-data="x=500,y=132,minimise=1" in-l="Audio_KickL_850600000003" in-r="Audio_KickR_850600000004" display-colour="Lime"/>
-</_multiCopy>
 ```
 
 Note the port ids `midi_pitch` and `midi_gate` (with underscores) on MIDI In.
@@ -738,7 +740,7 @@ Note the port ids `midi_pitch` and `midi_gate` (with underscores) on MIDI In.
 ## C.4 Recipes
 
 - **Process the kick**: put modules between the engine's `out-l` / `out-r` and the Output: one filter, shaper or effect per channel, or a stereo effect that takes both. `kick_out_l` / `kick_out_r` and `layer_out_l` / `layer_out_r` give the kick body and the layer on their own, to treat them differently and add them back together.
-- **Use the engine's envelopes**: `envelope_punch`, `envelope_position`, `envelope_drive`, `envelope_buzz`, `envelope_kick_level`, `envelope_detune`, `envelope_filter` and `envelope_layer_level` follow each hit (0 to 1). Use them to sweep a filter, open a VCA or drive an effect in time with the kick (`examples/thump-one/Punch Filter Sweep.xml`).
+- **Use the engine's envelopes**: `envelope_punch`, `envelope_position`, `envelope_drive`, `envelope_buzz`, `envelope_kick_level`, `envelope_detune`, `envelope_filter` and `envelope_layer_level` follow each hit (0 to 1). Use them to sweep a filter, open a VCA or drive an effect in time with the kick (the factory demo `examples/thump-one/08 - Thump One With Filter and Effects.preset` shows the engine in a patch).
 - **Modulate the engine's controls**: every panel control is an input on `mono_synth` with the same range as the panel knob. Wire an LFO, envelope follower or sequencer into one to move it.
 - **Change the pitch**: process MIDI In's `midi_pitch` before the engine (add an offset for transposing, 0.1 is an octave; use a Pitch Sequencer for a bass line; Pitch Quantiser to snap to a scale) and wire the result into the engine's Pitch.
 - **Rhythm**: a Position Driver (`mono_driver`, with Sync on its `freq` is cycles per bar) feeding a Gate Sequencer gives a gate pattern locked to the song; wire it into the engine's Gate (or multiply MIDI In's gate by it).
@@ -766,27 +768,25 @@ Buzz Zone is a polyphonic synth and sampler. Its Editor has **four collections**
 - Unlike Thump One, the engine's Pitch and Gate can be left unwired: Buzz Zone then keeps playing its own voices from MIDI.
 - Buzz Zone plays as normal until something reaches an Output. From then on the patch is the signal path, so the engine is only heard if the patch sends one of its outputs to an Output.
 
-Loading is the same as for Thump One: a snippet pasted into the Editor (C.2), with the same macro controls. Instance limits (`xN` in Section E) are per patch; in the Polyphonic and Synth collections each instance then runs once for every voice.
+Delivering and loading are the same as for Thump One: a preset built from `templates/Buzz Zone Template.preset` (C.2), with the same controls. Instance limits (`xN` in Section E) are per patch; in the Polyphonic and Synth collections each instance then runs once for every voice.
 
 ## D.2 Choosing where to build
 
 - **An effect on the whole sound**: in the Effects collection. `fx_synth`'s `out-l` / `out-r` into your effect, into `fx_out`.
 - **Modulating the engine**: an LFO, sequencer or envelope follower in the Monophonic collection (one for all voices) or the Synth collection (one per voice) wired into an input of `mono_synth` or `synth_synth`.
-- **A new instrument from scratch**: in the Polyphonic collection, from `poly_midiin` to `poly_out`. Tell the user to tick **Disable Engine** on the Options page, so the engine's own voices stop and only the patch plays.
+- **A new instrument from scratch**: in the Polyphonic collection, from `poly_midiin` to `poly_out`. Add `<PARAM id="disable_engine" value="1.0"/>` to the preset, so the engine's own voices stop and only the patch plays.
 
 ## D.3 Starting patches
 
-An effect after the engine (`examples/buzz-zone/Buzz Zone Echo.xml`, shortened):
+An effect after the engine (the nodes of `examples/buzz-zone/Buzz Zone Echo.preset`, shortened):
 
 ```xml
-<_multiCopy>
   <fx_synth node-data="x=116,y=132" out-l="Audio_SynthL_850600000001" out-r="Audio_SynthR_850600000002" display-colour="Sky"/>
   <fx_echo node-data="x=380,y=132" in-l="Audio_SynthL_850600000001" in-r="Audio_SynthR_850600000002" out-l="Audio_EchoL_850600000003" out-r="Audio_EchoR_850600000004" display-colour="Sky"/>
   <fx_out node-data="x=620,y=132,minimise=1" in-l="Audio_EchoL_850600000003" in-r="Audio_EchoR_850600000004" display-colour="Sky"/>
-</_multiCopy>
 ```
 
-A voice from scratch, one per note: `poly_midiin` `midi_pitch` into Pitch To Freq (`poly_pitch2freq`) into an Oscillator's `freq`; the oscillator into a VCA whose `amount` is an Envelope gated by `midi_gate`; the VCA into `poly_out` (`examples/buzz-zone/Poly Saw From Scratch.xml`).
+A voice from scratch, one per note: `poly_midiin` `midi_pitch` into Pitch To Freq (`poly_pitch2freq`) into an Oscillator's `freq`; the oscillator into a VCA whose `amount` is an Envelope gated by `midi_gate`; the VCA into `poly_out`, with Disable Engine set in the preset (`examples/buzz-zone/Poly Saw From Scratch.preset`).
 
 ## D.4 Recipes
 

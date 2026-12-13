@@ -2,8 +2,8 @@
 """Checks a patch against the rules in toybox-building.md.
 
   python3 check_mode.py <file.mode> [more files]                  Mega Tune Modes
-  python3 check_mode.py --plugin thump-one <snippet.xml> [...]      Thump One patch snippets
-  python3 check_mode.py --plugin buzz-zone <snippet.xml> [...]      Buzz Zone patch snippets
+  python3 check_mode.py --plugin thump-one <file.preset> [...]      Thump One presets
+  python3 check_mode.py --plugin buzz-zone <file.preset> [...]      Buzz Zone presets
 
 Prints every problem it finds and exits with 1 if there are any. It checks the
 file's structure and wiring, not how it sounds.
@@ -89,25 +89,26 @@ def check(path):
             if p is None:
                 errs.append(f'<{t}> has no port "{k}"')
                 continue
-            if is_net(v):
-                if not re.search(r'\d{5,}$', v):
-                    errs.append(f'net "{v}" must end in at least 5 digits')
+            choices = [c.lower() for c in (p.get('choices') or '').split('|') if c]
+            numeric = re.fullmatch(r'-?\d+(\.\d+)?', v) is not None
+            if re.fullmatch(r'-?[\d.]+[eE][-+]?\d+', v):
+                errs.append(f'{t}.{k} = "{v}": write numbers as plain decimals, never exponent form')
+            elif ':' in v:
+                if p['role'] == 'out':
+                    errs.append(f'{t}.{k} is an output but holds the value name "{v}"')
+                else:
+                    value_reads.add(v)
+            elif numeric or v.lower() in choices:
+                if p['role'] == 'out':
+                    errs.append(f'{t}.{k} is an output but holds "{v}" (outputs take a net name)')
+            else:
+                # a net: Audio_<stem>_<stamp> draws as a cable, any other name as a named connection
                 if p['role'] == 'out':
                     if v in drivers:
                         errs.append(f'net {v} is driven twice ({drivers[v]} and {t}.{k})')
                     drivers[v] = f'{t}.{k}'
                 else:
                     readers.setdefault(v, []).append(f'{t}.{k}')
-            elif p['role'] == 'out':
-                errs.append(f'{t}.{k} is an output but holds "{v}" (outputs take a new Audio_ net name)')
-            elif ':' in v:
-                value_reads.add(v)
-            elif p['type'] == 'audio':
-                errs.append(f'{t}.{k} only takes an Audio_ net, not "{v}"')
-            elif not re.fullmatch(r'-?\d+(\.\d+)?', v):
-                choices = (p.get('choices') or '').split('|')
-                if v.lower() not in [c.lower() for c in choices]:
-                    errs.append(f'{t}.{k} = "{v}" is not a number, a net, a value name or one of its choices')
 
     for v in passthrough:
         readers.setdefault(v, ['a View port']); drivers.setdefault(v, 'a View port')
@@ -159,7 +160,7 @@ def check_nodes(nodes, ports, errs, warns, self_contained=True):
     drivers, readers, counts, targets, value_reads, passthrough = {}, {}, {}, {}, set(), set()
     for e in nodes:
         t = e.tag
-        if t in ('View', 'Arrow', 'Comment', '_multiCopy'):
+        if t in ('View', 'Arrow', 'Comment', '_multiCopy', 'MidiTrigger', 'Rectangle', 'ListBox'):
             continue
         if t in ('InputPort', 'OutputPort'):
             if e.get('value'):
@@ -185,25 +186,26 @@ def check_nodes(nodes, ports, errs, warns, self_contained=True):
             if p is None:
                 errs.append(f'<{t}> has no port "{k}"')
                 continue
-            if is_net(v):
-                if not re.search(r'\d{5,}$', v):
-                    errs.append(f'net "{v}" must end in at least 5 digits')
+            choices = [c.lower() for c in (p.get('choices') or '').split('|') if c]
+            numeric = re.fullmatch(r'-?\d+(\.\d+)?', v) is not None
+            if re.fullmatch(r'-?[\d.]+[eE][-+]?\d+', v):
+                errs.append(f'{t}.{k} = "{v}": write numbers as plain decimals, never exponent form')
+            elif ':' in v:
+                if p['role'] == 'out':
+                    errs.append(f'{t}.{k} is an output but holds the value name "{v}"')
+                else:
+                    value_reads.add(v)
+            elif numeric or v.lower() in choices:
+                if p['role'] == 'out':
+                    errs.append(f'{t}.{k} is an output but holds "{v}" (outputs take a net name)')
+            else:
+                # a net: Audio_<stem>_<stamp> draws as a cable, any other name as a named connection
                 if p['role'] == 'out':
                     if v in drivers:
                         errs.append(f'net {v} is driven twice ({drivers[v]} and {t}.{k})')
                     drivers[v] = f'{t}.{k}'
                 else:
                     readers.setdefault(v, []).append(f'{t}.{k}')
-            elif p['role'] == 'out':
-                errs.append(f'{t}.{k} is an output but holds "{v}" (outputs take a new Audio_ net name)')
-            elif ':' in v:
-                value_reads.add(v)
-            elif p['type'] == 'audio':
-                errs.append(f'{t}.{k} only takes an Audio_ net, not "{v}"')
-            elif not re.fullmatch(r'-?\d+(\.\d+)?', v):
-                choices = (p.get('choices') or '').split('|')
-                if v.lower() not in [c.lower() for c in choices]:
-                    errs.append(f'{t}.{k} = "{v}" is not a number, a net, a value name or one of its choices')
     for v in passthrough:
         readers.setdefault(v, ['a View port']); drivers.setdefault(v, 'a View port')
     for v, who in readers.items():
@@ -227,6 +229,9 @@ def check_nodes(nodes, ports, errs, warns, self_contained=True):
 def check_snippet(path, plugin):
     errs, warns = [], []
     raw = open(path, 'rb').read()
+    # presets carry attribute names such as system:edit_container_only, which the plugin reads
+    # fine but a strict XML parser rejects as an unknown namespace prefix
+    raw = re.sub(rb'(\s[A-Za-z_][\w.-]*):([\w.-]+=)', rb'\1__\2', raw)
     try:
         raw.decode('ascii')
     except UnicodeDecodeError:
@@ -235,14 +240,26 @@ def check_snippet(path, plugin):
         root = ET.fromstring(raw)
     except ET.ParseError as e:
         return [f'not valid XML: {e}'], []
-    if root.tag != '_multiCopy':
-        errs.append('a patch snippet must be wrapped in <_multiCopy> ... </_multiCopy>')
+    if root.tag == 'Parameters':
+        if not root.findall('PARAM'):
+            errs.append('the preset has no PARAM lines: start from the plugin template in templates/')
+        strips = [g for g in root.iter('guiNode') if g.get('nodeID') == 'Utility Strip']
+        if len(strips) != 1:
+            return errs + ['the preset needs one <guiNode nodeID="Utility Strip"> holding the patch'], warns
+        view = strips[0].find('nodeXML/View')
+        if view is None or view.get('id') != 'Utility Strip':
+            return errs + ['the Utility Strip guiNode must hold <View id="Utility Strip" ...>'], warns
+        nodes = [e for e in view.iter() if e is not view]
+    elif root.tag == '_multiCopy':
+        nodes = list(root.iter())
+    else:
+        return errs + ['expected a preset (<Parameters> ... </Parameters>) built from the template'], warns
     ports = ALL_PORTS[plugin]
-    counts = check_nodes(list(root.iter()), ports, errs, warns)
+    counts = check_nodes(nodes, ports, errs, warns)
     if not any(t.endswith('_out') for t in counts):
         warns.append('no Output module: the patch makes no sound of its own')
     if plugin == 'thump-one' and counts.get('mono_synth') and counts.get('mono_out'):
-        synth = next(e for e in root.iter('mono_synth'))
+        synth = next(e for e in nodes if e.tag == 'mono_synth')
         if not (synth.get('pitch') and synth.get('gate')):
             errs.append('Thump One engine (mono_synth) needs Pitch and Gate wired: once a patch reaches an Output, unwired engine inputs read 0')
     return errs, warns

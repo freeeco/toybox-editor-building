@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters presetPath="/Users/davidalexander/Library/Application Support/Toybox/Thump One/Presets/Demo Editor Patches/35 - Electro for JA.preset"
+            version="3.0.0153">
+  <PARAM id="attack_time" value="1000.0"/>
+  <PARAM id="decay_crosspoint" value="0.2000000029802322"/>
+  <PARAM id="decay_time" value="1000.0"/>
+  <PARAM id="framesize" value="2048.0"/>
+  <PARAM id="glide" value="0.1500000059604645"/>
+  <PARAM id="kick_bypass" value="1.0"/>
+  <PARAM id="l1_detune" value="0.3400000035762787"/>
+  <PARAM id="l2_filter" value="0.0"/>
+  <PARAM id="layer_bypass" value="1.0"/>
+  <PARAM id="layer_level" value="0.2616879940032959"/>
+  <PARAM id="layer_mode" value="0.0"/>
+  <PARAM id="master_pitch" value="0.0"/>
+  <PARAM id="master_volume" value="0.5"/>
+  <PARAM id="p1_punch" value="0.5946688055992126"/>
+  <PARAM id="p2_wt_pos" value="0.0"/>
+  <PARAM id="p3_drive" value="0.0"/>
+  <PARAM id="p4_buzz" value="0.0"/>
+  <PARAM id="p5_level" value="1.0"/>
+  <PARAM id="reset_oscillators" value="1.0"/>
+  <PARAM id="t1_pitch" value="0.0"/>
+  <PARAM id="t2_select_buffer" value="6.0"/>
+  <PARAM id="t3_filter" value="1.0"/>
+  <PARAM id="t4_buzz_filter" value="1.0"/>
+  <PARAM id="t5_fm_depth" value="0.0"/>
+  <PARAM id="velocity" value="0.0"/>
+  <envBuffer6 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer6>
+  <envBuffer2 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="0.0" final="0.3291535973548889" length="0.9999998807907104"
+             start="0.0" curve="0.0"/>
+  </envBuffer2>
+  <envBuffer8 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="1.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer8>
+  <envBuffer1 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="1.0" final="0.4160305261611938" length="0.07995735853910446"
+             start="0.0" curve="0.0"/>
+    <Segment initial="0.4160305261611938" final="0.1641221642494202" length="0.1108741983771324"
+             start="0.07995735853910446" curve="0.0"/>
+    <Segment initial="0.1641221642494202" final="0.0" length="0.8091685771942139"
+             start="0.1908315569162369" curve="0.0"/>
+  </envBuffer1>
+  <envBuffer7 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="1.0" final="0.0" length="1.0" start="0.0" curve="1.0"/>
+  </envBuffer7>
+  <envBuffer4 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer4>
+  <envBuffer3 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer3>
+  <envBuffer5 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+              draw-mode="0">
+    <Segment initial="1.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer5>
+  <PARAM id="legato" value="0.0"/>
+  <PARAM id="velocity_depth" value="0.0"/>
+  <PARAM id="velocity_dest"/>
+  <PARAM id="velocity_vol" value="0.0"/>
+  <PARAM id="mono_note/stealmode"/>
+  <PARAM id="noise_seed"/>
+  <PARAM id="pitchbend_range"/>
+  <PARAM id="smooth"/>
+  <PARAM id="static_seed"/>
+  <PARAM id="stereo_mode"/>
+  <PARAM id="stereo_width"/>
+  <PARAM id="allow_held_notes"/>
+  <PARAM id="always_snap_scale"/>
+  <PARAM id="bars"/>
+  <PARAM id="capture_bars"/>
+  <PARAM id="enable_sequence_id"/>
+  <PARAM id="expression_dice_mode"/>
+  <PARAM id="extra_expressions"/>
+  <PARAM id="key"/>
+  <PARAM id="key_scale"/>
+  <PARAM id="launch_quantize"/>
+  <PARAM id="lock_sequencer"/>
+  <PARAM id="macro_button_1" value="0.0"/>
+  <PARAM id="macro_button_10" value="0.0"/>
+  <PARAM id="macro_button_11" value="0.0"/>
+  <PARAM id="macro_button_12" value="0.0"/>
+  <PARAM id="macro_button_13" value="0.0"/>
+  <PARAM id="macro_button_14" value="0.0"/>
+  <PARAM id="macro_button_15" value="0.0"/>
+  <PARAM id="macro_button_16" value="0.0"/>
+  <PARAM id="macro_button_17" value="0.0"/>
+  <PARAM id="macro_button_18" value="0.0"/>
+  <PARAM id="macro_button_19" value="0.0"/>
+  <PARAM id="macro_button_2" value="0.0"/>
+  <PARAM id="macro_button_20" value="0.0"/>
+  <PARAM id="macro_button_21" value="0.0"/>
+  <PARAM id="macro_button_22" value="0.0"/>
+  <PARAM id="macro_button_23" value="0.0"/>
+  <PARAM id="macro_button_24" value="0.0"/>
+  <PARAM id="macro_button_25" value="0.0"/>
+  <PARAM id="macro_button_26" value="0.0"/>
+  <PARAM id="macro_button_27" value="0.0"/>
+  <PARAM id="macro_button_28" value="0.0"/>
+  <PARAM id="macro_button_29" value="0.0"/>
+  <PARAM id="macro_button_3" value="0.0"/>
+  <PARAM id="macro_button_30" value="0.0"/>
+  <PARAM id="macro_button_31" value="0.0"/>
+  <PARAM id="macro_button_32" value="0.0"/>
+  <PARAM id="macro_button_33" value="0.0"/>
+  <PARAM id="macro_button_34" value="0.0"/>
+  <PARAM id="macro_button_35" value="0.0"/>
+  <PARAM id="macro_button_36" value="0.0"/>
+  <PARAM id="macro_button_37" value="0.0"/>
+  <PARAM id="macro_button_38" value="0.0"/>
+  <PARAM id="macro_button_39" value="0.0"/>
+  <PARAM id="macro_button_4" value="0.0"/>
+  <PARAM id="macro_button_40" value="0.0"/>
+  <PARAM id="macro_button_41" value="0.0"/>
+  <PARAM id="macro_button_42" value="0.0"/>
+  <PARAM id="macro_button_43" value="0.0"/>
+  <PARAM id="macro_button_44" value="0.0"/>
+  <PARAM id="macro_button_45" value="0.0"/>
+  <PARAM id="macro_button_46" value="0.0"/>
+  <PARAM id="macro_button_47" value="0.0"/>
+  <PARAM id="macro_button_48" value="0.0"/>
+  <PARAM id="macro_button_49" value="0.0"/>
+  <PARAM id="macro_button_5" value="0.0"/>
+  <PARAM id="macro_button_50" value="0.0"/>
+  <PARAM id="macro_button_51" value="0.0"/>
+  <PARAM id="macro_button_52" value="0.0"/>
+  <PARAM id="macro_button_53" value="0.0"/>
+  <PARAM id="macro_button_54" value="0.0"/>
+  <PARAM id="macro_button_55" value="0.0"/>
+  <PARAM id="macro_button_56" value="0.0"/>
+  <PARAM id="macro_button_57" value="0.0"/>
+  <PARAM id="macro_button_58" value="0.0"/>
+  <PARAM id="macro_button_59" value="0.0"/>
+  <PARAM id="macro_button_6" value="0.0"/>
+  <PARAM id="macro_button_60" value="0.0"/>
+  <PARAM id="macro_button_61" value="0.0"/>
+  <PARAM id="macro_button_62" value="0.0"/>
+  <PARAM id="macro_button_63" value="0.0"/>
+  <PARAM id="macro_button_64" value="0.0"/>
+  <PARAM id="macro_button_7" value="0.0"/>
+  <PARAM id="macro_button_8" value="0.0"/>
+  <PARAM id="macro_button_9" value="0.0"/>
+  <PARAM id="macro_knob_1" value="0.0"/>
+  <PARAM id="macro_knob_10" value="0.0"/>
+  <PARAM id="macro_knob_11" value="0.0"/>
+  <PARAM id="macro_knob_12" value="0.0"/>
+  <PARAM id="macro_knob_13" value="0.0"/>
+  <PARAM id="macro_knob_14" value="0.0"/>
+  <PARAM id="macro_knob_15" value="0.0"/>
+  <PARAM id="macro_knob_16" value="0.0"/>
+  <PARAM id="macro_knob_17" value="0.0"/>
+  <PARAM id="macro_knob_18" value="0.0"/>
+  <PARAM id="macro_knob_19" value="0.0"/>
+  <PARAM id="macro_knob_2" value="0.0"/>
+  <PARAM id="macro_knob_20" value="0.0"/>
+  <PARAM id="macro_knob_21" value="0.0"/>
+  <PARAM id="macro_knob_22" value="0.0"/>
+  <PARAM id="macro_knob_23" value="0.0"/>
+  <PARAM id="macro_knob_24" value="0.0"/>
+  <PARAM id="macro_knob_25" value="0.0"/>
+  <PARAM id="macro_knob_26" value="0.0"/>
+  <PARAM id="macro_knob_27" value="0.0"/>
+  <PARAM id="macro_knob_28" value="0.0"/>
+  <PARAM id="macro_knob_29" value="0.0"/>
+  <PARAM id="macro_knob_3" value="0.0"/>
+  <PARAM id="macro_knob_30" value="0.0"/>
+  <PARAM id="macro_knob_31" value="0.0"/>
+  <PARAM id="macro_knob_32" value="0.0"/>
+  <PARAM id="macro_knob_33" value="0.0"/>
+  <PARAM id="macro_knob_34" value="0.0"/>
+  <PARAM id="macro_knob_35" value="0.0"/>
+  <PARAM id="macro_knob_36" value="0.0"/>
+  <PARAM id="macro_knob_37" value="0.0"/>
+  <PARAM id="macro_knob_38" value="0.0"/>
+  <PARAM id="macro_knob_39" value="0.0"/>
+  <PARAM id="macro_knob_4" value="0.0"/>
+  <PARAM id="macro_knob_40" value="0.0"/>
+  <PARAM id="macro_knob_41" value="0.0"/>
+  <PARAM id="macro_knob_42" value="0.0"/>
+  <PARAM id="macro_knob_43" value="0.0"/>
+  <PARAM id="macro_knob_44" value="0.0"/>
+  <PARAM id="macro_knob_45" value="0.0"/>
+  <PARAM id="macro_knob_46" value="0.0"/>
+  <PARAM id="macro_knob_47" value="0.0"/>
+  <PARAM id="macro_knob_48" value="0.0"/>
+  <PARAM id="macro_knob_49" value="0.0"/>
+  <PARAM id="macro_knob_5" value="0.0"/>
+  <PARAM id="macro_knob_50" value="0.0"/>
+  <PARAM id="macro_knob_51" value="0.0"/>
+  <PARAM id="macro_knob_52" value="0.0"/>
+  <PARAM id="macro_knob_53" value="0.0"/>
+  <PARAM id="macro_knob_54" value="0.0"/>
+  <PARAM id="macro_knob_55" value="0.0"/>
+  <PARAM id="macro_knob_56" value="0.0"/>
+  <PARAM id="macro_knob_57" value="0.0"/>
+  <PARAM id="macro_knob_58" value="0.0"/>
+  <PARAM id="macro_knob_59" value="0.0"/>
+  <PARAM id="macro_knob_6" value="0.0"/>
+  <PARAM id="macro_knob_60" value="0.0"/>
+  <PARAM id="macro_knob_61" value="0.0"/>
+  <PARAM id="macro_knob_62" value="0.0"/>
+  <PARAM id="macro_knob_63" value="0.0"/>
+  <PARAM id="macro_knob_64" value="0.0"/>
+  <PARAM id="macro_knob_7" value="0.0"/>
+  <PARAM id="macro_knob_8" value="0.0"/>
+  <PARAM id="macro_knob_9" value="0.0"/>
+  <PARAM id="macro_select_1" value="0.0"/>
+  <PARAM id="macro_select_10" value="0.0"/>
+  <PARAM id="macro_select_11" value="0.0"/>
+  <PARAM id="macro_select_12" value="0.0"/>
+  <PARAM id="macro_select_13" value="0.0"/>
+  <PARAM id="macro_select_14" value="0.0"/>
+  <PARAM id="macro_select_15" value="0.0"/>
+  <PARAM id="macro_select_16" value="0.0"/>
+  <PARAM id="macro_select_17" value="0.0"/>
+  <PARAM id="macro_select_18" value="0.0"/>
+  <PARAM id="macro_select_19" value="0.0"/>
+  <PARAM id="macro_select_2" value="0.0"/>
+  <PARAM id="macro_select_20" value="0.0"/>
+  <PARAM id="macro_select_21" value="0.0"/>
+  <PARAM id="macro_select_22" value="0.0"/>
+  <PARAM id="macro_select_23" value="0.0"/>
+  <PARAM id="macro_select_24" value="0.0"/>
+  <PARAM id="macro_select_25" value="0.0"/>
+  <PARAM id="macro_select_26" value="0.0"/>
+  <PARAM id="macro_select_27" value="0.0"/>
+  <PARAM id="macro_select_28" value="0.0"/>
+  <PARAM id="macro_select_29" value="0.0"/>
+  <PARAM id="macro_select_3" value="0.0"/>
+  <PARAM id="macro_select_30" value="0.0"/>
+  <PARAM id="macro_select_31" value="0.0"/>
+  <PARAM id="macro_select_32" value="0.0"/>
+  <PARAM id="macro_select_33" value="0.0"/>
+  <PARAM id="macro_select_34" value="0.0"/>
+  <PARAM id="macro_select_35" value="0.0"/>
+  <PARAM id="macro_select_36" value="0.0"/>
+  <PARAM id="macro_select_37" value="0.0"/>
+  <PARAM id="macro_select_38" value="0.0"/>
+  <PARAM id="macro_select_39" value="0.0"/>
+  <PARAM id="macro_select_4" value="0.0"/>
+  <PARAM id="macro_select_40" value="0.0"/>
+  <PARAM id="macro_select_41" value="0.0"/>
+  <PARAM id="macro_select_42" value="0.0"/>
+  <PARAM id="macro_select_43" value="0.0"/>
+  <PARAM id="macro_select_44" value="0.0"/>
+  <PARAM id="macro_select_45" value="0.0"/>
+  <PARAM id="macro_select_46" value="0.0"/>
+  <PARAM id="macro_select_47" value="0.0"/>
+  <PARAM id="macro_select_48" value="0.0"/>
+  <PARAM id="macro_select_49" value="0.0"/>
+  <PARAM id="macro_select_5" value="0.0"/>
+  <PARAM id="macro_select_50" value="0.0"/>
+  <PARAM id="macro_select_51" value="0.0"/>
+  <PARAM id="macro_select_52" value="0.0"/>
+  <PARAM id="macro_select_53" value="0.0"/>
+  <PARAM id="macro_select_54" value="0.0"/>
+  <PARAM id="macro_select_55" value="0.0"/>
+  <PARAM id="macro_select_56" value="0.0"/>
+  <PARAM id="macro_select_57" value="0.0"/>
+  <PARAM id="macro_select_58" value="0.0"/>
+  <PARAM id="macro_select_59" value="0.0"/>
+  <PARAM id="macro_select_6" value="0.0"/>
+  <PARAM id="macro_select_60" value="0.0"/>
+  <PARAM id="macro_select_61" value="0.0"/>
+  <PARAM id="macro_select_62" value="0.0"/>
+  <PARAM id="macro_select_63" value="0.0"/>
+  <PARAM id="macro_select_64" value="0.0"/>
+  <PARAM id="macro_select_7" value="0.0"/>
+  <PARAM id="macro_select_8" value="0.0"/>
+  <PARAM id="macro_select_9" value="0.0"/>
+  <PARAM id="max_snapshots"/>
+  <PARAM id="midi_playback"/>
+  <PARAM id="quantize"/>
+  <PARAM id="randomize"/>
+  <PARAM id="randomize_all"/>
+  <PARAM id="root_play"/>
+  <PARAM id="root_tempo"/>
+  <PARAM id="scale_snap"/>
+  <PARAM id="sequence_speed1"/>
+  <PARAM id="sequence_speed2"/>
+  <PARAM id="sequence_speed3"/>
+  <PARAM id="sequence_speed4"/>
+  <PARAM id="sequence_speed5"/>
+  <PARAM id="sequence_speed6"/>
+  <PARAM id="sequencer_bypass"/>
+  <PARAM id="show_keyboard"/>
+  <PARAM id="show_panels_view" value="0.0"/>
+  <PARAM id="show_sequencer"/>
+  <PARAM id="smooth_parameters"/>
+  <PARAM id="snapshot_cc"/>
+  <PARAM id="trigger_legato"/>
+  <PARAM id="udp_port"/>
+  <PARAM id="velocity_mode"/>
+  <envBuffercollection1 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection1>
+  <envBuffercollection2 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection2>
+  <envBuffercollection3 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection3>
+  <envBuffercollection4 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection4>
+  <envBuffercollection5 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection5>
+  <envBuffercollection6 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection6>
+  <envBuffercollection7 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection7>
+  <envBuffercollection8 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection8>
+  <envBuffercollection9 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                        draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection9>
+  <envBuffercollection10 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                         draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection10>
+  <envBuffercollection11 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                         draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection11>
+  <envBuffercollection12 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                         draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection12>
+  <envBuffercollection13 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                         draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection13>
+  <envBuffercollection14 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                         draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection14>
+  <envBuffercollection15 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                         draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection15>
+  <envBuffercollection16 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+                         draw-mode="0">
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffercollection16>
+  <mseg1 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg1>
+  <mseg2 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg2>
+  <mseg3 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg3>
+  <mseg4 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg4>
+  <mseg5 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg5>
+  <mseg6 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg6>
+  <mseg7 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg7>
+  <mseg8 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg8>
+  <mseg9 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+         draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg9>
+  <mseg10 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+          draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg10>
+  <mseg11 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+          draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg11>
+  <mseg12 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+          draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg12>
+  <mseg13 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+          draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg13>
+  <mseg14 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+          draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg14>
+  <mseg15 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+          draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg15>
+  <mseg16 interpolation-mode="montone-cubic" grid-horizontal="0" grid-vertical="0"
+          draw-mode="0">
+    <Segment initial="0.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </mseg16>
+  <midiState0>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState0>
+  <midiState1>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState1>
+  <midiState2>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState2>
+  <midiState3>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState3>
+  <midiState4>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState4>
+  <midiState5>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState5>
+  <midiState6>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState6>
+  <midiState7>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState7>
+  <midiState8>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState8>
+  <midiState9>
+    <Section midiSequence="0." expressionData="" muted="0" bars="4" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" loopAtEnd="1" numberOfExpressions="0"
+             perNoteSoloActive="0" perNoteMuteActive="1" routeToFeedback="0"/>
+  </midiState9>
+  <Settings>
+    <preset-settings system:edit_container_only="1.0" system:global_gui_modified="0.0"/>
+  </Settings>
+  <guiNodes>
+    <guiNode nodeID="Utility Strip" fast-load="1">
+      <nodeXML>
+        <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel" opacity-value="panel:enable" opacity="0.5">
+          <mono_driver node-data="x=84,y=428" freq="2" out="Audio_847202649664" display-colour="Amber"/>
+          <mono_euclidean node-data="x=420,y=340" id="Kick Rhythm" pos="Audio_847202649664" gate="Audio_847202649658" hits="5" steps="16" offset="0" display-colour="Red"/>
+          <mono_euclidean node-data="x=420,y=600" id="Clap Rhythm" pos="Audio_847202649664" gate="Audio_847202649660" hits="2" steps="16" offset="4" display-colour="Green"/>
+          <mono_euclidean node-data="x=420,y=860" id="Cowbell Rhythm" pos="Audio_847202649664" gate="Audio_847202649665" hits="11" steps="16" offset="0" display-colour="Sky"/>
+          <mono_probgate node-data="x=700,y=880,minimise=1" in="Audio_847202649665" prob="0.75" out="Audio_847202649662"/>
+          <View node-data="x=880,y=320,w=348,h=164" id="808 Kick" canvas-viewport="1" visible="0">
+            <mono_envelope node-data="x=300,y=400" id="Pitch Envelope" gate="Audio_847202649658" attack="0.001" out="Audio_847202649667" decay="0.04" sustain="0" release="0.04"/>
+            <PropertyControl node-data="x=300,y=620" id="Pitch" property-variable="0.14" label="Pitch" target-value="Pitch:target_value_847202649668"/>
+            <mono_add node-data="x=560,y=420,minimise=1" in-a="Audio_847202649667" in-b="Audio_847293943135" out="Audio_847202649669"/>
+            <mono_range node-data="x=680,y=420,minimise=1" in="Audio_847202649669" low="50" high="140" out="Audio_847202649670"/>
+            <mono_sineosc node-data="x=900,y=172" id="Bridged T" reset="Audio_847202649658" freq="Audio_847202649670" out="Audio_847202649673"/>
+            <mono_envelope node-data="x=900,y=460" id="Level Envelope" gate="Audio_847202649658" attack="0.001" out="Audio_847202649674" sustain="0" decay="Audio_847202649672" release="Audio_847202649672"/>
+            <PropertyControl node-data="x=900,y=700" id="Sat" property-variable="0.8" label="Sat" target-value="Sat:target_value_847202649675"/>
+            <PropertyControl node-data="x=300,y=820" id="Decay" property-variable="0.25" label="Decay" target-value="Decay:target_value_847202649671"/>
+            <mono_range node-data="x=560,y=840,minimise=1" in="Audio_847293943141" low="0.1" high="2" out="Audio_847202649672"/>
+            <mono_mult node-data="x=1200,y=192,minimise=1" in-a="Audio_847202649673" in-b="Audio_847202649674" out="Audio_847202649676"/>
+            <mono_range node-data="x=1160,y=720,minimise=1" in="Audio_847293943138" low="1.5" high="8" out="Audio_847202649677"/>
+            <mono_mult node-data="x=1320,y=192,minimise=1" in-a="Audio_847202649676" in-b="Audio_847202649677" out="Audio_847202649678"/>
+            <mono_tanh node-data="x=1440,y=192,minimise=1" in="Audio_847202649678" out="Audio_847202649659"/>
+            <Comment node-data="x=200,y=56,w=520" text="808 kick: a sine wave that drops a little in pitch and rings out" display-colour="Cyan"/>
+            <Comment node-data="x=868,y=24,w=240" text="Each hit restarts the sine from zero, so every kick starts with the same punch" display-colour="Mint"/>
+            <Comment node-data="x=588,y=572,w=260" text="Range turns the Pitch Envelope into a fast drop from 140 Hz to 50 Hz, the Pitch knob lifts the whole kick" display-colour="Mint"/>
+            <Comment node-data="x=260,y=1064,w=260" text="These are the knobs on the block. Each gives 0 to 1 and a Range turns it into real units, here 0.1 to 2 seconds" display-colour="Mint"/>
+            <Comment node-data="x=1108,y=872,w=180" text="Sat drives the kick harder into Tanh" display-colour="Mint"/>
+            <Arrow node-data="x=972,y=92,w=32,h=88" direction="Down" display-colour="Mint"/>
+            <Arrow node-data="x=700,y=504,w=32,h=72" direction="Up" display-colour="Mint"/>
+            <Arrow node-data="x=1180,y=804,w=32,h=72" direction="Up" display-colour="Mint"/>
+            <InputPort name="Gate" value="Audio_847202649658"/>
+            <OutputPort name="Out" value="Audio_847202649659"/>
+            <Arrow node-data="x=372,y=896,w=32,h=172" direction="Up" display-colour="Mint"/>
+            <mono_add node-data="x=284,y=728,minimise=1" in-a="Pitch:target_value_847202649668" in-b="Audio_847293943133" out="Audio_847293943134"/>
+            <mono_clip01 node-data="x=416,y=728,minimise=1" in="Audio_847293943134" out="Audio_847293943135"/>
+            <InputPort name="Pitch" value="Audio_847293943133"/>
+            <mono_add node-data="x=796,y=700,minimise=1" in-a="Sat:target_value_847202649675" in-b="Audio_847293943136" out="Audio_847293943137"/>
+            <mono_clip01 node-data="x=796,y=796,minimise=1" in="Audio_847293943137" out="Audio_847293943138"/>
+            <InputPort name="Sat" value="Audio_847293943136"/>
+            <mono_add node-data="x=284,y=928,minimise=1" in-a="Decay:target_value_847202649671" in-b="Audio_847293943139" out="Audio_847293943140"/>
+            <mono_clip01 node-data="x=416,y=928,minimise=1" in="Audio_847293943140" out="Audio_847293943141"/>
+            <InputPort name="Decay" value="Audio_847293943139"/>
+          </View>
+          <View node-data="x=880,y=580,w=348,h=164" id="808 Clap" canvas-viewport="1" visible="0">
+            <PropertyControl node-data="x=40,y=660" id="Spread" property-variable="0.36" label="Spread" target-value="Spread:target_value_847202649679"/>
+            <mono_range node-data="x=280,y=680,minimise=1" in="Audio_847293943144" low="0.006" high="0.02" out="Audio_847202649680"/>
+            <mono_mult node-data="x=400,y=680,minimise=1" in-a="Audio_847202649680" in-b="2" out="Audio_847202649681"/>
+            <mono_mult node-data="x=400,y=840,minimise=1" in-a="Audio_847202649680" in-b="3" out="Audio_847202649682"/>
+            <mono_delay node-data="x=520,y=400,minimise=1" in="Audio_847202649660" time="Audio_847202649680" out="Audio_847202649683"/>
+            <mono_delay node-data="x=520,y=560,minimise=1" in="Audio_847202649660" time="Audio_847202649681" out="Audio_847202649684"/>
+            <mono_delay node-data="x=520,y=720,minimise=1" in="Audio_847202649660" time="Audio_847202649682" out="Audio_847202649685"/>
+            <mono_envelope node-data="x=700,y=132" id="Burst 1" gate="Audio_847202649660" attack="0.001" out="Audio_847202649688" decay="0.01" sustain="0" release="0.01"/>
+            <mono_envelope node-data="x=700,y=332" id="Burst 2" gate="Audio_847202649683" attack="0.001" out="Audio_847202649689" decay="0.01" sustain="0" release="0.01"/>
+            <mono_envelope node-data="x=700,y=532" id="Burst 3" gate="Audio_847202649684" attack="0.001" out="Audio_847202649690" decay="0.01" sustain="0" release="0.01"/>
+            <mono_envelope node-data="x=700,y=732" id="Tail" gate="Audio_847202649685" attack="0.001" out="Audio_847202649691" sustain="0" decay="Audio_847202649687" release="Audio_847202649687"/>
+            <PropertyControl node-data="x=280,y=980" id="Tail" property-variable="0.2" label="Tail" target-value="Tail:target_value_847202649686"/>
+            <mono_range node-data="x=540,y=1000,minimise=1" in="Audio_847293943147" low="0.05" high="1" out="Audio_847202649687"/>
+            <mono_noise node-data="x=1000,y=152,minimise=1" out="Audio_847202649694"/>
+            <PropertyControl node-data="x=1000,y=260" id="Tone" property-variable="0.3" label="Tone" target-value="Tone:target_value_847202649692"/>
+            <mono_range node-data="x=1240,y=280,minimise=1" in="Audio_847293943150" low="700" high="2000" out="Audio_847202649693"/>
+            <mono_twopolefilter node-data="x=1380,y=132" in="Audio_847202649694" freq="Audio_847202649693" q="0.35" bp="Audio_847202649695"/>
+            <mono_mixer node-data="x=1000,y=540,ports=in-3|in-4" in-1="Audio_847202649688" out="Audio_847202649696" in-2="Audio_847202649689" in-3="Audio_847202649690" in-4="Audio_847202649691"/>
+            <mono_mult node-data="x=1640,y=152,minimise=1" in-a="Audio_847202649695" in-b="Audio_847202649696" out="Audio_847202649697"/>
+            <mono_scale node-data="x=1760,y=152,minimise=1" in="Audio_847202649697" scale="2" out="Audio_847202649661"/>
+            <Comment node-data="x=300,y=56,w=460" text="808 clap: three quick bursts of noise and a longer tail" display-colour="Cyan"/>
+            <Comment node-data="x=448,y=220,w=220" text="Each Delay holds the gate back a little more, so the four envelopes fire one after another like several people clapping" display-colour="Mint"/>
+            <Comment node-data="x=28,y=904,w=200" text="Spread sets the gap between the claps, from 6 ms to 20 ms" display-colour="Mint"/>
+            <Comment node-data="x=1700,y=304,w=200" text="Band passed noise is quiet, so Scale doubles it to match the other drums" display-colour="Mint"/>
+            <Comment node-data="x=1180,y=432,w=200" text="Tone moves the band pass from 700 Hz to 2000 Hz" display-colour="Mint"/>
+            <Arrow node-data="x=540,y=332,w=32,h=76" direction="Down" display-colour="Mint"/>
+            <Arrow node-data="x=1784,y=236,w=32,h=72" direction="Up" display-colour="Mint"/>
+            <Arrow node-data="x=1264,y=364,w=32,h=72" direction="Up" display-colour="Mint"/>
+            <InputPort name="Gate" value="Audio_847202649660"/>
+            <OutputPort name="Out" value="Audio_847202649661"/>
+            <Arrow node-data="x=112,y=736,w=32,h=172" direction="Up" display-colour="Mint"/>
+            <mono_add node-data="x=24,y=768,minimise=1" in-a="Spread:target_value_847202649679" in-b="Audio_847293943142" out="Audio_847293943143"/>
+            <mono_clip01 node-data="x=156,y=768,minimise=1" in="Audio_847293943143" out="Audio_847293943144"/>
+            <InputPort name="Spread" value="Audio_847293943142"/>
+            <mono_add node-data="x=264,y=1088,minimise=1" in-a="Tail:target_value_847202649686" in-b="Audio_847293943145" out="Audio_847293943146"/>
+            <mono_clip01 node-data="x=396,y=1088,minimise=1" in="Audio_847293943146" out="Audio_847293943147"/>
+            <InputPort name="Tail" value="Audio_847293943145"/>
+            <mono_add node-data="x=896,y=260,minimise=1" in-a="Tone:target_value_847202649692" in-b="Audio_847293943148" out="Audio_847293943149"/>
+            <mono_clip01 node-data="x=896,y=356,minimise=1" in="Audio_847293943149" out="Audio_847293943150"/>
+            <InputPort name="Tone" value="Audio_847293943148"/>
+          </View>
+          <View node-data="x=880,y=840,w=348,h=164" id="808 Cowbell" canvas-viewport="1" visible="0">
+            <PropertyControl node-data="x=40,y=360" id="Pitch" property-variable="0.333" label="Pitch" target-value="Pitch:target_value_847202649698"/>
+            <mono_range node-data="x=280,y=380,minimise=1" in="Audio_847293943153" low="0.5" high="2" out="Audio_847202649699"/>
+            <mono_mult node-data="x=420,y=152,minimise=1" in-a="Audio_847202649699" in-b="540" out="Audio_847202649700"/>
+            <mono_mult node-data="x=420,y=420,minimise=1" in-a="Audio_847202649699" in-b="800" out="Audio_847202649701"/>
+            <mono_oscillator node-data="x=560,y=132" freq="Audio_847202649700" out="Audio_847202649702" waveform="Pulse"/>
+            <mono_oscillator node-data="x=560,y=400" freq="Audio_847202649701" out="Audio_847202649703" waveform="Pulse"/>
+            <mono_mixer node-data="x=900,y=132" in-1="Audio_847202649702" out="Audio_847202649706" in-2="Audio_847202649703"/>
+            <PropertyControl node-data="x=900,y=300" id="Tone" property-variable="0.456" label="Tone" target-value="Tone:target_value_847202649704"/>
+            <mono_range node-data="x=1140,y=320,minimise=1" in="Audio_847293943156" low="1500" high="4000" out="Audio_847202649705"/>
+            <mono_twopolefilter node-data="x=1280,y=112" in="Audio_847202649706" freq="Audio_847202649705" q="0.3" bp="Audio_847202649707"/>
+            <mono_envelope node-data="x=900,y=500" id="Hit" gate="Audio_847202649662" attack="0.001" out="Audio_847202649711" decay="0.015" sustain="0" release="0.015"/>
+            <PropertyControl node-data="x=560,y=740" id="Decay" property-variable="0.316" label="Decay" target-value="Decay:target_value_847202649708"/>
+            <mono_range node-data="x=800,y=760,minimise=1" in="Audio_847293943159" low="0.05" high="1" out="Audio_847202649709"/>
+            <mono_envelope node-data="x=940,y=720" id="Ring" gate="Audio_847202649662" attack="0.001" out="Audio_847202649710" sustain="0" decay="Audio_847202649709" release="Audio_847202649709"/>
+            <mono_mult node-data="x=1160,y=740,minimise=1" in-a="Audio_847202649710" in-b="0.5" out="Audio_847202649712"/>
+            <mono_add node-data="x=1320,y=520,minimise=1" in-a="Audio_847202649711" in-b="Audio_847202649712" out="Audio_847202649713"/>
+            <mono_mult node-data="x=1540,y=132,minimise=1" in-a="Audio_847202649707" in-b="Audio_847202649713" out="Audio_847202649663"/>
+            <Comment node-data="x=300,y=56,w=460" text="808 cowbell: two square waves through a band pass filter" display-colour="Cyan"/>
+            <Comment node-data="x=208,y=732,w=220" text="Pitch scales both oscillators together, so 540 Hz and 800 Hz keep the same clash" display-colour="Mint"/>
+            <Comment node-data="x=1280,y=652,w=200" text="A sharp Hit plus a quieter Ring gives the clank and then the tone" display-colour="Mint"/>
+            <Arrow node-data="x=1364,y=584,w=32,h=72" direction="Up" display-colour="Mint"/>
+            <InputPort name="Gate" value="Audio_847202649662"/>
+            <OutputPort name="Out" value="Audio_847202649663"/>
+            <Arrow node-data="x=300,y=464,w=32,h=272" direction="Up" display-colour="Mint"/>
+            <mono_add node-data="x=24,y=468,minimise=1" in-a="Pitch:target_value_847202649698" in-b="Audio_847293943151" out="Audio_847293943152"/>
+            <mono_clip01 node-data="x=156,y=468,minimise=1" in="Audio_847293943152" out="Audio_847293943153"/>
+            <InputPort name="Pitch" value="Audio_847293943151"/>
+            <mono_add node-data="x=884,y=408,minimise=1" in-a="Tone:target_value_847202649704" in-b="Audio_847293943154" out="Audio_847293943155"/>
+            <mono_clip01 node-data="x=1016,y=408,minimise=1" in="Audio_847293943155" out="Audio_847293943156"/>
+            <InputPort name="Tone" value="Audio_847293943154"/>
+            <mono_add node-data="x=544,y=848,minimise=1" in-a="Decay:target_value_847202649708" in-b="Audio_847293943157" out="Audio_847293943158"/>
+            <mono_clip01 node-data="x=676,y=848,minimise=1" in="Audio_847293943158" out="Audio_847293943159"/>
+            <InputPort name="Decay" value="Audio_847293943157"/>
+          </View>
+          <mono_mixer node-data="x=1340,y=580,ports=in-3" in-1="Audio_847202649659" out="Audio_847202649666" in-2="Audio_847202649661" lvl-1="0.8" in-3="Audio_847202649663" lvl-2="1" lvl-3="0.45"/>
+          <mono_out node-data="x=1580,y=600,minimise=1" in-l="Audio_847202649666" in-r="Audio_847202649666"/>
+          <Comment node-data="x=360,y=56,w=600" text="Electro for JA: an 808 kick, clap and cowbell played by three Euclidean rhythms" display-colour="Cyan"/>
+          <Comment node-data="x=904,y=172,w=300" text="Each block holds a whole drum voice. Turn its knobs here, or double-click it to see how it works inside" display-colour="Mint"/>
+          <Comment node-data="x=64,y=660,w=220" text="The Driver makes two ramps per bar, all three rhythms follow it" display-colour="Mint"/>
+          <Comment node-data="x=388,y=1032,w=240" text="Hits sets how many beats, Steps how many slots, and Offset turns the pattern around" display-colour="Mint"/>
+          <Comment node-data="x=620,y=1152,w=240" text="Prob Gate lets three in four cowbell hits through at random, so the line never repeats exactly" display-colour="Mint"/>
+          <Arrow node-data="x=1036,y=240,w=32,h=88" direction="Down" display-colour="Mint"/>
+          <Arrow node-data="x=156,y=592,w=32,h=72" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=492,y=964,w=32,h=72" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=724,y=944,w=32,h=212" direction="Up" display-colour="Mint"/>
+        </View>
+      </nodeXML>
+    </guiNode>
+  </guiNodes>
+</Parameters>

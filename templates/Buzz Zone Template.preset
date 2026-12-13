@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters presetPath=""
+            version="2.00.0215">
+  <PARAM id="FM" value="0.0"/>
+  <PARAM id="FM_pitch" value="1.0"/>
+  <PARAM id="aftertouch_depth" value="0.0"/>
+  <PARAM id="aftertouch_dest" value="3.0"/>
+  <PARAM id="aftertouch_invert" value="0.0"/>
+  <PARAM id="attack_time" value="0.5"/>
+  <PARAM id="chord_mode" value="0.0"/>
+  <PARAM id="detune" value="0.34"/>
+  <PARAM id="env7_retrig_sample" value="0.0"/>
+  <PARAM id="env7_retrig_sampleb" value="0.0"/>
+  <PARAM id="env8_retrig_sample" value="0.0"/>
+  <PARAM id="env8_retrig_sampleb" value="0.0"/>
+  <PARAM id="env9_retrig_sample" value="0.0"/>
+  <PARAM id="env9_retrig_sampleb" value="0.0"/>
+  <PARAM id="feedback" value="0.0"/>
+  <PARAM id="filter" value="1.0"/>
+  <PARAM id="filter_select" value="0.0"/>
+  <PARAM id="framesize" value="2048.0"/>
+  <PARAM id="glide" value="0.0"/>
+  <PARAM id="harmony" value="0.0"/>
+  <PARAM id="hq_filters" value="0.0"/>
+  <PARAM id="keytrack" value="1.0"/>
+  <PARAM id="legato" value="0.0"/>
+  <PARAM id="loop_mode1" value="0.0"/>
+  <PARAM id="loop_mode1b" value="0.0"/>
+  <PARAM id="loop_mode2" value="0.0"/>
+  <PARAM id="loop_mode2b" value="0.0"/>
+  <PARAM id="loop_mode3" value="0.0"/>
+  <PARAM id="loop_mode3b" value="0.0"/>
+  <PARAM id="loop_mode4" value="0.0"/>
+  <PARAM id="loop_mode4b" value="0.0"/>
+  <PARAM id="loop_mode5" value="0.0"/>
+  <PARAM id="loop_mode5b" value="0.0"/>
+  <PARAM id="loop_mode6" value="0.0"/>
+  <PARAM id="loop_mode6b" value="0.0"/>
+  <PARAM id="loop_mode7" value="0.0"/>
+  <PARAM id="loop_mode7b" value="0.0"/>
+  <PARAM id="loop_mode8" value="0.0"/>
+  <PARAM id="loop_mode8b" value="0.0"/>
+  <PARAM id="loop_mode9" value="0.0"/>
+  <PARAM id="loop_mode9b" value="0.0"/>
+  <PARAM id="loop_speed1" value="31.0"/>
+  <PARAM id="loop_speed1b" value="31.0"/>
+  <PARAM id="loop_speed2" value="31.0"/>
+  <PARAM id="loop_speed2b" value="31.0"/>
+  <PARAM id="loop_speed3" value="31.0"/>
+  <PARAM id="loop_speed3b" value="31.0"/>
+  <PARAM id="loop_speed4" value="31.0"/>
+  <PARAM id="loop_speed4b" value="31.0"/>
+  <PARAM id="loop_speed5" value="31.0"/>
+  <PARAM id="loop_speed5b" value="31.0"/>
+  <PARAM id="loop_speed6" value="31.0"/>
+  <PARAM id="loop_speed6b" value="31.0"/>
+  <PARAM id="loop_speed7" value="31.0"/>
+  <PARAM id="loop_speed7b" value="31.0"/>
+  <PARAM id="loop_speed8" value="31.0"/>
+  <PARAM id="loop_speed8b" value="31.0"/>
+  <PARAM id="loop_speed9" value="31.0"/>
+  <PARAM id="loop_speed9b" value="31.0"/>
+  <PARAM id="master_pitch" value="0.0"/>
+  <PARAM id="master_volume" value="0.707"/>
+  <PARAM id="max_poly" value="2.0"/>
+  <PARAM id="modwheel_depth" value="0.0"/>
+  <PARAM id="modwheel_depth2" value="0.0"/>
+  <PARAM id="modwheel_dest" value="3.0"/>
+  <PARAM id="modwheel_dest2" value="4.0"/>
+  <PARAM id="modwheel_invert" value="0.0"/>
+  <PARAM id="modwheel_invert2" value="0.0"/>
+  <PARAM id="mono_fx/effect_depth" value="0.0"/>
+  <PARAM id="mono_fx/effect_select" value="19.0"/>
+  <PARAM id="mono_note/stealmode" value="3.0"/>
+  <PARAM id="offset" value="0.0"/>
+  <PARAM id="pitch" value="0.0"/>
+  <PARAM id="pitchbend_depth" value="0.0"/>
+  <PARAM id="pitchbend_dest" value="3.0"/>
+  <PARAM id="pitchbend_invert" value="0.0"/>
+  <PARAM id="pitchbend_range" value="7.0"/>
+  <PARAM id="position" value="0.0"/>
+  <PARAM id="release_time" value="1000.0"/>
+  <PARAM id="reset_oscillators" value="0.0"/>
+  <PARAM id="resonance" value="0.45"/>
+  <PARAM id="sample_FM" value="0.0"/>
+  <PARAM id="sample_bypass" value="1.0"/>
+  <PARAM id="sample_detune" value="0.0"/>
+  <PARAM id="sample_drive" value="0.0"/>
+  <PARAM id="sample_filter" value="1.0"/>
+  <PARAM id="sample_filter_select" value="0.0"/>
+  <PARAM id="sample_keytrack" value="1.0"/>
+  <PARAM id="sample_level" value="0.75"/>
+  <PARAM id="sample_pitch" value="0.0"/>
+  <PARAM id="stack_mode_detune" value="0.1"/>
+  <PARAM id="steal" value="2.0"/>
+  <PARAM id="stereo_width" value="0.0"/>
+  <PARAM id="sync_mode" value="0.0"/>
+  <PARAM id="synth_bypass" value="1.0"/>
+  <PARAM id="synth_level" value="0.75"/>
+  <PARAM id="unison" value="0.0"/>
+  <PARAM id="show_env_bank_b" value="0.0"/>
+  <PARAM id="velocity_depth" value="0.0"/>
+  <PARAM id="velocity_dest" value="4.0"/>
+  <PARAM id="velocity_invert" value="0.0"/>
+  <PARAM id="velocity_vol" value="0.65"/>
+  <PARAM id="vocoder_attack" value="0.12"/>
+  <PARAM id="vocoder_release" value="0.6"/>
+  <PARAM id="main_tab_selected" value="5.0"/>
+  <PARAM id="capture_bars" value="1.0"/>
+  <envBuffer7b>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer7b>
+  <envBuffer1b>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer1b>
+  <envBuffer9b>
+    <Segment initial="1.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer9b>
+  <envBuffer7>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer7>
+  <envBuffer8b>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer8b>
+  <envBuffer4b>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer4b>
+  <envBuffer6b>
+    <Segment initial="1.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer6b>
+  <envBuffer9>
+    <Segment initial="1.0" final="1.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer9>
+  <envBuffer1>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer1>
+  <envBuffer2>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer2>
+  <envBuffer3>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer3>
+  <envBuffer4>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer4>
+  <envBuffer2b>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer2b>
+  <envBuffer5>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer5>
+  <envBuffer6>
+    <Segment initial="1.0" final="0.33333" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer6>
+  <envBuffer8>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer8>
+  <envBuffer5b>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer5b>
+  <envBuffer3b>
+    <Segment initial="0.0" final="0.0" length="1.0" start="0.0" curve="0.0"/>
+  </envBuffer3b>
+  <midiState0>
+    <Section midiSequence="0." expressionData="" muted="0" bars="1" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" numberOfExpressions="15"/>
+  </midiState0>
+  <midiState1>
+    <Section midiSequence="0." expressionData="" muted="0" bars="1" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" numberOfExpressions="15"/>
+  </midiState1>
+  <midiState2>
+    <Section midiSequence="0." expressionData="" muted="0" bars="1" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" numberOfExpressions="15"/>
+  </midiState2>
+  <midiState3>
+    <Section midiSequence="0." expressionData="" muted="0" bars="1" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" numberOfExpressions="15"/>
+  </midiState3>
+  <midiState4>
+    <Section midiSequence="0." expressionData="" muted="0" bars="1" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" numberOfExpressions="15"/>
+  </midiState4>
+  <midiState5>
+    <Section midiSequence="0." expressionData="" muted="0" bars="1" loopEnabled="0"
+             loopStart="0.0" loopEnd="1.0" numberOfExpressions="15"/>
+  </midiState5>
+  <guiNodes>
+    <guiNode nodeID="Utility Strip" fast-load="1">
+      <nodeXML>
+        <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel" opacity-value="panel:enable" opacity="0.5">
+          <MidiTrigger miditrigger-uid="MidiTrigger_840320465006" id="Select Snapshot"
+                       select-low-note-value="24" select-high-note-value="31" select-enabled-value="panel:enable"
+                       consume-mode-value="1" trigger-colour="FF443F66" quantise-value="sequence:trigger_quantize"
+                       select-type-value="1" trigger-label="SNAPSHOT" tooltip="The 8 keys in this trigger range select parameter snapshots 1 to 8"/>
+          <View tooltip="Select Snapshot: Selects snapshots 1 to 8 from a range of 8 keys"
+                padding="6" display="contents" max-width="144" id="Select Snapshot"
+                tab-height="12" min-width="144">
+            <Rectangle fill-gradient="linear-gradient(0,0% FF574EA4,64% FF5D53B9,100% FF5D53B9)"
+                       corner-radius="6" id="Background" line="FF514D73"/>
+            <ListBox id="" list-box-model="snapshot-list" lookAndFeel="CustomLookAndFeel"
+                     row-height="28" padding="6" listbox-background-color="00000000"/>
+          </View>
+          <!-- The patch nodes go here -->
+        </View>
+      </nodeXML>
+    </guiNode>
+  </guiNodes>
+  <manager0 path="/Users/davidalexander/Library/Application Support/Toybox/Buzz Zone/Wavetables/Basics/Basic Waves.wav"
+            numChannels="1" numSamples="65536" sampleRate="44100" compressed="0"
+            looping="0" loopStart="0" loopEnd="0" base64Data=""/>
+  <PARAM id="allow_held_notes" value="0.0"/>
+  <PARAM id="attack_mode" value="1.0"/>
+  <PARAM id="bank_level_xfade_mode"/>
+  <PARAM id="bars"/>
+  <PARAM id="enable_sequence_id" value="0.0"/>
+  <PARAM id="env_bank_b_depth" value="1.0"/>
+  <PARAM id="extra_expressions" value="0.0"/>
+  <PARAM id="key" value="0.0"/>
+  <PARAM id="key_scale" value="0.0"/>
+  <PARAM id="lock_sequencer" value="1.0"/>
+  <PARAM id="midi_playback" value="1.0"/>
+  <PARAM id="mono_note[1]/stealmode"/>
+  <PARAM id="mono_note[2]/stealmode"/>
+  <PARAM id="notes_stop_envs" value="0.0"/>
+  <PARAM id="osc_mod_dest"/>
+  <PARAM id="osc_mod_mode" value="0.0"/>
+  <PARAM id="poly_engine/portamento/glidecurve"/>
+  <PARAM id="poly_engine/portamento/portamento_glissando"/>
+  <PARAM id="portamento/glidecurve"/>
+  <PARAM id="portamento_mode"/>
+  <PARAM id="quantize" value="1.0"/>
+  <PARAM id="scale_snap" value="1.0"/>
+  <PARAM id="randomize"/>
+  <PARAM id="randomize_all"/>
+  <PARAM id="release_dest"/>
+  <PARAM id="sequence_speed1" value="31.0"/>
+  <PARAM id="sequence_speed2" value="31.0"/>
+  <PARAM id="sequence_speed3" value="31.0"/>
+  <PARAM id="sequence_speed4" value="31.0"/>
+  <PARAM id="sequence_speed5" value="31.0"/>
+  <PARAM id="sequence_speed6" value="31.0"/>
+  <PARAM id="sequencer_bypass"/>
+  <PARAM id="show_sequencer" value="0.0"/>
+  <PARAM id="sub_routing_mode" value="0.0"/>
+  <PARAM id="udp_port"/>
+</Parameters>
