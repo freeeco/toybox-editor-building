@@ -10,6 +10,7 @@ Two kinds of request fit here:
 ## For AI assistants: read this first
 
 - **Read the whole of this file before writing anything.** Its last line is `<!-- END OF TOYBOX-GUI -->`. If you can't see that line, your tool cut the file short: ask the user to download `toybox-gui.md` and attach it to the chat.
+- **If you were given files rather than the link,** you need at least this guide, the plugin's template (`templates/gui/<Plugin> GUI Template.preset`) and, for a new instrument or effect, `toybox-building.md`. Ask the user for any that are missing rather than writing the template yourself. Section 9 lists every built-in image, filmstrip, SVG and font name, so no other file is needed for those.
 - **Read these too:** `toybox-gui-library.md` (every GUI item and property; long, so read the sections for the items you use), `toybox-parameters.md` (the plugins' parameter ids) and, for a new instrument or effect, `toybox-building.md` (how to build the patch: section A and the plugin's own section). Each is at https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/<file name>.
 - **What to deliver.** One complete preset file, `<Name>.preset`, written out in full with no `...` placeholders. If you can create downloadable files, deliver it as a file; otherwise give it as a single `xml` code block and tell the user to save it with that exact name.
 - **Build from the template.** Start from `templates/gui/<Plugin> GUI Template.preset` and replace the `<!-- The front panel goes here -->` marker with your front panel (section 3). Learn the house style from `examples/gui/<Plugin> Root.xml`, the plugin's own GUI: copy its working control setups (knob plus label, menus, buttons) and restyle them.
@@ -254,7 +255,17 @@ They live in a `userResources` block inside `<Parameters>`, after `</guiNodes>`:
 ```
 
 - Every file is an `Image` entry, whatever its type. `name` is the file name (letters, digits, `_`, `-`, `.`); items can refer to it as `walnut_knob.png` or `walnut_knob_png`.
-- `base64:data` is the file's bytes in JUCE's own text encoding (the byte count, a dot, then the data), which is **not** standard base64. Use `tools/embed_resource.py`: `python3 tools/embed_resource.py "My Synth.preset" walnut_knob.png` adds or replaces the entry. Without a way to run code you can't produce this encoding: stick to the built-in resources.
+- `base64:data` is the file's bytes in JUCE's own text encoding, which is **not** standard base64. Use `tools/embed_resource.py`: `python3 tools/embed_resource.py "My Synth.preset" walnut_knob.png` adds or replaces the entry. If you only have this guide, the encoding is: the byte count in decimal, a `.`, then one character per 6 bits, taking the file as one little-endian number (the lowest 6 bits first), from the alphabet `.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+`, with `ceil(bytes * 8 / 6)` characters in all. In Python:
+
+```python
+TABLE = ".ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+"
+def juce_base64(data: bytes) -> str:
+    n = int.from_bytes(data, "little")
+    chars = (len(data) * 8 + 5) // 6
+    return f"{len(data)}." + "".join(TABLE[(n >> (6 * i)) & 63] for i in range(chars))
+```
+
+  Without a way to run code you can't produce this encoding: stick to the built-in resources.
 - **Where embedded files work:** `filmstrip` and `image` on `Slider`; `filmstrip` and the button images on `PropertyControl`; `image` on `Image`; `normal-image`, `down-image` and `over-image` on `ImageButton` and the radio buttons; the menu images on `PresetMenu` and `SubPresetMenu`; `svg-file` on `SvgPath`; `label-file` and `value-file` (text files, one entry per line) on `ParameterLabel` and `label-file` on `PopupMenu`; the meter filmstrip. A View's `background-image` only takes built-in images: put an `Image` item behind the View's contents.
 - **A missing name fails quietly:** a Slider with an unknown filmstrip falls back to a plain drawn knob. `tools/check_gui.py` reports names that are neither built in nor embedded.
 - **Filmstrips:** all frames in one PNG, stacked top to bottom (or side by side), the first frame at the minimum value; `num-filmstrip-images` is the frame count. Render at twice the size the knob is shown at the design size (a knob shown 80 px wide wants 160 px frames) so it stays sharp on high-resolution screens. A rotary sweep of 300 degrees, from 7 o'clock to 5 o'clock, matches the built-in knobs.
