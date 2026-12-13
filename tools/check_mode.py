@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Checks a Mega Tune Mode file against the rules in toybox-building.md.
+"""Checks a patch against the rules in toybox-building.md.
 
-  python3 check_mode.py <file.mode> [more files]
+  python3 check_mode.py <file.mode> [more files]                  Mega Tune Modes
+  python3 check_mode.py --plugin thump-one <snippet.xml> [...]      Thump One patch snippets
+  python3 check_mode.py --plugin buzz-zone <snippet.xml> [...]      Buzz Zone patch snippets
 
 Prints every problem it finds and exits with 1 if there are any. It checks the
 file's structure and wiring, not how it sounds.
@@ -10,7 +12,8 @@ import json, os, re, sys
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PORTS = json.load(open(os.path.join(HERE, 'ports.json')))['mega-tune']
+ALL_PORTS = json.load(open(os.path.join(HERE, 'ports.json')))
+PORTS = ALL_PORTS['mega-tune']
 GUI_NODES = ('Editor Container', 'Effect Controls', 'Tweak Controls')
 BASE_TAPS = ['Audio_849298857436', 'Audio_849298857437', 'Audio_849298857439', 'Audio_849298857440',
              'Audio_849298857441', 'Audio_849298857443', 'Audio_849298857444', 'Audio_849298857447',
@@ -152,10 +155,107 @@ def check(path):
     return errs, warns
 
 
+def check_nodes(nodes, ports, errs, warns, self_contained=True):
+    drivers, readers, counts, targets, value_reads, passthrough = {}, {}, {}, {}, set(), set()
+    for e in nodes:
+        t = e.tag
+        if t in ('View', 'Arrow', 'Comment', '_multiCopy'):
+            continue
+        if t in ('InputPort', 'OutputPort'):
+            if e.get('value'):
+                passthrough.add(e.get('value'))
+            continue
+        if t == 'PropertyControl':
+            tv = e.get('target-value', '')
+            if not re.fullmatch(r'[A-Za-z0-9_]+:target_value_\d{5,}', tv):
+                errs.append(f'PropertyControl "{e.get("id")}" has a bad target-value "{tv}"')
+            elif tv in targets:
+                errs.append(f'target-value {tv} is used by two PropertyControls')
+            targets[tv] = e.get('parameter')
+            continue
+        if t not in ports:
+            errs.append(f'unknown module type <{t}> for this plugin')
+            continue
+        counts[t] = counts.get(t, 0) + 1
+        table = ports[t]['ports']
+        for k, v in e.attrib.items():
+            if k in ('node-data', 'display-colour', 'id', 'meter-type', 'display-mode'):
+                continue
+            p = table.get(k)
+            if p is None:
+                errs.append(f'<{t}> has no port "{k}"')
+                continue
+            if is_net(v):
+                if not re.search(r'\d{5,}$', v):
+                    errs.append(f'net "{v}" must end in at least 5 digits')
+                if p['role'] == 'out':
+                    if v in drivers:
+                        errs.append(f'net {v} is driven twice ({drivers[v]} and {t}.{k})')
+                    drivers[v] = f'{t}.{k}'
+                else:
+                    readers.setdefault(v, []).append(f'{t}.{k}')
+            elif p['role'] == 'out':
+                errs.append(f'{t}.{k} is an output but holds "{v}" (outputs take a new Audio_ net name)')
+            elif ':' in v:
+                value_reads.add(v)
+            elif p['type'] == 'audio':
+                errs.append(f'{t}.{k} only takes an Audio_ net, not "{v}"')
+            elif not re.fullmatch(r'-?\d+(\.\d+)?', v):
+                choices = (p.get('choices') or '').split('|')
+                if v.lower() not in [c.lower() for c in choices]:
+                    errs.append(f'{t}.{k} = "{v}" is not a number, a net, a value name or one of its choices')
+    for v in passthrough:
+        readers.setdefault(v, ['a View port']); drivers.setdefault(v, 'a View port')
+    for v, who in readers.items():
+        if v not in drivers:
+            (errs if self_contained else warns).append(f'net {v} is read by {who[0]} but nothing in the patch drives it')
+    for v, who in drivers.items():
+        if v not in readers:
+            errs.append(f'net {v} from {who} is read by nothing (leave the attribute out)')
+    for v in value_reads:
+        if v not in targets and not v.startswith(('playhead:', 'system:')):
+            errs.append(f'value name {v} has no PropertyControl')
+    for tv, param in targets.items():
+        if tv not in value_reads:
+            warns.append(f'PropertyControl value {tv} ({param}) is read by nothing')
+    for t, n in counts.items():
+        if n > ports[t]['count']:
+            errs.append(f'{n} x {t}, the limit is {ports[t]["count"]}')
+    return counts
+
+
+def check_snippet(path, plugin):
+    errs, warns = [], []
+    raw = open(path, 'rb').read()
+    try:
+        raw.decode('ascii')
+    except UnicodeDecodeError:
+        errs.append('the file has characters outside plain ASCII')
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        return [f'not valid XML: {e}'], []
+    if root.tag != '_multiCopy':
+        errs.append('a patch snippet must be wrapped in <_multiCopy> ... </_multiCopy>')
+    ports = ALL_PORTS[plugin]
+    counts = check_nodes(list(root.iter()), ports, errs, warns)
+    if not any(t.endswith('_out') for t in counts):
+        warns.append('no Output module: the patch makes no sound of its own')
+    if plugin == 'thump-one' and counts.get('mono_synth') and counts.get('mono_out'):
+        synth = next(e for e in root.iter('mono_synth'))
+        if not (synth.get('pitch') and synth.get('gate')):
+            errs.append('Thump One engine (mono_synth) needs Pitch and Gate wired: once a patch reaches an Output, unwired engine inputs read 0')
+    return errs, warns
+
+
 def main():
     bad = 0
-    for path in sys.argv[1:]:
-        errs, warns = check(path)
+    args = sys.argv[1:]
+    plugin = 'mega-tune'
+    if args[:1] == ['--plugin']:
+        plugin, args = args[1], args[2:]
+    for path in args:
+        errs, warns = check(path) if plugin == 'mega-tune' else check_snippet(path, plugin)
         print(f'{path}: ' + ('OK' if not errs else f'{len(errs)} problem(s)') + (f', {len(warns)} note(s)' if warns else ''))
         for e in errs:
             print('  - ' + e)
