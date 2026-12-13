@@ -22,7 +22,42 @@ import check_mode  # noqa: E402
 ASSETS = json.load(open(os.path.join(HERE, "..", "gui-assets.json")))
 RESOURCE_ATTRS = ("filmstrip", "image", "background-image", "normal-image", "down-image", "over-image",
                   "image-on", "image-off", "svg-file", "font", "label-font", "normal-image-on",
-                  "down-image-on", "over-image-on", "disabled-image")
+                  "down-image-on", "over-image-on", "disabled-image", "menu-shown-image",
+                  "label-file", "value-file")
+EMBEDDABLE = set(RESOURCE_ATTRS) - {"background-image", "font", "label-font"}
+TABLE = ".ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+"
+
+
+def mangle(name):
+    m = re.sub(r"[^A-Za-z0-9]", "_", name)
+    return "_" + m if m[:1].isdigit() else m
+
+
+def embedded_files(root, errs, warns):
+    """Names of the files in the preset's userResources, checked for a valid JUCE encoding."""
+    names = set()
+    pool = root.find("userResources")
+    if pool is None:
+        return names
+    for e in pool:
+        name, data = e.get("name"), e.get("base64__data")
+        if e.tag != "Image" or not name or data is None:
+            errs.append("userResources entries must be <Image name=\"...\" base64:data=\"...\"/>")
+            continue
+        size, dot, body = data.partition(".")
+        if not dot or not size.isdigit() or any(c not in TABLE for c in body) or len(body) != (int(size) * 8 + 5) // 6:
+            errs.append(f"embedded {name}: base64:data is not in JUCE's encoding (use tools/embed_resource.py)")
+            continue
+        if name.lower().endswith(".png"):
+            n = 0
+            for i, c in enumerate(body[:12]):
+                n |= TABLE.index(c) << (6 * i)
+            if n.to_bytes(9, "little")[:8] != b"\x89PNG\r\n\x1a\n":
+                errs.append(f"embedded {name} is not a PNG file")
+        if int(size) > 1_500_000:
+            warns.append(f"embedded {name} is {int(size) // 1000} KB: reduce it (toybox-gui.md section 9a)")
+        names.add(mangle(name))
+    return names
 BRANDS = ("moog", "minimoog", "roland", "korg", "yamaha", "oberheim", "sequential", "prophet", "arp ",
           "buchla", "nord", "access virus", "elektron", "native instruments", "arturia", "waves", "u-he",
           "fabfilter", "serum", "juno", "jupiter", "tb-303", "tr-808", "tr-909", "dx7", "mellotron")
@@ -35,7 +70,7 @@ KEEP = {
 
 
 def load(raw):
-    fixed = re.sub(rb'(\s)([A-Za-z]+):([A-Za-z0-9_\-]+=")', rb"\1\2__\3", raw.replace(b"\x00", b""))
+    fixed = re.sub(rb'(\s)([A-Za-z][A-Za-z0-9]*):([A-Za-z0-9_\-]+=")', rb"\1\2__\3", raw.replace(b"\x00", b""))
     return ET.fromstring(fixed)
 
 
@@ -96,9 +131,10 @@ def check(path, plugin):
                                          for e in rv.iter()):
         errs.append('the DragToReorder for the Utility Strip is missing (keep the Keyboard block)')
 
+    embedded = embedded_files(root, errs, warns)
     a = ASSETS[plugin]
     known_params = set(a["parameters"])
-    resources = set(a["images"]) | set(a["svgs"]) | set(a["fonts"])
+    resources = set(a["images"]) | set(a["svgs"]) | set(a["fonts"]) | set(a.get("texts", []))
     patch_ids = {"Utility Strip", "Editor Container", "Utility Strip Container"}
     in_patch = set()
     for c in rv.iter():
@@ -112,10 +148,15 @@ def check(path, plugin):
             warns.append(f"<{e.tag}> parameter {p!r} is not in toybox-parameters.md or the macros")
         for k in RESOURCE_ATTRS:
             v = e.get(k)
-            if v and v not in ("0", "") and re.search(r"_(png|jpg|svg|ttf|otf|TTF)$", v) and v not in resources:
-                errs.append(f"<{e.tag}> {k}={v!r} is not a resource in {plugin} (section 9)")
+            if not v or v in ("0", "") or not re.search(r"[_.](png|jpg|svg|ttf|otf|TTF|txt)$", v):
+                continue
+            if mangle(v) in embedded:
+                if k not in EMBEDDABLE:
+                    errs.append(f"<{e.tag}> {k}={v!r}: {k} can't use embedded files (section 9a)")
+            elif v not in resources:
+                errs.append(f"<{e.tag}> {k}={v!r} is neither built into {plugin} (section 9) nor embedded (section 9a)")
         f = e.get("filmstrip")
-        if f and f in a["filmstrips"] and e.get("num-filmstrip-images") not in a["filmstrips"][f]:
+        if f and mangle(f) not in embedded and f in a["filmstrips"] and e.get("num-filmstrip-images") not in a["filmstrips"][f]:
             warns.append(f"{f} has {'/'.join(a['filmstrips'][f])} frames, not {e.get('num-filmstrip-images')}")
         if e.tag in ("Slider", "ComboBox", "ImageButton", "ToggleButton", "TextButton", "PropertyControl") \
                 and e.get("parameter") and not e.get("tooltip") and id(e) not in in_patch and id(e) in rv_ids:

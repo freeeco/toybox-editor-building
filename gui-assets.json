@@ -459,6 +459,31 @@
    "Icon_Sub_svg",
    "Tickbox_Down_svg",
    "Tickbox_Normal_svg"
+  ],
+  "texts": [
+   "CC_0_127_txt",
+   "Envelope_Menu_Extra_Items_txt",
+   "Extra_Expressions_Menu_Items_txt",
+   "Labels_0_1_With_3_Then_2_Dec_Sq_txt",
+   "Labels_10000_20_txt",
+   "Labels_20_10000_txt",
+   "Labels_Effects_txt",
+   "Labels_Harmony_Modes_txt",
+   "Labels_Loop_Speed_txt",
+   "Labels_Osc_Mod_Modes_txt",
+   "Labels_Playback_Modes_txt",
+   "Labels_Sub_Routing_txt",
+   "Labels_Tunings_txt",
+   "Labels_Unsion_Chord_Targets_txt",
+   "Labels_Unsion_Chords_txt",
+   "Labels_Velocity_Modes_txt",
+   "Settings_Menu_Items_txt",
+   "locked_parameters_txt",
+   "parameter_property_parameters_txt",
+   "part_lock_txt",
+   "preset_settings_values_txt",
+   "randomize_excluded_parameters_txt",
+   "snapshot_excluded_parameters_txt"
   ]
  },
  "mega-tune": {
@@ -825,6 +850,32 @@
    "Tickbox_Normal_svg",
    "Tickbox_Over_svg",
    "Title_Tune_svg"
+  ],
+  "texts": [
+   "Envelope_Menu_Extra_Items_txt",
+   "Labels_0_100_1_Decimal_txt",
+   "Labels_0_100_Percent_1_Decimal_txt",
+   "Labels_0_1_With_3_Then_2_Dec_Sq_txt",
+   "Labels_10000_20_txt",
+   "Labels_12_Minus_Infinity_dB_txt",
+   "Labels_18_Minus_Infinity_dB_txt",
+   "Labels_20_10000_txt",
+   "Labels_24_Minus_Infinity_dB_txt",
+   "Labels_Analyser_Mode_txt",
+   "Labels_Filter_Routing_txt",
+   "Labels_Loop_Speed_txt",
+   "Mode_Parameters_txt",
+   "Mode_Randomize_Parameters_txt",
+   "Scale_Menu_Extra_Items_txt",
+   "Settings_Menu_Items_txt",
+   "Settings_Menu_iOS_txt",
+   "Type_Parameters_txt",
+   "locked_parameters_txt",
+   "parameter_property_parameters_txt",
+   "part_lock_txt",
+   "preset_settings_values_txt",
+   "randomize_excluded_parameters_txt",
+   "snapshot_excluded_parameters_txt"
   ]
  },
  "thump-one": {
@@ -1189,6 +1240,17 @@
    "Tickbox_Down_svg",
    "Tickbox_Normal_svg",
    "Tickbox_Over_svg"
+  ],
+  "texts": [
+   "Detune_Knob_Labels_txt",
+   "Settings_Menu_Items_txt",
+   "Settings_Menu_iOS_txt",
+   "locked_parameters_txt",
+   "parameter_property_parameters_txt",
+   "part_lock_txt",
+   "preset_settings_values_txt",
+   "randomize_excluded_parameters_txt",
+   "snapshot_excluded_parameters_txt"
   ]
  }
 }

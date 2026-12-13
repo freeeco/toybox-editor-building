@@ -29,7 +29,7 @@ WIDTHS = {200, 340, 480, 620}
 def load(path):
     raw = open(path, "rb").read()
     # Attribute names such as system:edit_container_only are not XML namespaces.
-    fixed = re.sub(rb'(\s)([A-Za-z]+):([A-Za-z0-9_\-]+=")', rb"\1\2__\3", raw)
+    fixed = re.sub(rb'(\s)([A-Za-z][A-Za-z0-9]*):([A-Za-z0-9_\-]+=")', rb"\1\2__\3", raw)
     return raw, ET.fromstring(fixed)
 
 

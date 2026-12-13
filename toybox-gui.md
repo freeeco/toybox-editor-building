@@ -27,7 +27,7 @@ A preset can carry its own Root. When it loads, the plugin swaps its whole windo
 
 - The swap lasts until a preset without its own Root is loaded: then the plugin's standard GUI comes back. Mega Tune's Mode menu doesn't undo it (Modes load into the custom GUI, section 3).
 - The player can open the Editor and keep editing the GUI; saving the preset saves the GUI with it.
-- The window's size limits, the Editor page and the plugin's own resources stay the same. **You can't add image files**: use the images, filmstrips, SVGs and fonts built into the plugin (section 9), and draw everything else with shapes, gradients, lines and text, which can look very good.
+- The window's size limits and the Editor page stay the same. Use the images, filmstrips, SVGs and fonts built into the plugin (section 9), draw with shapes, gradients, lines and text, or **embed your own files in the preset** (section 9a): a knob filmstrip, a panel graphic, a logo, an SVG or a text file.
 - The GUI changes what's on screen. The sound comes from the plugin's engine and its patch; controls change the sound only through the parameters they are bound to.
 
 ## 2. The preset file
@@ -236,6 +236,26 @@ Only these resources exist; any other image name draws nothing. Names are writte
 **Fonts** (`font`, `label-font`): `FontAudio_ttf`, `LSANSDI_TTF`, `LSANSDO_TTF`, `LSANSD_TTF`, `LSANSI_TTF`, `LSANSO_TTF`, `LSANS_TTF`, `LTYPEBO_TTF`, `LTYPEB_TTF`, `LTYPEO_TTF`, `LTYPE_TTF`, `LcdDots_ttf`, `NunitoBlackItalic_ttf`, `NunitoBlack_ttf`, `NunitoBoldItalic_ttf`, `NunitoBold_ttf`, `NunitoExtraBoldItalic_ttf`, `NunitoExtraBold_ttf`, `NunitoExtraLightItalic_ttf`, `NunitoExtraLight_ttf`, `NunitoItalic_ttf`, `NunitoLightItalic_ttf`, `NunitoLight_ttf`, `NunitoMediumItalic_ttf`, `NunitoMedium_ttf`, `NunitoRegular_ttf`, `NunitoSemiBoldItalic_ttf`, `NunitoSemiBold_ttf`, `OpenSansBoldItalic_ttf`, `OpenSansBold_ttf`, `OpenSansItalic_ttf`, `OpenSansRegular_ttf`, `OpenSansSemiBoldItalic_ttf`, `OpenSansSemiBold_ttf`
 
 
+## 9a. Your own images, filmstrips and text files
+
+A preset can carry its own files. The plugin keeps them with the preset (and in the host's saved session) and GUI items use them by name, exactly like a built-in resource. A file with the same name as a built-in one replaces it while the preset is loaded.
+
+They live in a `userResources` block inside `<Parameters>`, after `</guiNodes>`:
+
+```xml
+  <userResources>
+    <Image name="walnut_knob.png" base64:data="367412.IBkSG0fBZn..."/>
+  </userResources>
+```
+
+- Every file is an `Image` entry, whatever its type. `name` is the file name (letters, digits, `_`, `-`, `.`); items can refer to it as `walnut_knob.png` or `walnut_knob_png`.
+- `base64:data` is the file's bytes in JUCE's own text encoding (the byte count, a dot, then the data), which is **not** standard base64. Use `tools/embed_resource.py`: `python3 tools/embed_resource.py "My Synth.preset" walnut_knob.png` adds or replaces the entry. Without a way to run code you can't produce this encoding: stick to the built-in resources.
+- **Where embedded files work:** `filmstrip` and `image` on `Slider`; `filmstrip` and the button images on `PropertyControl`; `image` on `Image`; `normal-image`, `down-image` and `over-image` on `ImageButton` and the radio buttons; the menu images on `PresetMenu` and `SubPresetMenu`; `svg-file` on `SvgPath`; `label-file` and `value-file` (text files, one entry per line) on `ParameterLabel` and `label-file` on `PopupMenu`; the meter filmstrip. A View's `background-image` only takes built-in images: put an `Image` item behind the View's contents.
+- **A missing name fails quietly:** a Slider with an unknown filmstrip falls back to a plain drawn knob. `tools/check_gui.py` reports names that are neither built in nor embedded.
+- **Filmstrips:** all frames in one PNG, stacked top to bottom (or side by side), the first frame at the minimum value; `num-filmstrip-images` is the frame count. Render at twice the size the knob is shown at the design size (a knob shown 80 px wide wants 160 px frames) so it stays sharp on high-resolution screens. A rotary sweep of 300 degrees, from 7 o'clock to 5 o'clock, matches the built-in knobs.
+- **Keep files small:** every preset carries its own copy. Reduce PNGs to 256 colours where it doesn't show (a 128-frame 160 px knob is about 350 KB that way, against 4 MB straight from the renderer), and reuse one filmstrip for every knob of a kind.
+- **Making them:** if you can run code, draw images with an image library (Pillow, cairo), or render 3D knobs with Blender's Python module: `tools/blender_knob.py` renders a knob filmstrip with fixed lighting and a transparent background (`pip install bpy`, Python 3.13; about 4 minutes for 128 frames on a laptop CPU), and its materials and shapes are easy to change. Original designs only: no copies of another product's knobs, logos or panel art.
+
 ## 10. Checklist
 
 1. The file parses; UTF-8 without a byte order mark, CRLF, plain ASCII.
@@ -243,7 +263,7 @@ Only these resources exist; any other image name draws nothing. Names are writte
 3. The Root guiNode comes first and holds one `View id="Root"` with the kept parts from section 3 and your `Body`.
 4. Thump One / Buzz Zone: the patch is in the `Utility Strip` guiNode after the Root. Mega Tune: the Mode's PARAM lines and three guiNodes are in, and `Effect Controls` / `Tweak Controls` exist in your Body.
 5. Every `parameter` is a real id (`toybox-parameters.md`) or a macro; each patch macro is used once in the patch.
-6. Every image, filmstrip, SVG and font name is in section 9 for that plugin.
+6. Every image, filmstrip, SVG and font name is in section 9 for that plugin or embedded in the preset (section 9a).
 7. Every control has a tooltip; no other company's names or logos.
 8. Sizes in `%` where they should scale; nothing depends on a window size below the plugin's minimum.
 9. `tools/check_gui.py` (and, for the patch, `tools/check_mode.py`) reports no errors.
