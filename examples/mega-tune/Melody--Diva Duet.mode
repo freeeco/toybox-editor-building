@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template selective-load="1">
+  <PARAM id="autotune/gate" value="0.004999999888241291"/>
+  <PARAM id="autotune/lockThresh" value="0.8799999952316284"/>
+  <PARAM id="autotune/previewSamples" value="32.0"/>
+  <PARAM id="autotune/previewThresh" value="0.1000000014901161"/>
+  <PARAM id="autotune/hold_ms" value="1.0"/>
+  <PARAM id="autotune/hysteresis_cents" value="1.0"/>
+  <PARAM id="autotune/min_improve" value="0.0"/>
+  <PARAM id="autotune/max_semitones" value="12.0"/>
+  <PARAM id="autotune/slide_sensitivity" value="0.0"/>
+  <PARAM id="autotune/flex_knee" value="10.0"/>
+  <PARAM id="autotune/smooth_select" value="1.0"/>
+  <PARAM id="autotune/smooth_deadband" value="2.0"/>
+  <PARAM id="autotune/smooth_capture_in" value="110.0"/>
+  <PARAM id="autotune/smooth_capture_full" value="25.0"/>
+  <PARAM id="autotune/trackSmooth" value="0.97"/>
+  <guiNodes>
+    <guiNode nodeID="Editor Container" fast-load="1">
+      <nodeXML>
+        <View id="Editor Container" class="nomargin" display="contents" visible="0">
+          <mono_input node-data="x=36,y=56,minimise=1" out-l="Audio_849298857436" out-r="Audio_849298857437"/>
+          <mono_add node-data="x=164,y=132,minimise=1" in-a="Audio_849298857436"
+                    in-b="Audio_849298857437" out="Audio_849298857438"/>
+          <mono_mult node-data="x=164,y=212,minimise=1" in-a="Audio_849298857438"
+                     in-b="0.5" out="Audio_849298857439"/>
+          <mono_pitchdetect node-data="x=340,y=128" in="Audio_849298857439" freq="Audio_849298857440"
+                          gate="Gate:target_value_849298857473"
+                          track-smooth="Track_Smoothing:target_value_849298857477" locked="Audio_849298857441"
+                          display-colour="Sky"/>
+          <mono_freq2pitch node-data="x=568,y=128,minimise=1" in="Audio_849298857440" out="Audio_849298857442"/>
+          <mono_mult node-data="x=568,y=200,minimise=1" in-a="Audio_849298857442"
+                     in-b="120" out="Audio_849298857443"/>
+          <mono_pitchquantizer node-data="x=700,y=128" pitch="Audio_849298857443" correction="Audio_849298857444"
+                             locked="Audio_849298857441" target-note="Audio_849298857482"
+                             input-note="Audio_849298857481" humanize-mult="Audio_849298857462"
+                             display-colour="Lime"/>
+          <mono_mult node-data="x=920,y=128,minimise=1" in-a="Audio_849298857444"
+                     in-b="Audio_849298857453" out="Audio_849298857445"/>
+          <mono_pitchslew node-data="x=1032,y=128" in="Audio_849298857445" retune="Audio_849298857464"
+                        out="Audio_849298857446" humanize-amount="Audio_849298857463"
+                        smooth-humanize="Smooth_Humanize:target_value_849298857465" curve-mode="Curve_Mode:target_value_849298857466"
+                        deadband="Deadband:target_value_849298857467" capture-in="Capture_In:target_value_849298857468"
+                        capture-full="Capture_Full:target_value_849298857469" display-colour="Amber"/>
+          <mono_add node-data="x=1276,y=128,minimise=1" in-a="Audio_849298857446"
+                    in-b="Detune:target_value_849298857470" out="Audio_849298857447"/>
+          <mono_psolashifter node-data="x=1408,y=48" in-l="Audio_849298857436" in-r="Audio_849298857437"
+                             cents="Audio_850249803082" formant="Audio_850249803067" lock="Audio_849298857441" period="Audio_849298857448" out-l="Audio_849298857449"
+                             out-r="Audio_849298857450" display-colour="Pink"/>
+          <mono_period node-data="x=700,y=296,minimise=1" freq="Audio_849298857440"
+                     out="Audio_849298857448"/>
+          <mono_divide node-data="x=1084,y=392,minimise=1" in-a="Depth:target_value_849298857451"
+                       in-b="100" out="Audio_849298857453"/>
+          <mono_divide node-data="x=964,y=588,minimise=1" in-a="Speed:target_value_849298857454"
+                       in-b="100" out="Audio_849298857456"/>
+          <mono_mult node-data="x=1084,y=668,minimise=1" in-a="Audio_849298857456"
+                     in-b="Audio_849298857456" out="Audio_849298857459"/>
+          <mono_xfade node-data="x=1204,y=668,minimise=1" in-a="Speed_Max:target_value_849298857457"
+                      pos="Audio_849298857459" in-b="Speed_Min:target_value_849298857458"
+                      out="Audio_849298857460"/>
+          <mono_sub node-data="x=1084,y=588,minimise=1" in-a="Audio_849298857462"
+                    in-b="1" out="Audio_849298857463"/>
+          <mono_xfade node-data="x=1324,y=588,minimise=1" in-a="Audio_849298857460"
+                      pos="Audio_849298857463" in-b="Final_Speed:target_value_849298857461"
+                      out="Audio_849298857464"/>
+          <mono_mult node-data="x=656,y=876,minimise=1" in-a="Bypass:target_value_849298857478"
+                     in-b="Audio_849298857441" out="Audio_849298857479"/>
+          <mono_mult node-data="x=1308,y=816,minimise=1" in-a="Audio_849298857446"
+                     in-b="Audio_849298857479" out="Audio_849298857480"/>
+          <mono_xfade node-data="x=1136,y=876,minimise=1" in-a="Audio_849298857481"
+                      pos="Pitch_Display:target_value_849298857483" in-b="Audio_849298857482"
+                      out="Audio_849298857484"/>
+          <mono_mult node-data="x=1308,y=908,minimise=1" in-a="Audio_849298857484"
+                     in-b="Audio_849298857479" out="Audio_849298857485"/>
+          <mono_tunemeters node-data="x=1468,y=864" correction="Audio_849298857480" note="Audio_849298857485"
+                         display-colour="Violet"/>
+          <PropertyControl node-data="x=164,y=340,minimise=1" id="Gate" display-colour="Sky"
+                           visible="0" parameter="autotune/gate" control-type="slider" default="0.005"
+                           property-variable="0.005" target-value="Gate:target_value_849298857473"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=164,y=440,minimise=1" id="Track Smoothing" display-colour="Sky"
+                           visible="0" parameter="autotune/trackSmooth" control-type="slider"
+                           default="0.97" property-variable="0.97" target-value="Track_Smoothing:target_value_849298857477"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=412,minimise=1" id="Depth" display-colour="Lime" dont-init-parameter="1"
+                           visible="0" parameter="autotune/depth" control-type="slider"
+                           default="100" property-variable="100" target-value="Depth:target_value_849298857451"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=508,minimise=1" id="Speed" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/speed" control-type="slider"
+                           default="50" property-variable="50" target-value="Speed:target_value_849298857454"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=604,minimise=1" id="Speed Max" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/speed_max" control-type="slider"
+                           default="430" property-variable="430" target-value="Speed_Max:target_value_849298857457"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=816,y=700,minimise=1" id="Speed Min" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/speed_min" control-type="slider"
+                           default="20" property-variable="20" target-value="Speed_Min:target_value_849298857458"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1324,y=700,minimise=1" id="Final Speed" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/humanize_final_speed" control-type="slider"
+                           default="800" property-variable="800" target-value="Final_Speed:target_value_849298857461"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=260,minimise=1" id="Smooth Humanize" display-colour="Amber" dont-init-parameter="1"
+                           visible="0" parameter="autotune/smooth_humanize" control-type="slider"
+                           default="0" property-variable="0" target-value="Smooth_Humanize:target_value_849298857465"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=356,minimise=1" id="Curve Mode" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_select" control-type="button"
+                           default="0" property-variable="0" target-value="Curve_Mode:target_value_849298857466"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=452,minimise=1" id="Deadband" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_deadband" control-type="slider"
+                           default="2" property-variable="2" target-value="Deadband:target_value_849298857467"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=548,minimise=1" id="Capture In" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_capture_in" control-type="slider"
+                           default="110" property-variable="110" target-value="Capture_In:target_value_849298857468"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1480,y=644,minimise=1" id="Capture Full" display-colour="Amber"
+                           visible="0" parameter="autotune/smooth_capture_full" control-type="slider"
+                           default="25" property-variable="25" target-value="Capture_Full:target_value_849298857469"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1276,y=216,minimise=1" id="Detune" display-colour="Pink" dont-init-parameter="1"
+                           visible="0" parameter="autotune/detune" control-type="slider"
+                           default="0" property-variable="0" target-value="Detune:target_value_849298857470"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=512,y=856,minimise=1" id="Bypass" display-colour="Violet" dont-init-parameter="1"
+                           visible="0" parameter="bypass_autotune" control-type="button"
+                           default="1" property-variable="1" target-value="Bypass:target_value_849298857478"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=1028,y=896,minimise=1" id="Pitch Display" display-colour="Violet" dont-init-parameter="1"
+                           visible="0" parameter="autotune/show_pitch" control-type="button"
+                           default="1" property-variable="1" target-value="Pitch_Display:target_value_849298857483"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <mono_mult node-data="x=264,y=1240,minimise=1" in-a="Formant:target_value_850249803066" in-b="100" out="Audio_850249803067" display-colour="Magenta"/>
+          <mono_divide node-data="x=264,y=1336,minimise=1" in-a="Audio_849298857444" in-b="100" out="Audio_850249803068" display-colour="Magenta"/>
+          <mono_range node-data="x=264,y=1432,minimise=1" in="Bloom:target_value_850249803064" low="0.2" high="3" out="Audio_850249803070" display-colour="Magenta"/>
+          <mono_dlt node-data="x=264,y=1548,minimise=1" in="Audio_849298857482" out="Audio_850249803071" display-colour="Magenta"/>
+          <mono_range node-data="x=264,y=1624,minimise=1" in="Rate:target_value_850249803063" low="3" high="9" out="Audio_850249803077" display-colour="Magenta"/>
+          <mono_range node-data="x=264,y=1740,minimise=1" in="Depth:target_value_850249803062" low="0" high="100" out="Audio_850249803079" display-colour="Magenta"/>
+          <mono_mult node-data="x=264,y=1856,minimise=1" in-a="Harmony:target_value_850249803065" in-b="0.7" out="Audio_850249803091" display-colour="Magenta"/>
+          <mono_add node-data="x=392,y=1240,minimise=1" in-a="Audio_849298857443" in-b="Audio_850249803068" out="Audio_850249803069" display-colour="Magenta"/>
+          <mono_abs node-data="x=392,y=1336,minimise=1" in="Audio_850249803071" out="Audio_850249803072" display-colour="Magenta"/>
+          <mono_lfo node-data="x=392,y=1412" freq="Audio_850249803077" sync="0" out="Audio_850249803078" display-colour="Magenta"/>
+          <mono_greaterthan node-data="x=680,y=1240,minimise=1" in-a="Audio_850249803072" in-b="0.5" out="Audio_850249803073" display-colour="Magenta"/>
+          <mono_mult node-data="x=680,y=1336,minimise=1" in-a="Audio_850249803078" in-b="Audio_850249803079" out="Audio_850249803080" display-colour="Magenta"/>
+          <mono_add node-data="x=680,y=1432,minimise=1" in-a="Audio_850249803069" in-b="-3.5" out="Audio_850249803083" display-colour="Magenta"/>
+          <mono_not node-data="x=808,y=1240,minimise=1" in="Audio_850249803073" out="Audio_850249803074" display-colour="Magenta"/>
+          <mono_pitchquantizer node-data="x=808,y=1316" pitch="Audio_850249803083" locked="Audio_849298857441" flex="0" humanize="0" hold="60" hysteresis="30" correction="Audio_850249803084" display-colour="Magenta"/>
+          <mono_mult node-data="x=1036,y=1240,minimise=1" in-a="Audio_849298857441" in-b="Audio_850249803074" out="Audio_850249803075" display-colour="Magenta"/>
+          <mono_add node-data="x=1036,y=1336,minimise=1" in-a="-350" in-b="Audio_850249803084" out="Audio_850249803085" display-colour="Magenta"/>
+          <mono_slew node-data="x=1164,y=1240,minimise=1" in="Audio_850249803075" rise="Audio_850249803070" fall="0" out="Audio_850249803076" display-colour="Magenta"/>
+          <mono_pitchslew node-data="x=1164,y=1356" in="Audio_850249803085" retune="Audio_849298857464" humanize-amount="0" curve-mode="0" out="Audio_850249803086" display-colour="Magenta"/>
+          <mono_mult node-data="x=1392,y=1240,minimise=1" in-a="Audio_850249803080" in-b="Audio_850249803076" out="Audio_850249803081" display-colour="Magenta"/>
+          <mono_add node-data="x=1392,y=1336,minimise=1" in-a="Audio_849298857447" in-b="Audio_850249803086" out="Audio_850249803087" display-colour="Magenta"/>
+          <mono_add node-data="x=1520,y=1240,minimise=1" in-a="Audio_849298857447" in-b="Audio_850249803081" out="Audio_850249803082" display-colour="Magenta"/>
+          <mono_add node-data="x=1520,y=1336,minimise=1" in-a="Audio_850249803087" in-b="Audio_850249803081" out="Audio_850249803088" display-colour="Magenta"/>
+          <mono_psolashifter node-data="x=1648,y=1240" in-l="Audio_849298857439" cents="Audio_850249803088" formant="Audio_850249803067" period="Audio_849298857448" lock="Audio_849298857441" out-l="Audio_850249803089" display-colour="Magenta"/>
+          <mono_mult node-data="x=1876,y=1240,minimise=1" in-a="Audio_850249803089" in-b="Audio_850249803091" out="Audio_850249803092" display-colour="Magenta"/>
+          <mono_pan node-data="x=2004,y=1240,minimise=1" in="Audio_850249803092" pos="0.6" out-l="Audio_850249803093" out-r="Audio_850249803094" display-colour="Magenta"/>
+          <mono_add node-data="x=2132,y=1240,minimise=1" in-a="Audio_849298857449" in-b="Audio_850249803093" out="Audio_850249803095" display-colour="Magenta"/>
+          <mono_add node-data="x=2132,y=1336,minimise=1" in-a="Audio_849298857450" in-b="Audio_850249803094" out="Audio_850249803096" display-colour="Magenta"/>
+          <mono_out node-data="x=2260,y=1240,minimise=1" in-l="Audio_850249803095" in-r="Audio_850249803096" display-colour="Magenta"/>
+          <PropertyControl node-data="x=36,y=1240,minimise=1" id="Depth" display-colour="Magenta"
+                           visible="0" parameter="macro_knob_60" control-type="slider"
+                           default="0.4" property-variable="0.4" target-value="Depth:target_value_850249803062"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=36,y=1340,minimise=1" id="Rate" display-colour="Magenta"
+                           visible="0" parameter="macro_knob_61" control-type="slider"
+                           default="0.5" property-variable="0.5" target-value="Rate:target_value_850249803063"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=36,y=1440,minimise=1" id="Bloom" display-colour="Magenta"
+                           visible="0" parameter="macro_knob_62" control-type="slider"
+                           default="0.3" property-variable="0.3" target-value="Bloom:target_value_850249803064"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=36,y=1540,minimise=1" id="Harmony" display-colour="Magenta"
+                           visible="0" parameter="macro_knob_63" control-type="slider"
+                           default="0.5" property-variable="0.5" target-value="Harmony:target_value_850249803065"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <PropertyControl node-data="x=36,y=1640,minimise=1" id="Formant" display-colour="Magenta"
+                           visible="0" parameter="macro_formant" control-type="slider"
+                           default="0" property-variable="0" target-value="Formant:target_value_850249803066"
+                           pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+          <Comment node-data="x=36,y=1150,w=900" text="Diva Duet: held notes bloom into a vibrato that grows the longer they are held, with a harmony a third below that sings the same vibrato"
+                   display-colour="Magenta"/>
+          <Comment node-data="x=124,y=1056,w=360" text="The Pitch Detector finds the pitch of the voice"
+                   display-colour="Mint"/>
+          <Comment node-data="x=520,y=1056,w=360" text="the Quantizer works out how far it is from the nearest note in the key"
+                   display-colour="Mint"/>
+          <Comment node-data="x=944,y=1056,w=360" text="Pitch Slew glides the correction at the Speed setting"
+                   display-colour="Mint"/>
+          <Comment node-data="x=1408,y=1056,w=320" text="The PSOLA Shifter shifts both channels by that many cents"
+                   display-colour="Mint"/>
+          <Arrow node-data="x=216,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=612,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=1036,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+          <Arrow node-data="x=1500,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+        </View>
+      </nodeXML>
+    </guiNode>
+    <guiNode nodeID="Effect Controls" fast-load="1">
+      <nodeXML>
+        <View id="Effect Controls" class="nomargin" display="contents">
+          <View id="Effect 1" class="nomargin" display="contents" pos-x="30.594%"
+                pos-y="23.729%" pos-width="32.069%" pos-height="44.746%" view-aspect="1.0379">
+            <SvgPath id="Effect 1 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                     pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                     fill="FF6D6670" pass-mouse-clicks="1"/>
+            <Slider id="Effect 1 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                    filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                    pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                    padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                    parameter="macro_knob_60" shadow-enable="1" shadow-colour="FF06050C" glow-radius="9.00%"
+                    glow-opacity="0.85" glow-distance="3.00%" glow-angle="0.5" tooltip="Depth: Sets how wide the vibrato gets on held notes, up to a semitone"/>
+            <ParameterLabel id="Effect 1 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                            pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                            font-size="13" justification="centred" stretch="1" parameter="macro_knob_60"
+                            upper-case-label="1" text="DEPTH" font="NunitoExtraBold_ttf"
+                            editable="1" decimal-places="0" label-highlight-background="FF170900"
+                            label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="0" value-max="100" postfix=" ct"/>
+          </View>
+          <View id="Effect 2" class="nomargin" display="contents" pos-x="63.366%"
+                pos-y="23.729%" pos-width="32.069%" pos-height="44.746%" view-aspect="1.0379">
+            <SvgPath id="Effect 2 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                     pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                     fill="FF6D6670" pass-mouse-clicks="1"/>
+            <Slider id="Effect 2 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                    filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                    pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                    padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                    parameter="macro_knob_61" shadow-enable="1" shadow-colour="FF06050C" glow-radius="9.00%"
+                    glow-opacity="0.85" glow-distance="3.00%" glow-angle="0.5" tooltip="Rate: Sets the vibrato speed, from 3 to 9 times a second"/>
+            <ParameterLabel id="Effect 2 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                            pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                            font-size="13" justification="centred" stretch="1" parameter="macro_knob_61"
+                            upper-case-label="1" text="RATE" font="NunitoExtraBold_ttf"
+                            editable="1" decimal-places="1" label-highlight-background="FF170900"
+                            label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="3" value-max="9" postfix=" Hz"/>
+          </View>
+          <View id="Effect Type" class="nomargin" display="contents" pos-x="30.947%"
+                pos-y="69.153%" pos-width="64.139%" pos-height="13.559%" view-aspect="6.8500">
+            <View id="Effect Type Background" class="nomargin" display="contents" pos-x="27.0073%"
+                  pos-y="0%" pos-width="52.1898%" pos-height="100%">
+              <Rectangle id="Effect Type Pill" pos-x="6.569%" pos-y="7.500%" pos-width="86.861%"
+                         pos-height="85.000%" corner-radius="50%" fill="FF242430"/>
+            </View>
+            <Text id="Effect Type Label" class="nomargin" pos-x="33.2117%" pos-y="25%"
+                  pos-width="37.9562%" pos-height="50%" text="VIBRATO" lookAndFeel="CustomLookAndFeel"
+                  justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                  label-text="80FFFFFF"/>
+          </View>
+        </View>
+      </nodeXML>
+    </guiNode>
+    <guiNode nodeID="Tweak Controls" fast-load="1">
+      <nodeXML>
+        <View id="Tweak Controls" class="nomargin" display="contents">
+          <View id="Tweak 1" class="nomargin" display="contents" pos-x="3.44%"
+                pos-y="23.729%" pos-width="24.153%" pos-height="44.746%" view-aspect="1.0379">
+            <SvgPath id="Tweak 1 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                     pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                     fill="FF6D6670" pass-mouse-clicks="1"/>
+            <Slider id="Tweak 1 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                    filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                    pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                    padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                    parameter="macro_knob_62" shadow-enable="1" shadow-colour="FF06050C"
+                    glow-radius="9.00%" glow-opacity="0.85" glow-distance="3.00%"
+                    glow-angle="0.5" tooltip="Bloom: Sets how long a note is held before the vibrato reaches full depth, from 0.2 to 3 seconds"/>
+            <ParameterLabel id="Tweak 1 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                            pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                            font-size="13" justification="centred" stretch="1" parameter="macro_knob_62"
+                            upper-case-label="1" text="BLOOM" font="NunitoExtraBold_ttf"
+                            editable="1" decimal-places="1" label-highlight-background="FF170900"
+                            label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="0.2" value-max="3" postfix=" s"/>
+          </View>
+          <View id="Tweak 2" class="nomargin" display="contents" pos-x="28.122%"
+                pos-y="23.729%" pos-width="24.153%" pos-height="44.746%" view-aspect="1.0379">
+            <SvgPath id="Tweak 2 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                     pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                     fill="FF6D6670" pass-mouse-clicks="1"/>
+            <Slider id="Tweak 2 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                    filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                    pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                    padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                    parameter="macro_knob_63" shadow-enable="1" shadow-colour="FF06050C"
+                    glow-radius="9.00%" glow-opacity="0.85" glow-distance="3.00%"
+                    glow-angle="0.5" tooltip="Harmony: Sets the level of the harmony a third below the lead, which sings the same vibrato"/>
+            <ParameterLabel id="Tweak 2 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                            pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                            font-size="13" justification="centred" stretch="1" parameter="macro_knob_63"
+                            upper-case-label="1" text="HARMONY" font="NunitoExtraBold_ttf"
+                            editable="1" decimal-places="0" label-highlight-background="FF170900"
+                            label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="0" value-max="100" postfix="%"/>
+          </View>
+          <View id="Tweak 3" class="nomargin" display="contents" pos-x="52.804%"
+                pos-y="23.729%" pos-width="24.153%" pos-height="44.746%" view-aspect="1.0379">
+            <SvgPath id="Tweak 3 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                     pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                     fill="FF6D6670" pass-mouse-clicks="1"/>
+            <Slider id="Tweak 3 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                    filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                    pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                    padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                    parameter="macro_formant" shadow-enable="1" shadow-colour="FF06050C" glow-radius="9.00%"
+                    glow-opacity="0.85" glow-distance="3.00%" glow-angle="0.5" tooltip="Formant: Moves the voice character of every voice up to two octaves either way, centre is none"/>
+            <ParameterLabel id="Tweak 3 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                            pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                            font-size="13" justification="centred" stretch="1" parameter="macro_formant"
+                            upper-case-label="1" text="FORMANT" font="NunitoExtraBold_ttf"
+                            editable="1" decimal-places="1" label-highlight-background="FF170900"
+                            label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="-24" value-max="24" postfix=" st"/>
+          </View>
+        </View>
+      </nodeXML>
+    </guiNode>
+  </guiNodes>
+</template>

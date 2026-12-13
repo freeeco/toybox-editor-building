@@ -1,0 +1,4488 @@
+{
+ "mega-tune": {
+  "fx_brokenreverb": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "amount": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "damping": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "fx_comb": {
+   "count": 2,
+   "minimised": false,
+   "ports": {
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "fx_distortion": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "depth": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "mix": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "fx_echo": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "delay-mix": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "delay-time": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "reverb-depth": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_fetcomp": {
+   "count": 3,
+   "minimised": false,
+   "ports": {
+    "attack": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "compensate": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "det-mode": {
+     "choices": "Peak|RMS",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "det-tau": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "gr": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "idle": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "knee": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "makeup-ref": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "meter": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "ratio": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "release": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "slope-mode": {
+     "choices": "Standard|Aggressive|Compensated|Squared",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "threshold": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_flanger": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "damping": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "mix": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "fx_freqshifter": {
+   "count": 2,
+   "minimised": false,
+   "ports": {
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "shift": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_junochorus": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "mix": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "fx_lofifilter": {
+   "count": 2,
+   "minimised": false,
+   "ports": {
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "resonance": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_phaser": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "mix": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "spread": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_shimmer": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "bandwidth": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "damp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "gain": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hpf-freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hs-freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hs-gain": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hs-width": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "mix": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "ratio": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "roomsize": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "sat": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "shimmer": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tone": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_sixpolenotch": {
+   "count": 2,
+   "minimised": false,
+   "ports": {
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "fx_squashcomp": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "depth": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "down-amt": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "down-thr": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "dry-wet": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hardness": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "meter": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "release": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "style": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_texture": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "damping": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "dry-wet": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "low-cut": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "modulation": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pre-delay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "size": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_vintagechamber": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "damping": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "dry-wet": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "low-cut": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "modulation": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pre-delay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "size": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_vintagehall": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "damping": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "dry-wet": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "low-cut": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "modulation": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pre-delay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "size": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_vintageplate": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "damping": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "dry-wet": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "low-cut": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "modulation": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pre-delay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "size": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_vintageroom": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "damping": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "dry-wet": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "low-cut": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "modulation": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pre-delay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "size": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "fx_vowelfilter": {
+   "count": 2,
+   "minimised": false,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "resonance": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "vowel": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_abs": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_acos": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_add": {
+   "count": 48,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_and": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_asin": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_atan": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_audiomseg": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "envelope-select": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "interpolation": {
+     "choices": "None|Linear|Cubic|Spline",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "position": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_audiomsegenv": {
+   "count": 32,
+   "minimised": false,
+   "ports": {
+    "attack": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "envelope-select": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "gate": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "position": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "release": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "time": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "velocity-sensitivity": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_audiotovalue": {
+   "count": 64,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "value"
+    },
+    "update-frequency": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_barstohz": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "bars": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "bpm": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_bi2uni": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_buffer": {
+   "count": 1,
+   "minimised": false,
+   "ports": {
+    "cents-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "cents-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "cents-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "cents-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freeze": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "length": {
+     "choices": "1/64|1/32T|1/32|1/16T|1/16|1/8T|1/8|1/4T|1/4|1/2|Bar|2 Bars",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-1-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-1-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-2-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-2-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-3-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-3-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-4-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-4-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "period": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "reverse-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "reverse-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "reverse-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "reverse-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "sync": {
+     "choices": "Free|Sync",
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_circularbuffer": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "cents": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "period": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_clip": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_clip01": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_clkdiv": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "div": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_cos": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_curve": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "amount": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_dcblock": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_delay": {
+   "count": 4,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "time": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_divide": {
+   "count": 48,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_dlt": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_driver": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "fm": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "oneshot": {
+     "choices": "Loop|One Shot",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "quantise": {
+     "choices": "Off|1/16|1/8|1/4|1/2|Bar|2 Bars|4 Bars|8 Bars",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "reset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "running": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "sync": {
+     "choices": "Free|Sync",
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_envelope": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "attack": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "attack_curve": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "decay_curve": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "gate": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "release": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "release_curve": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "sustain": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "vel_curve": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "vel_sense": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_envfol": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "attack": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "release": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_equalto": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_euclidean": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "gate": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "hits": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hold": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "offset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "pos-out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "steps": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_flipflop": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "reset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "trig": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_fold": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_fourpolefilter": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "bp2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "bp4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hp4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "lp0": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp1": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp3": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "resonance": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_fourpolenonlinear": {
+   "count": 6,
+   "minimised": false,
+   "ports": {
+    "bp2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "bp4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hp-freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hp-level": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hp4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "lp0": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp1": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp3": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "lp4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "resonance": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "saturation": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_freq2pitch": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_g2t": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_gates": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "gate-time": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "number": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_gateseq": {
+   "count": 32,
+   "minimised": false,
+   "ports": {
+    "gate-time": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-10": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-11": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-12": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-13": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-14": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-15": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-16": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-5": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-6": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-7": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-8": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-9": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "steps": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_greaterorequal": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_greaterthan": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_input": {
+   "count": 1,
+   "minimised": true,
+   "ports": {
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_lessorequal": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_lessthan": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_lfo": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "fm": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "reset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "sync": {
+     "choices": "Free|Sync",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "uni": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "waveform": {
+     "choices": "Sine|Triangle|Saw|Pulse",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "width": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_max": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_meter": {
+   "count": 64,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_midiin": {
+   "count": 1,
+   "minimised": true,
+   "ports": {
+    "cc_2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "cc_3": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "cc_4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "midi_gate": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "midi_pitch": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "mod_wheel": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pitchbend": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pressure": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_min": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_mixer": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "in-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "lvl-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "lvl-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "lvl-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "lvl-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_mod": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_mult": {
+   "count": 48,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_multirandom": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode": {
+     "choices": "Walk|Smooth|Chaos|S&H",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_neg": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_noise": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_not": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_notequal": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_onepole": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "depth": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_onepolefilter": {
+   "count": 24,
+   "minimised": true,
+   "ports": {
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hp": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "lp": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_or": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_oscillator": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "dist-amount": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "dist-mode": {
+     "choices": "Off|Bend+|Bend-|Asymmetrical|Sync|Formant|Fold|Map|Fractal|Harmonic|Crush|Noise|Jitter|Chorus",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "fm": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "reset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "waveform": {
+     "choices": "Sine|Triangle|Saw|Pulse",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "width": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_out": {
+   "count": 32,
+   "minimised": true,
+   "ports": {
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_pan": {
+   "count": 24,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_peakhold": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "reset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_period": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_phasor": {
+   "count": 24,
+   "minimised": true,
+   "ports": {
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "rate": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_pitch2freq": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_pitchdetect": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "decim": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "gate": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "lock-thresh": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "locked": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "method": {
+     "choices": "Bitstream|YIN",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "preview-samples": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "preview-thresh": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "track-smooth": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "win-search": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_pitchquant": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "key": {
+     "choices": "C|C#|D|D#|E|F|F#|G|G#|A|A#|B",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pitch": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "scale": {
+     "choices": "Chromatic|Major|Minor|Penta Maj|Penta Min|Blues|Dorian|Whole Tone",
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_pitchquantizer": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "correction": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "enable-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-a-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-c": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-c-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-d": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-d-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-e": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-f": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-f-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-g": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "enable-g-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "flex": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "flex-knee": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hold": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "humanize": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "humanize-full": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "humanize-mult": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "humanize-onset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hysteresis": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-a-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-c": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-c-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-d": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-d-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-e": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-f": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-f-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-g": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "include-g-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "input-note": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "locked": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "max-semitones": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "min-improve": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "pitch": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "root": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "slide-sens": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "target-note": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "target-pitch": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "tune-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-a-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-c": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-c-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-d": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-d-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-e": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-f": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-f-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-g": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "tune-g-sharp": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_pitchseq": {
+   "count": 32,
+   "minimised": false,
+   "ports": {
+    "gate": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "gate-time": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "pitch": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-10": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-11": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-12": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-13": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-14": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-15": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-16": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-5": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-6": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-7": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-8": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step-9": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "steps": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_pitchslew": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "capture-full": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "capture-in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "curve-mode": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "deadband": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "humanize-amount": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "retune": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "smooth-humanize": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_plldetect": {
+   "count": 4,
+   "minimised": false,
+   "ports": {
+    "centre": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "locked": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "osc": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "period": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "range": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "speed": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_posdiv": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "mute-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mute-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mute-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mute-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "num": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-1": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-3": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_posfx": {
+   "count": 8,
+   "minimised": false,
+   "ports": {
+    "max-steps": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-1": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-2": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-3": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-4": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-5": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-6": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-7": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mode-8": {
+     "choices": "Thru|Fast|Fast Loop|Fast Clip|Speed Up|Slow Down|Reverse|Ping Pong|Pong Ping|Jitter|Rand Step|Pattern|Rand Reverse|Repeat|Enable|Hold|Mod|Play Odd|Play Even|Probability",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "param-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "param-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "param-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "param-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "param-5": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "param-6": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "param-7": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "param-8": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "sub-steps": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_possplit": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "mode": {
+     "choices": "Fast|Short|Repeat|Split|Fix|Stretch",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mult-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mult-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mult-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mult-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mute-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mute-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mute-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mute-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "num": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "offset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-1": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-3": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_probgate": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "prob": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_psolashifter": {
+   "count": 8,
+   "minimised": false,
+   "ports": {
+    "band-q": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "cents": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "confidence": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "fallback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "formant": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "glide": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-l": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "in-r": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "lock": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "mark-tol": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "noise-grain": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-l": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-r": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "period": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_pulse": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "rate": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "width": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_quant": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "steps": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_randhold": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "trig": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_range": {
+   "count": 24,
+   "minimised": true,
+   "ports": {
+    "high": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "low": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_receivebus": {
+   "count": 64,
+   "minimised": true,
+   "ports": {
+    "bus": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_router": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out-0": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-1": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-2": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-3": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-4": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-5": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-6": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "out-7": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "position": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_sah": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "trig": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_sampledelay": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "samples": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_scale": {
+   "count": 48,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "offset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "scale": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_scanner": {
+   "count": 16,
+   "minimised": false,
+   "ports": {
+    "in-0": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-1": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-2": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-3": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-4": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-5": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-6": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-7": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "position": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_schmitt": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "hi": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "lo": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_sendbus": {
+   "count": 64,
+   "minimised": true,
+   "ports": {
+    "bus": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_sin": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_sinefold": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "amount": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_sineosc": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "feedback": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "fm": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "phase": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "position": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "ratio": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "reset": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_sineshape": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "drive": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_slew": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "fall": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "rise": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_smooth": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_starttrig": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_sub": {
+   "count": 24,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_subdiv": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "silent": {
+     "choices": "Hold|Silent",
+     "role": "in",
+     "type": "audioValue"
+    },
+    "step": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "steps": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "update": {
+     "choices": "Free|Step|Reset",
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_sync": {
+   "count": 1,
+   "minimised": true,
+   "ports": {
+    "bar": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "sync": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "tempo": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "transport": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_tan": {
+   "count": 12,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_tanh": {
+   "count": 24,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_tnh": {
+   "count": 8,
+   "minimised": true,
+   "ports": {
+    "gate": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_trishape": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "duty": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_tunemeters": {
+   "count": 1,
+   "minimised": true,
+   "ports": {
+    "correction": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "note": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_twopolefilter": {
+   "count": 24,
+   "minimised": false,
+   "ports": {
+    "bp": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "freq": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "hp": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "lp": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "notch": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "q": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_uni2bi": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_vca": {
+   "count": 24,
+   "minimised": true,
+   "ports": {
+    "amount": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "smooth": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_wincmp": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "hi": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "lo": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_wrap": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_wrap01": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_xfade": {
+   "count": 20,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "pos": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    }
+   }
+  },
+  "mono_xor": {
+   "count": 16,
+   "minimised": true,
+   "ports": {
+    "in-a": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in-b": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "out": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  },
+  "mono_zerocross": {
+   "count": 4,
+   "minimised": false,
+   "ports": {
+    "average": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "freq": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "hysteresis": {
+     "choices": null,
+     "role": "in",
+     "type": "audioValue"
+    },
+    "in": {
+     "choices": null,
+     "role": "in",
+     "type": "audio"
+    },
+    "locked": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    },
+    "period": {
+     "choices": null,
+     "role": "out",
+     "type": "audio"
+    }
+   }
+  }
+ }
+}

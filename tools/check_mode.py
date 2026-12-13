@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Checks a Mega Tune Mode file against the rules in toybox-building.md.
+
+  python3 check_mode.py <file.mode> [more files]
+
+Prints every problem it finds and exits with 1 if there are any. It checks the
+file's structure and wiring, not how it sounds.
+"""
+import json, os, re, sys
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PORTS = json.load(open(os.path.join(HERE, 'ports.json')))['mega-tune']
+GUI_NODES = ('Editor Container', 'Effect Controls', 'Tweak Controls')
+BASE_TAPS = ['Audio_849298857436', 'Audio_849298857437', 'Audio_849298857439', 'Audio_849298857440',
+             'Audio_849298857441', 'Audio_849298857443', 'Audio_849298857444', 'Audio_849298857447',
+             'Audio_849298857448', 'Audio_849298857464', 'Audio_849298857482']
+SLOT_PARAMS = {f'macro_{k}_{60 + i}' for k in ('knob', 'select', 'button') for i in range(5)} | {
+    'macro_blend', 'macro_formant', 'macro_shift'}
+NOTES = {'PropertyControl', 'Comment', 'Arrow'}
+
+
+def is_net(v):
+    return v.startswith('Audio_') and ':' not in v and ' ' not in v
+
+
+def check(path):
+    errs = []
+    raw = open(path, 'rb').read()
+    try:
+        raw.decode('ascii')
+    except UnicodeDecodeError:
+        errs.append('the file has characters outside plain ASCII')
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        return [f'not valid XML: {e}'], []
+    if root.tag != 'template' or root.get('selective-load') != '1':
+        errs.append('the root element must be <template selective-load="1">')
+    if len(root.findall('PARAM')) != 15:
+        errs.append(f'expected the 15 PARAM lines from the base graph, found {len(root.findall("PARAM"))}')
+    nodes = {g.get('nodeID'): g for g in root.iter('guiNode')}
+    for n in GUI_NODES:
+        if n not in nodes:
+            errs.append(f'missing guiNode "{n}"')
+    if 'Editor Container' not in nodes:
+        return errs, []
+
+    ec = nodes['Editor Container'].find('nodeXML/View')
+    if ec is None or ec.get('id') != 'Editor Container':
+        return errs + ['the Editor Container guiNode must hold <View id="Editor Container" ...>'], []
+
+    drivers, readers, counts, targets, value_reads, warns = {}, {}, {}, {}, set(), []
+    passthrough = set()
+    for e in ec.iter():
+        t = e.tag
+        if e is ec or t in ('View', 'Arrow', 'Comment'):
+            continue
+        if t in ('InputPort', 'OutputPort'):
+            # ports of a nested View pass a net through its edge: they count as both ends
+            if e.get('value'):
+                passthrough.add(e.get('value'))
+            continue
+        if t == 'PropertyControl':
+            tv = e.get('target-value', '')
+            if not re.fullmatch(r'[A-Za-z0-9_]+:target_value_\d{5,}', tv):
+                errs.append(f'PropertyControl "{e.get("id")}" has a bad target-value "{tv}"')
+            elif tv in targets:
+                errs.append(f'target-value {tv} is used by two PropertyControls')
+            targets[tv] = e.get('parameter')
+            continue
+        if t in NOTES:
+            continue
+        if t not in PORTS:
+            errs.append(f'unknown module type <{t}>')
+            continue
+        counts[t] = counts.get(t, 0) + 1
+        table = PORTS[t]['ports']
+        for k, v in e.attrib.items():
+            if k in ('node-data', 'display-colour', 'id', 'meter-type', 'display-mode'):
+                continue
+            p = table.get(k)
+            if p is None:
+                errs.append(f'<{t}> has no port "{k}"')
+                continue
+            if is_net(v):
+                if not re.search(r'\d{5,}$', v):
+                    errs.append(f'net "{v}" must end in at least 5 digits')
+                if p['role'] == 'out':
+                    if v in drivers:
+                        errs.append(f'net {v} is driven twice ({drivers[v]} and {t}.{k})')
+                    drivers[v] = f'{t}.{k}'
+                else:
+                    readers.setdefault(v, []).append(f'{t}.{k}')
+            elif p['role'] == 'out':
+                errs.append(f'{t}.{k} is an output but holds "{v}" (outputs take a new Audio_ net name)')
+            elif ':' in v:
+                value_reads.add(v)
+            elif p['type'] == 'audio':
+                errs.append(f'{t}.{k} only takes an Audio_ net, not "{v}"')
+            elif not re.fullmatch(r'-?\d+(\.\d+)?', v):
+                choices = (p.get('choices') or '').split('|')
+                if v.lower() not in [c.lower() for c in choices]:
+                    errs.append(f'{t}.{k} = "{v}" is not a number, a net, a value name or one of its choices')
+
+    for v in passthrough:
+        readers.setdefault(v, ['a View port']); drivers.setdefault(v, 'a View port')
+    for v, who in readers.items():
+        if v not in drivers:
+            errs.append(f'net {v} is read by {who[0]} but nothing drives it')
+    for v, who in drivers.items():
+        if v not in readers:
+            errs.append(f'net {v} from {who} is read by nothing (leave the attribute out)')
+    for v in value_reads:
+        if v not in targets and not v.startswith(('playhead:', 'system:')):
+            errs.append(f'value name {v} has no PropertyControl')
+    for tv, param in targets.items():
+        if tv not in value_reads:
+            warns.append(f'PropertyControl value {tv} ({param}) is read by nothing')
+    for t, n in counts.items():
+        if n > PORTS[t]['count']:
+            errs.append(f'{n} x {t}, the limit is {PORTS[t]["count"]}')
+    if counts.get('mono_out', 0) == 0:
+        errs.append('no mono_out: the Mode makes no sound')
+    for tap in BASE_TAPS:
+        if tap not in drivers:
+            warns.append(f'base graph net {tap} is missing: fine only if the Mode replaces that part of the base graph on purpose')
+
+    # Panels: every slot bound once, and the patch and panels agree
+    panel_params = []
+    for n in ('Effect Controls', 'Tweak Controls'):
+        if n in nodes:
+            for e in nodes[n].iter():
+                if e.tag in ('Slider', 'PropertyControl') and e.get('parameter'):
+                    panel_params.append(e.get('parameter'))
+    patch_params = {p for p in targets.values() if p in SLOT_PARAMS}
+    for p in patch_params - set(panel_params):
+        errs.append(f'{p} is used in the patch but has no control on the panels')
+    for p in set(panel_params) - patch_params:
+        errs.append(f'the panels show {p} but the patch never reads it')
+    if len(panel_params) != 5:
+        warns.append(f'expected 5 controls on the panels (Effect 1-2, Tweak 1-3), found {len(panel_params)}')
+    return errs, warns
+
+
+def main():
+    bad = 0
+    for path in sys.argv[1:]:
+        errs, warns = check(path)
+        print(f'{path}: ' + ('OK' if not errs else f'{len(errs)} problem(s)') + (f', {len(warns)} note(s)' if warns else ''))
+        for e in errs:
+            print('  - ' + e)
+        for w in warns:
+            print('  note: ' + w)
+        bad += bool(errs)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()
