@@ -142,14 +142,19 @@ A front panel control and a control inside the patch can share one parameter: bo
 1. Decide the controls, each with a name and range. Fewer, well-chosen controls usually make a better instrument than a copy of every knob a classic had, but there is no hard limit (32 knob macros per plugin).
 2. Build the sound as a patch, following `toybox-building.md` (Thump One: section C, Buzz Zone: section D, Mega Tune: section B). Bind each patch control the front panel will show to a macro (section 6).
 3. Design the front panel: group the controls the way the player thinks about them (sources, filter, envelope, output), headed sections, consistent knob sizes per rank (big for the main controls, smaller for the rest).
-4. Put it together in the template: the front panel in place of the marker, the patch in its guiNode, the `PARAM` values for the sound. Add a `PARAM` line for every macro you use, with its starting value (the factory demo presets do), so the sound loads the same every time.
-5. Check it (section 10 and `tools/check_gui.py`).
+4. **Choose the knobs.** Knobs carry most of a GUI's character, so pick them for the look, not by default:
+   - a built-in filmstrip (section 9, `examples/gui/filmstrips.png`) if one suits the design;
+   - otherwise, if you can run code, a ready-made filmstrip from `examples/knobs/` (vintage black, brass and ivory, cream chicken-head, chrome skirt, soft-touch; see its README for sizes and the backgrounds each suits), downloaded and embedded in the preset (section 9a);
+   - or, if you can run Blender's Python module, a knob rendered for this design (`tools/blender_knob.py`).
+   Tell the user which you used. Without a way to run code, use a built-in filmstrip or a drawn knob (shapes under a `Blank_IconKnobV3` arc).
+5. Put it together in the template: the front panel in place of the marker, the patch in its guiNode, the `PARAM` values for the sound. Add a `PARAM` line for every macro you use, with its starting value (the factory demo presets do), so the sound loads the same every time.
+6. Check it (section 10 and `tools/check_gui.py`).
 
 For Buzz Zone, a sound built entirely from the patch sets `<PARAM id="disable_engine" value="1.0"/>` (see `toybox-building.md` D.2).
 
 ## 8. Reskinning
 
-Copy the Body from `examples/gui/<Plugin> Root.xml` into the template and restyle it: change colours, gradients, fonts and spacing, move groups around, swap knob filmstrips. Keep every control's `parameter`, every logic item and every value they use, so everything keeps working. Restyling the Top Bar is optional (section 3).
+Copy the Body from `examples/gui/<Plugin> Root.xml` into the template and restyle it: change colours, gradients, fonts and spacing, move groups around. Choose knobs that suit the new look, the same way as step 4 of section 7: a built-in filmstrip, one from `examples/knobs/`, or one rendered for the design. Keep every control's `parameter`, every logic item and every value they use, so everything keeps working. Restyling the Top Bar is optional (section 3).
 
 ## 9. Images, filmstrips, SVGs and fonts in each plugin
 
@@ -254,7 +259,8 @@ They live in a `userResources` block inside `<Parameters>`, after `</guiNodes>`:
 - **A missing name fails quietly:** a Slider with an unknown filmstrip falls back to a plain drawn knob. `tools/check_gui.py` reports names that are neither built in nor embedded.
 - **Filmstrips:** all frames in one PNG, stacked top to bottom (or side by side), the first frame at the minimum value; `num-filmstrip-images` is the frame count. Render at twice the size the knob is shown at the design size (a knob shown 80 px wide wants 160 px frames) so it stays sharp on high-resolution screens. A rotary sweep of 300 degrees, from 7 o'clock to 5 o'clock, matches the built-in knobs.
 - **Keep files small:** every preset carries its own copy. Reduce PNGs to 256 colours where it doesn't show (a 128-frame 160 px knob is about 350 KB that way, against 4 MB straight from the renderer), and reuse one filmstrip for every knob of a kind (one size for the main knob and one for the rest is plenty).
-- **Clean alpha:** a rendered shadow often leaves a faint transparency over the whole frame, invisible on a dark panel but a visible square on a light one. `tools/finish_strip.py <frames folder> <out.png>` fades the edges out, clears faint alpha, stacks the frames and reduces the colours in one step.
+- **Clean alpha:** render knobs without a baked shadow (`NO_SHADOW=1` for `tools/blender_knob.py`) and let the GUI draw the shadow. A baked shadow suits only the panel colour it was made for, leaves a faint square over the frame on light panels, and breaks into blotches when reduced to 256 colours. `tools/finish_strip.py <frames folder> <out.png>` stacks the frames, clears stray faint alpha and reduces the colours in one step.
+- **Ready-made knobs:** `examples/knobs/` holds finished 128-frame knob filmstrips (its README lists each one's look, frame size and the backgrounds it suits). Download the PNG (`https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/examples/knobs/<file>.png`), embed it with `tools/embed_resource.py` and set `filmstrip="<file>.png" num-filmstrip-images="128"`. A filmstrip shows at any size; it is sharpest shown at half its frame size or smaller. The library knobs have no baked shadow, so they suit any panel colour: give the `Slider` its own shadow (`shadow-enable="1"`, `shadow-colour`, `glow-radius`, with `padding` so the shadow has room, section 4 rule 8).
 - **Making them:** if you can run code, draw images with an image library (Pillow, cairo), or render 3D knobs with Blender's Python module: `tools/blender_knob.py` renders a knob filmstrip with fixed lighting and a transparent background (`pip install bpy`, Python 3.13; about 4 minutes for 128 frames on a laptop CPU), and its materials and shapes are easy to change; finish the frames with `tools/finish_strip.py`. Original designs only: no copies of another product's knobs, logos or panel art.
 
 ## 10. Checklist

@@ -6,7 +6,9 @@ fixed while the knob turns, so shadows and highlights are right in every frame.
 
 Setup:  python3.13 -m pip install bpy pillow      (Blender as a module; no GPU needed)
 Usage:  python3.13 blender_knob.py [frames] [size_px] [samples] [out_dir]
-        e.g. python3.13 blender_knob.py 128 160 32 out
+        e.g. NO_SHADOW=1 python3.13 blender_knob.py 128 160 32 out
+NO_SHADOW=1 leaves the shadow out (recommended): a baked shadow only looks right on the panel
+colour it was made for and makes the file several times larger.
 Writes out_dir/frames/fNNN.png and the vertical strip out_dir/knob_<frames>x<size>.png.
 Sweep: 300 degrees, frame 0 at 7 o'clock, last frame at 5 o'clock (clockwise).
 Then finish the frames with finish_strip.py (clean alpha, 256 colours) and embed the strip
@@ -107,8 +109,11 @@ for o in (skirt, ring, cap, pointer):
     o.parent = knob
 
 # --- shadow catcher ---------------------------------------------------------
-bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
-bpy.context.object.is_shadow_catcher = True
+# NO_SHADOW=1 renders a clean cut-out (no baked shadow), which suits any panel colour and
+# compresses far smaller; the GUI adds its own shadow with the Slider's shadow / glow settings.
+if os.environ.get("NO_SHADOW") != "1":
+    bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
+    bpy.context.object.is_shadow_catcher = True
 
 # --- fixed lighting ---------------------------------------------------------
 def area(name, loc, energy, size, rot):

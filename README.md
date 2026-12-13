@@ -55,6 +55,7 @@ Each plugin's manual explains its Editor in detail.
 | `toybox-gui-library.md` | Every GUI item type and property |
 | `toybox-parameters.md` | The parameters each plugin's GUI shows |
 | `templates/gui/` | The starting GUI preset for each plugin |
+| `examples/knobs/` | Ready-made knob filmstrips to embed in a custom GUI, with a contact sheet |
 | `examples/gui/` | Each plugin's own GUI (its Root view), to learn the style from or reskin |
 | `examples/strip-presets/` | Factory Utility Strip presets (several panels saved together) |
 | `templates/` | The starting preset for each plugin, which an AI builds Thump One and Buzz Zone presets from |
