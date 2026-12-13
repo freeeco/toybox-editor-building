@@ -1,16 +1,16 @@
 <_multiCopy>
   <PropertyControl node-data="x=36,y=420,minimise=1" id="Echo Mix" display-colour="Sky"
                    visible="0" parameter="macro_knob_1" control-type="slider"
-                   default="0.35" property-variable="0.35" target-value="Echo_Mix:target_value_850439552292"
+                   default="0.35" property-variable="0.35" target-value="Echo_Mix:target_value_850439564809"
                    pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
   <PropertyControl node-data="x=36,y=520,minimise=1" id="Echo Time" display-colour="Sky"
                    visible="0" parameter="macro_knob_2" control-type="slider"
-                   default="0.3" property-variable="0.3" target-value="Echo_Time:target_value_850439552293"
+                   default="0.3" property-variable="0.3" target-value="Echo_Time:target_value_850439564810"
                    pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
   <Comment node-data="x=116,y=56,w=560" text="Buzz Zone through an echo: the engine plays from MIDI as normal and its mix goes through the Echo to the Output" display-colour="Cyan"/>
-  <fx_synth node-data="x=116,y=132" out-l="Audio_SynthL_850439552288" out-r="Audio_SynthR_850439552289" display-colour="Sky"/>
-  <fx_range node-data="x=116,y=420,minimise=1" in="Echo_Time:target_value_850439552293" low="0.05" high="0.8" out="Audio_Seconds_850439552294" display-colour="Sky"/>
-  <fx_echo node-data="x=380,y=132" in-l="Audio_SynthL_850439552288" in-r="Audio_SynthR_850439552289" delay-mix="Echo_Mix:target_value_850439552292" delay-time="Audio_Seconds_850439552294" out-l="Audio_EchoL_850439552290" out-r="Audio_EchoR_850439552291" display-colour="Sky"/>
-  <fx_out node-data="x=620,y=132,minimise=1" in-l="Audio_EchoL_850439552290" in-r="Audio_EchoR_850439552291" display-colour="Sky"/>
+  <fx_synth node-data="x=116,y=132" out-l="Audio_SynthL_850439564805" out-r="Audio_SynthR_850439564806" display-colour="Sky"/>
+  <fx_range node-data="x=116,y=420,minimise=1" in="Echo_Time:target_value_850439564810" low="0.05" high="0.8" out="Audio_Seconds_850439564811" display-colour="Sky"/>
+  <fx_echo node-data="x=380,y=132" in-l="Audio_SynthL_850439564805" in-r="Audio_SynthR_850439564806" delay-mix="Echo_Mix:target_value_850439564809" delay-time="Audio_Seconds_850439564811" out-l="Audio_EchoL_850439564807" out-r="Audio_EchoR_850439564808" display-colour="Sky"/>
+  <fx_out node-data="x=620,y=132,minimise=1" in-l="Audio_EchoL_850439564807" in-r="Audio_EchoR_850439564808" display-colour="Sky"/>
   <Comment node-data="x=116,y=640,w=560" text="The engine Pitch and Gate are left unwired, so Buzz Zone keeps playing its own voices from MIDI" display-colour="Mint"/>
 </_multiCopy>
