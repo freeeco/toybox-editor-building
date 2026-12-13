@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500684" id="Undo" consume-mode-value="1" trigger-colour="FF3D3D3D"
+             trigger-trigger="Undo" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="UNDO" tooltip="Pressing this key will undo the last action"/>

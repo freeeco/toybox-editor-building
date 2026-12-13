@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500657" id="Next Preset" consume-mode-value="1" trigger-colour="FF2E5F5C"
+             trigger-trigger="Next Preset" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="NEXT PRESET" tooltip="Pressing this key will load the next preset"/>

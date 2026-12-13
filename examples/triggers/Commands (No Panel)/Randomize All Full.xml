@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500669" id="Randomize All Full" consume-mode-value="1" trigger-colour="FF1F2D6B"
+             trigger-trigger="Randomize All Full" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="1" quantise-value="sequence:trigger_quantize"
+             trigger-label="RAND ALL" tooltip="Pressing this key will fully randomise the entire plugin: preset, envelopes and samples (100% depth)"/>

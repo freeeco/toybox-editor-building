@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger id="Bypass Layer" select-low-note-value="38" select-high-note-value="38"
+             select-enabled-value="panel:enable" consume-mode-value="1" trigger-colour="FF4F1E49"
+             select-type-value="0" select-parameter="layer_bypass" select-start-value="1"
+             select-max-value="0" trigger-label="BYPASS LAYER" tooltip="Pressing this key toggles the layer bypass button on and off"
+             select-toggle-mode="1" miditrigger-uid="MidiTrigger_840319500710"/>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500664" id="Previous Preset" consume-mode-value="1" trigger-colour="FF1F4F4D"
+             trigger-trigger="Previous Preset" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="PREV PRESET" tooltip="Pressing this key will load the previous preset"/>

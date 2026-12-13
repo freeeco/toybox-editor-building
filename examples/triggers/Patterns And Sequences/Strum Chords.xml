@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319500627" id="Strum Chords" trigger-colour="ff824459" trigger-label="STRUM"
+               tooltip="This range of keys plays strummed chords" select-low-note-value="36"
+               select-high-note-value="59" consume-mode-value="0" select-enabled-value="panel:enable"/>
+  <View tooltip="Strum Chords: Builds a chord on each played note and strums it with adjustable style and timing" padding="6" display="contents" max-width="480" min-width="480"
+        id="Strum Chords" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Mapper mapper-uid="Mapper_836589689984" id="Strum Mapper" input-low-note="36"
+            input-high-note="59" delay-input-for-settle="0" delay="panel:Length_val-836589689985"
+            sync-to-host="1" consume-mode="1" position="0" process-band="after_triggers"
+            chord="0,4,7|0,3,7|0,4,7,11|0,3,7,10|0,4,7,10|0,4,7,9|0,3,7,9|0,2,7|0,5,7|0,4,7,14|0,4,7,11,14|0,3,7,10,14|0,3,6|0,4,8|0,7|0,12|0,7,12,16,19,24|0,7,12,15,19,24|0,7,10,16,19,24|0,7,10,15,19,24|0,7,9,16,19,24|0,7,12,19,24,31|0,7,12,14,19,24|0,7,12,17,19,24|0,7,9,16,19,21,26,28|0,7,10,15,19,22,26,27|0,7,10,16,19,22,26,28|0,7,11,16,19,23,26,28|0,7,10,15,17,22,26,29|0,7,12,16,19,26,28,31|0,7,11,14,18,23,26,30|0,7,9,15,19,21,26,27"
+            select-chord="panel:SelChord_val-836589689986" chord-mode="panel:Style_val-836589689987"
+            direction="panel:Direction_val-836589689988" key="panel:Key_val-836589689989"
+            scale="panel:Scale_val-836589689990" snap-to-scale="1" enabled="panel:enable"
+            inversion="panel:Inv_val-838492180490" chord-loop="panel:Loop_val-838492180491"
+            swing="panel:Swing_val-838492180492"/>
+    <PropertyChooser visible="0" include-in-panel-menu="1" id="Speed Mode" target-mode="menu"
+                     definitions="Straight [1/64 [0.015625] | 1/32 [0.03125] | 1/16 [0.0625] | 1/8 [0.125] | 1/4 [0.25] | 1/2 [0.5]] | Straight &amp; Triplet [1/64 [0.015625] | 1/32T [0.02083333] | 1/32 [0.03125] | 1/16T [0.04166667] | 1/16 [0.0625] | 1/8T [0.08333333] | 1/8 [0.125] | 1/4T [0.16666667] | 1/4 [0.25] | 1/2T [0.33333333] | 1/2 [0.5]] | Straight, Triplet &amp; Dotted [1/64 [0.015625] | 1/32T [0.02083333] | 1/32 [0.03125] | 1/16T [0.04166667] | 1/32. [0.046875] | 1/16 [0.0625] | 1/8T [0.08333333] | 1/16. [0.09375] | 1/8 [0.125] | 1/4T [0.16666667] | 1/8. [0.1875] | 1/4 [0.25] | 1/2T [0.33333333] | 1/4. [0.375] | 1/2 [0.5]]"
+                     destination-uid="PropertyControl-839975047631" destination-property="definitions"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ff866190,64% ff8c6596,100% ff8c6596)"
+               corner-radius="6" id="Background"/>
+    <View flex-direction="column" id="Panel">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="0.31">
+        <Text id="Label" text="STRUM CHORDS" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View id="3 Columns">
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="CHORD" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Chord: The chord shape built on each played note"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Chord--Chord" definitions="Major [0] | Minor [1] | Maj7 [2] | Min7 [3] | Dom7 [4] | Maj6 [5] | Min6 [6] | Sus2 [7] | Sus4 [8] | Add9 [9] | Maj9 [10] | Min9 [11] | Dim [12] | Aug [13] | 5th [14] | Octave [15] | Guitar - Major--G Maj [16] | Guitar - Minor--G Min [17] | Guitar - 7--G 7 [18] | Guitar - Min7--G m7 [19] | Guitar - 6--G 6 [20] | Guitar - Power--G 5 [21] | Guitar - Sus2--G sus2 [22] | Guitar - Sus4--G sus4 [23] | Wide - Maj 6/9--W 6/9 [24] | Wide - Min 9--W m9 [25] | Wide - Dom 9--W 9 [26] | Wide - Maj 9--W M9 [27] | Wide - Min 11--W m11 [28] | Wide - Add9--W add9 [29] | Wide - Maj7 #11--W M7#11 [30] | Wide - Min 6/9--W m6/9 [31]"
+                             property-variable="0" parameter="macro_select_1" target-value="panel:SelChord_val-836589689986"
+                             tooltip="Chord: The chord shape built on each played note" presets="Soft Major[0],Bright Up[0],Minor Fall[1],Maj7 Wash[2],Min7 Slow[3],Power Hit[14],Dom7 Strum[4],Sus2 Shimmer[7],Add9 Open[9],Harp Up[10],Accent Down[0],Accent Up[0],Octave Strum[0],Arp Major[0],Min Penta Arp[1],Scatter[9]"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="STYLE" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Style: How the chord is played - Straight (block of notes), Strum, Accent variants, Octave strums, Arp, Octave Arps"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="2" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Style--Style" definitions="Straight [1] | Strum [2] | Accent First--Acc 1st [3] | Accent Last--Acc Lst [4] | Strum Octave--Str Oct [5] | Strum 2 Octaves--Str 2Oc [6] | Strum 3 Octaves--Str 3Oc [7] | Arp [8] | Arp Octave--Arp Oct [9] | Arp 2 Octaves--Arp 2Oc [10] | Arp 3 Octaves--Arp 3Oc [11]"
+                             property-variable="2" parameter="macro_select_2" target-value="panel:Style_val-836589689987"
+                             tooltip="Style: How the chord is played - Strum, accent variants, octave strums, Straight (block) or Arp"
+                             presets="2,2,2,2,2,1,2,2,2,2,4,5,6,3,3,2"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="LENGTH" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Length: Strum length as a synced note division (Arp = per-note step)"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0.0625" lookAndFeel="PopupMenuLookAndFeel"
+                             propertycontrol-uid="PropertyControl-839975047631" id="Length--Length" definitions="1/64 [0.015625] | 1/32T [0.02083333] | 1/32 [0.03125] | 1/16T [0.04166667] | 1/16 [0.0625] | 1/8T [0.08333333] | 1/8 [0.125] | 1/4T [0.16666667] | 1/4 [0.25] | 1/2T [0.33333333] | 1/2 [0.5]"
+                             property-variable="0.0625" parameter="macro_select_3" target-value="panel:Length_val-836589689985"
+                             tooltip="Length: Strum length as a synced note division (Arp = per-note step)"
+                             presets="0.0625,0.0625,0.0625,0.125,0.25,0.015625,0.0625,0.125,0.125,0.25,0.125,0.125,0.125,0.125,0.0625,0.125"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="DIRECTION" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Direction: Strum direction and timing through the chord"/>
+            <View pos-x="62%" pos-y="33.3333%" pos-width="27" pos-height="16.5"
+                  dont-snap-to-pixels="1" display="tabbed" tab-height="0" id="Icons"
+                  tab-selected="panel:shape_icons-836589689991">
+              <View display="contents" id="Up">
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                      pos-y="0%" pos-width="100%" pos-height="100%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="70.38%"
+                      pos-y="0%" pos-width="29.62%" pos-height="18.75%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="79.2%"
+                      pos-y="0%" pos-width="20.8%" pos-height="45.38%" dont-snap-to-pixels="1"/>
+              </View>
+              <View display="contents" id="Down">
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="0%"
+                      pos-y="0%" pos-width="100%" pos-height="100%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="79.2%"
+                      pos-y="54.62%" pos-width="20.8%" pos-height="45.38%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="70.38%"
+                      pos-y="81.25%" pos-width="29.62%" pos-height="18.75%" dont-snap-to-pixels="1"/>
+              </View>
+              <View display="contents" id="Up Down">
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                      pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="44.44%"
+                      pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="84.81%"
+                      pos-y="50.77%" pos-width="15.19%" pos-height="49.23%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="71.21%"
+                      pos-y="71.96%" pos-width="28.79%" pos-height="28.04%" dont-snap-to-pixels="1"/>
+              </View>
+              <View display="contents" id="Down Up">
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="0%"
+                      pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="44.44%"
+                      pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="71.21%"
+                      pos-y="0%" pos-width="28.79%" pos-height="28.04%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="84.81%"
+                      pos-y="0%" pos-width="15.19%" pos-height="49.23%" dont-snap-to-pixels="1"/>
+              </View>
+              <View display="contents" id="Up Faster">
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                      pos-y="0%" pos-width="100%" pos-height="100%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="79.2%"
+                      pos-y="0%" pos-width="20.8%" pos-height="45.38%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="70.38%"
+                      pos-y="0%" pos-width="29.62%" pos-height="18.75%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="65.52%"
+                      pos-y="12.5%" pos-width="20.8%" pos-height="45.38%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="56.7%"
+                      pos-y="11.65%" pos-width="29.62%" pos-height="19.6%" dont-snap-to-pixels="1"/>
+              </View>
+              <View display="contents" id="Up Slower">
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                      pos-y="0%" pos-width="100%" pos-height="100%" dash-length="2.5"
+                      gap-length="2" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="79.2%"
+                      pos-y="0%" pos-width="20.8%" pos-height="45.38%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="70.38%"
+                      pos-y="0%" pos-width="29.62%" pos-height="18.75%" dont-snap-to-pixels="1"/>
+              </View>
+              <View display="contents" id="Random">
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="0%"
+                      pos-y="15.62%" pos-width="100%" pos-height="68.75%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="78.57%"
+                      pos-y="45.98%" pos-width="21.43%" pos-height="38.39%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="73.65%"
+                      pos-y="65.62%" pos-width="26.35%" pos-height="24.01%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                      pos-y="15.62%" pos-width="100%" pos-height="68.75%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-down" round-ends="1" pos-x="73.65%"
+                      pos-y="10.36%" pos-width="26.35%" pos-height="24.01%" dont-snap-to-pixels="1"/>
+                <Line line-width="3" direction="angled-up" round-ends="1" pos-x="78.57%"
+                      pos-y="15.62%" pos-width="21.43%" pos-height="38.39%" dont-snap-to-pixels="1"/>
+              </View>
+            </View>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Direction--Direction" definitions="Up [0] | Down [1] | Up Down--Up Dn [2] | Down Up--Dn Up [3] | Up Faster--Faster [4] | Up Slower--Slower [5] | Random [7]"
+                             property-variable="0" parameter="macro_select_4" target-value="panel:Direction_val-836589689988"
+                             tooltip="Direction: Strum direction and timing through the chord"
+                             presets="0,1,0,0,0,0,0,2,0,1,0,1,0,0,0,7" combo-text="00000000"
+                             control-value="panel:shape_icons-836589689991"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="KEY" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Key: Root of the scale used for snapping (only when Scale is not None)"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                             control-type="carousel" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Key--Key" definitions="C [0] | C# [1] | D [2] | D# [3] | E [4] | F [5] | F# [6] | G [7] | G# [8] | A [9] | A# [10] | B [11]"
+                             property-variable="0" target-value="panel:Key_val-836589689989"
+                             tooltip="Key: Root of the scale used for snapping (only when Scale is not None)"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="SCALE" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Scale: Snaps chord tones into this key/scale. None = play chords as-is (chromatic)"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Scale--Scale" definitions="None [0] | Major [1] | Minor [2] | Maj Penta--Maj Pent [3] | Min Penta--Min Pent [4] | Harmonic Minor--Harm Min [5] | Phrygian--Phryg [6] | Freygish--Freyg [7]"
+                             property-variable="0" parameter="macro_select_5" target-value="panel:Scale_val-836589689990"
+                             tooltip="Scale: Snaps chord tones into this key/scale. None = play chords as-is (chromatic)"
+                             presets="0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,0"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="INVERSION" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Inversion: Revoice the chord up an octave or spread it open"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Inversion--Inversion" definitions="Normal [0] | 1st Up [1] | 2nd Up [2] | Both Up [3] | Spread [9] | Random [10]"
+                             property-variable="0" parameter="macro_select_6" target-value="panel:Inv_val-838492180490"
+                             tooltip="Inversion: Revoice the chord up an octave or spread it open"
+                             presets="0,0,0,9,0,0,0,0,9,9,0,0,0,0,0,10"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Toggle Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="LOOP" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Loop: Repeat the pattern in time while the key is held"/>
+            <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                             control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Loop--Loop" property-variable="0" normal-image="Tickbox_Normal_svg"
+                             down-image="Tickbox_Down_svg" target-value="panel:Loop_val-838492180491"
+                             tooltip="Loop: Repeat the pattern in time while the key is held"
+                             parameter="macro_button_1" presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="SWING" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Swing: Delays every other step for a shuffle feel (Arp and Loop modes)"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Swing--Swing" property-variable="0" target-value="panel:Swing_val-838492180492"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             parameter="macro_knob_1" presets="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+                             tooltip="Swing: Delays every other step for a shuffle feel (Arp and Loop modes)"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.12"/>
+      </View>
+      <OutputPort name="Chord" value="panel:SelChord_val-836589689986"/>
+      <OutputPort name="Style" value="panel:Style_val-836589689987"/>
+      <OutputPort name="Length" value="panel:Length_val-836589689985"/>
+      <OutputPort name="Direction" value="panel:Direction_val-836589689988"/>
+      <OutputPort name="Key" value="panel:Key_val-836589689989"/>
+      <OutputPort name="Scale" value="panel:Scale_val-836589689990"/>
+      <OutputPort name="Inversion" value="panel:Inv_val-838492180490"/>
+      <OutputPort name="Loop" value="panel:Loop_val-838492180491"/>
+      <OutputPort name="Swing" value="panel:Swing_val-838492180492"/>
+    </View>
+  </View>
+</_multiCopy>

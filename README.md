@@ -42,6 +42,8 @@ Each plugin's manual explains its Editor in detail.
 | `examples/thump-one/`, `examples/buzz-zone/` | Example presets for Thump One (its factory Editor Demos) and Buzz Zone |
 | `toybox-panels.md` | The Utility Strip panel reference: panel file rules, engines, Calculator expressions, controls, layout and loading |
 | `examples/panels/` | The factory Utility Strip panels, in their menu folders |
+| `examples/triggers/` | The factory keyboard trigger files (Thump One, Buzz Zone and FM Zone) |
 | `examples/strip-presets/` | Factory Utility Strip presets (several panels saved together) |
 | `templates/` | The starting preset for each plugin, which an AI builds Thump One and Buzz Zone presets from |
 | `tools/check_mode.py` | Checks a Mode or preset for wiring and format mistakes (Python 3) |
+| `tools/check_panel.py` | Checks a Utility Strip panel or trigger file (Python 3) |

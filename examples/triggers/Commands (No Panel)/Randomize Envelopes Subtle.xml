@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500673" id="Randomize Envelopes Subtle" consume-mode-value="1" trigger-colour="FF3D5270"
+             trigger-trigger="Randomize Envelopes Subtle" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="RAND ENV 3%" tooltip="Pressing this key will gently mutate all envelope shapes (3% depth)"/>

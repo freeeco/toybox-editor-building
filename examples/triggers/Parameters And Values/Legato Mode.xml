@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500708" id="Legato Mode" select-low-note-value="36"
+             select-high-note-value="38" select-enabled-value="panel:enable" consume-mode-value="1"
+             trigger-colour="FF7A2E66" select-type-value="0" select-parameter="legato" trigger-label="LEGATO MODE"
+             tooltip="The 3 keys in this trigger range select the legato mode: OFF, ON, SLIDE"/>

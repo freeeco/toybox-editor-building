@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500672" id="Randomize Envelopes Full" consume-mode-value="1" trigger-colour="FF1A3D6B"
+             trigger-trigger="Randomize Envelopes Full" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="RAND ENV" tooltip="Pressing this key will fully randomise all envelope shapes (100% depth)"/>

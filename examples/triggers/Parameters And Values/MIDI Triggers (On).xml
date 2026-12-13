@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500711" id="Triggers On" select-low-note-value="36"
+             select-high-note-value="36" select-enabled-value="1" consume-mode-value="1"
+             trigger-colour="FF1E4F3C" select-type-value="0" select-parameter="midi_playback"
+             select-start-value="0" select-max-value="1" trigger-label="TRIGGERS ON"
+             tooltip="Pressing this key temporarily turns on MIDI triggers"/>

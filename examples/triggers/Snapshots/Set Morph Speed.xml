@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319500699" id="Set Morph Speed" select-low-note-value="36" select-high-note-value="44"
+               consume-mode-value="1" tooltip="Tap a key in this range to set the snapshot morph speed"
+               trigger-label="MORPH" trigger-colour="ff8d7231" select-type-value="2"
+               select-value-id="panel:Morph_index-836269176755" select-enabled-value="panel:enable"/>
+  <View tooltip="Set Morph Speed: Sets how quickly snapshots morph from one to the next" padding="6" display="contents" max-width="200" min-width="200"
+        id="Set Morph Speed">
+    <Calculator id="Morph Speed Map" calculator-uid="Calculator_836269176756"
+                expression="select(a,0,100,200,400,800,1600,3200,6400,12000)"
+                input-a-value="panel:Morph_index-836269176755" output-value-1="system:snapshot_morph_time_ms"/>
+    <Calculator id="Morph Speed Dial Map" calculator-uid="Calculator_836269176758"
+                expression="round(mix(greater_than(a,0.5),(a*a)*4000,1000+(a*2-1)*9000))"
+                input-a-value="panel:Speed_val-836269176757" output-value-1="system:snapshot_morph_time_ms"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffd9bd7d,64% ffe2c582,100% ffe2c582)"
+               corner-radius="6" id="Background" tooltip="Note To Morph Time: play a key from C1 to G#1 to set the snapshot morph speed, from instant up to 12 seconds. Pair with snapshot trigger notes for a different glide time on every transition."/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="MORPH SPEED" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Speed: snapshot morph speed - the first half of the knob covers 0 to 1 second, the second half 1 to 10 seconds. 0 = instant recall."/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="15.4839%" pos-height="72.2222%"
+                         control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Speed--Speed" property-variable="0" target-value="panel:Speed_val-836269176757"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         tooltip="Speed: snapshot morph speed - the first half of the knob covers 0 to 1 second, the second half 1 to 10 seconds. 0 = instant recall."/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Blank"
+            border-color="" background-color="00000000"/>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Speed" value="panel:Speed_val-836269176757"/>
+    </View>
+  </View>
+</_multiCopy>

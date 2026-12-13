@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500695" id="Next Empty Snapshot" consume-mode-value="1" trigger-colour="FF4A2566"
+             trigger-trigger="Next Empty Snapshot" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="NEXT EMPTY" tooltip="Pressing this key will select the next empty snapshot slot"/>

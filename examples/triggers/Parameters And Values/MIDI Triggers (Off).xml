@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500710" id="Triggers Off" select-low-note-value="36"
+             select-high-note-value="36" select-enabled-value="1" consume-mode-value="1"
+             trigger-colour="FF2E5F5C" select-type-value="0" select-parameter="midi_playback"
+             select-start-value="1" select-max-value="0" trigger-label="TRIGGERS OFF"
+             tooltip="Pressing this key temporarily turns off MIDI triggers"/>

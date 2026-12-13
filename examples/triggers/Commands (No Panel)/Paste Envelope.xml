@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500661" id="Paste Envelope" consume-mode-value="1" trigger-colour="FF5C3D2E"
+             trigger-trigger="Paste Envelope" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="PASTE ENV" tooltip="Pressing this key will paste a previously copied envelope into the current envelope"/>

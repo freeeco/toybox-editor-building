@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319500616" id="Euclidean Sequence" trigger-colour="ff7f413f" trigger-label="EUCLID SEQ"
+               tooltip="This range of keys plays euclidean patterns" select-low-note-value="60"
+               select-high-note-value="83" consume-mode-value="0" select-enabled-value="panel:enable"/>
+  <View tooltip="Euclidean Sequence: Spreads a set number of pulses evenly across the steps for Euclidean rhythms" padding="6" display="contents" max-width="340" min-width="340"
+        id="Euclidean Sequence" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <LFO id="Euclidean Repeat LFO" lfo-uid="LFO_837446840316" position="0"
+         process-band="after_triggers" sync-to-host="1" trigger-mode="4"
+         note-mode="7" consume-mode="1" input-low-note="60" input-high-note="83"
+         enabled="panel:enable" frequency="panel:Freq_out-837446840317"
+         note-count="panel:Steps_val-837446840318" min-value="panel:Pulses_val-837446840319"
+         phase-offset="panel:Rotate_val-837446840320" note-number-min="panel:Note_val-837446840321"
+         note-number-max="panel:Note_val-837446840321" use-input-note-number="panel:Fixed_out-837446840322"/>
+    <Calculator id="Freq Map" calculator-uid="Calculator_837446840323" expression="a/b"
+                input-a-value="panel:Speed_rate-837446840324" input-b-value="panel:Steps_val-837446840318"
+                output-value-1="panel:Freq_out-837446840317"/>
+    <Calculator id="Fixed Note" calculator-uid="Calculator_837446840325" expression="1-a"
+                input-a-value="panel:Fixed_in-837446840326" output-value-1="panel:Fixed_out-837446840322"/>
+    <Calculator id="Pulse Map" calculator-uid="Calculator_837446840327" expression="a+1"
+                input-a-value="panel:Pulse_index-837446840328" output-value-1="panel:Pulses_val-837446840319"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffc38584,64% ffcb8b89,100% ffcb8b89)"
+               corner-radius="6" id="Background"/>
+    <View flex-direction="column" id="Panel">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="0.31">
+        <Text id="Label" text="EUCLIDEAN SEQUENCE" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View id="2 Columns">
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.02"/>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Speed: The step grid rate, synced to host tempo"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="16" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Speed (Synced)--Spd Sync" definitions="1/8 [8] | 1/8T [12] | 1/16 [16] | 1/16T [24] | 1/32 [32] | 1/32T [48] | 1/64 [64]"
+                             property-variable="16" target-value="panel:Speed_rate-837446840324"
+                             tooltip="Speed: The step grid rate, synced to host tempo" parameter="macro_select_1"
+                             presets="Tresillo[16],Cinquillo[16],Four Floor[16],Bossa[16],Samba[16],Son Clave[16],Cumbia[8],Aksak[16],Bell Pattern[12],Venda[12],Dense 16[16],Sparse Pulse[8],Melodic Tresillo[16],Melodic Bossa[16],Rotated Bossa[16],Fast Samba[32]"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="STEPS" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Steps: Number of steps in the euclidean cycle"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                             control-type="carousel" default="16" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Steps--Steps" definitions="4 [4] | 5 [5] | 6 [6] | 7 [7] | 8 [8] | 9 [9] | 10 [10] | 11 [11] | 12 [12] | 13 [13] | 14 [14] | 15 [15] | 16 [16]"
+                             property-variable="16" target-value="panel:Steps_val-837446840318"
+                             tooltip="Steps: Number of steps in the euclidean cycle" parameter="macro_select_2"
+                             presets="8,8,16,16,16,16,4,9,12,12,16,8,8,16,16,16"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="PULSES" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Pulses: Number of onsets spread across the steps (clamped to steps)"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                             control-type="carousel" default="5" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Pulses--Pulses" definitions="1 [0] | 2 [1] | 3 [2] | 4 [3] | 5 [4] | 6 [5] | 7 [6] | 8 [7] | 9 [8] | 10 [9] | 11 [10] | 12 [11]"
+                             property-variable="3" target-value="panel:Pulse_index-837446840328"
+                             tooltip="Pulses: Number of onsets spread across the steps (clamped to steps)"
+                             parameter="macro_select_3" presets="2,4,3,4,6,4,2,3,6,4,8,1,2,4,4,6"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="ROTATE" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Rotate: Shifts the onset pattern around the cycle"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Rotate--Rotate" property-variable="0" target-value="panel:Rotate_val-837446840320"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             parameter="macro_knob_1" presets="0,0,0,0,0,0.1875,0,0,0,0,0,0,0,0,0.375,0"
+                             tooltip="Rotate: Rotates the onsets around the step cycle"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Toggle-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="FIXED NOTE" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Fixed Note: Play every onset at a set pitch instead of the held note"/>
+            <PropertyControl pos-x="56.129%" pos-y="5.55556%" pos-width="32" pos-height="36"
+                             control-type="button" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Fixed Note--Fix Note" property-variable="0" normal-image="Tickbox_Normal_svg"
+                             down-image="Tickbox_Down_svg" target-value="panel:Fixed_in-837446840326"
+                             tooltip="Fixed Note: Play every onset at a set pitch instead of the held note"
+                             parameter="macro_button_1"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="NOTE" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Note: The pitch used when Fixed Note is on"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="60" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Note--Note" definitions="C-2 (0) [0] | C#-2 (1) [1] | D-2 (2) [2] | D#-2 (3) [3] | E-2 (4) [4] | F-2 (5) [5] | F#-2 (6) [6] | G-2 (7) [7] | G#-2 (8) [8] | A-2 (9) [9] | A#-2 (10) [10] | B-2 (11) [11] | C-1 (12) [12] | C#-1 (13) [13] | D-1 (14) [14] | D#-1 (15) [15] | E-1 (16) [16] | F-1 (17) [17] | F#-1 (18) [18] | G-1 (19) [19] | G#-1 (20) [20] | A-1 (21) [21] | A#-1 (22) [22] | B-1 (23) [23] | C0 (24) [24] | C#0 (25) [25] | D0 (26) [26] | D#0 (27) [27] | E0 (28) [28] | F0 (29) [29] | F#0 (30) [30] | G0 (31) [31] | G#0 (32) [32] | A0 (33) [33] | A#0 (34) [34] | B0 (35) [35] | C1 (36) [36] | C#1 (37) [37] | D1 (38) [38] | D#1 (39) [39] | E1 (40) [40] | F1 (41) [41] | F#1 (42) [42] | G1 (43) [43] | G#1 (44) [44] | A1 (45) [45] | A#1 (46) [46] | B1 (47) [47] | C2 (48) [48] | C#2 (49) [49] | D2 (50) [50] | D#2 (51) [51] | E2 (52) [52] | F2 (53) [53] | F#2 (54) [54] | G2 (55) [55] | G#2 (56) [56] | A2 (57) [57] | A#2 (58) [58] | B2 (59) [59] | C3 (60) [60] | C#3 (61) [61] | D3 (62) [62] | D#3 (63) [63] | E3 (64) [64] | F3 (65) [65] | F#3 (66) [66] | G3 (67) [67] | G#3 (68) [68] | A3 (69) [69] | A#3 (70) [70] | B3 (71) [71] | C4 (72) [72] | C#4 (73) [73] | D4 (74) [74] | D#4 (75) [75] | E4 (76) [76] | F4 (77) [77] | F#4 (78) [78] | G4 (79) [79] | G#4 (80) [80] | A4 (81) [81] | A#4 (82) [82] | B4 (83) [83] | C5 (84) [84] | C#5 (85) [85] | D5 (86) [86] | D#5 (87) [87] | E5 (88) [88] | F5 (89) [89] | F#5 (90) [90] | G5 (91) [91] | G#5 (92) [92] | A5 (93) [93] | A#5 (94) [94] | B5 (95) [95] | C6 (96) [96] | C#6 (97) [97] | D6 (98) [98] | D#6 (99) [99] | E6 (100) [100] | F6 (101) [101] | F#6 (102) [102] | G6 (103) [103] | G#6 (104) [104] | A6 (105) [105] | A#6 (106) [106] | B6 (107) [107] | C7 (108) [108] | C#7 (109) [109] | D7 (110) [110] | D#7 (111) [111] | E7 (112) [112] | F7 (113) [113] | F#7 (114) [114] | G7 (115) [115] | G#7 (116) [116] | A7 (117) [117] | A#7 (118) [118] | B7 (119) [119] | C8 (120) [120] | C#8 (121) [121] | D8 (122) [122] | D#8 (123) [123] | E8 (124) [124] | F8 (125) [125] | F#8 (126) [126] | G8 (127) [127]"
+                             property-variable="60" target-value="panel:Note_val-837446840321"
+                             tooltip="Note: The pitch used when Fixed Note is on" parameter="macro_select_4"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.12"/>
+      </View>
+      <OutputPort name="Speed (Synced)" value="panel:Speed_rate-837446840324"/>
+      <OutputPort name="Steps" value="panel:Steps_val-837446840318"/>
+      <OutputPort name="Pulses" value="panel:Pulse_index-837446840328"/>
+      <OutputPort name="Rotate" value="panel:Rotate_val-837446840320"/>
+      <OutputPort name="Fixed Note" value="panel:Fixed_in-837446840326"/>
+      <OutputPort name="Note" value="panel:Note_val-837446840321"/>
+    </View>
+  </View>
+</_multiCopy>

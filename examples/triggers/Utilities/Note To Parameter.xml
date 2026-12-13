@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger id="Note To Parameter" select-type-value="0"
+               miditrigger-uid="MidiTrigger_836650004001"
+               select-low-note-value="36"
+               select-high-note-value="48"
+               select-start-value="panel:SelStart_out-836650004009"
+               select-max-value="panel:SelMax_out-836650004010"
+               select-enabled-value="panel:enable" consume-mode-value="1"
+               trigger-label="PARAM" trigger-colour="FF8A5A32"
+               tooltip="Play a key in this range to set the parameter"/>
+  <View tooltip="Note To Parameter: Maps a range of keys to a parameter or control, sweeping it from low key to high" padding="6" display="contents" max-width="200" min-width="200"
+        id="Note To Parameter" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Sel Start" calculator-uid="Calculator_836650004011" expression="c+(d-c)*a"
+                input-a-value="panel:Start_val-836650004007" input-c-value="panel:ParamMin_val-836650004004"
+                input-d-value="panel:ParamMax_val-836650004005" output-value-1="panel:SelStart_out-836650004009"/>
+    <Calculator id="Sel Max" calculator-uid="Calculator_836650004012" expression="c+(d-c)*(a+b*(1-a))"
+                input-a-value="panel:Start_val-836650004007" input-b-value="panel:Depth_val-836650004008"
+                input-c-value="panel:ParamMin_val-836650004004" input-d-value="panel:ParamMax_val-836650004005"
+                output-value-1="panel:SelMax_out-836650004010"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffc09883,64% ffc8a08a,100% ffc8a08a)"
+               corner-radius="6" id="Background" tooltip="Note To Parameter: play a key in the note range to set the parameter - the keys sweep the parameter across the range set by START and DEPTH (lowest key = START, highest key = START + DEPTH). A single-key range acts momentary: press sends the top value, release returns to START. Drag the coloured range on the keyboard to move or resize it."/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="NOTE TO PARAM" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="7%" pos-width="86%" pos-height="16"
+              lookAndFeel="CustomLookAndFeel" justification="centred" font="NunitoBlack_ttf"
+              pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Parameter Menu Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="-8%" pos-y="34.2857%" pos-width="54%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+              font="NunitoBold_ttf" opacity="0.55" tooltip="Parameter: The synth parameter the note range controls"/>
+        <PropertyChooser pos-x="57.3333%" pos-y="34.2857%" pos-width="40%" pos-height="16"
+                           lookAndFeel="PopupMenuLookAndFeel" id="Parameter Menu" destination-uid="MidiTrigger_836650004001"
+                           destination-property="select-parameter" raw-value="panel:Param_state-836650004006"
+                           destination-min="panel:ParamMin_val-836650004004" destination-max="panel:ParamMax_val-836650004005"
+                           tooltip="Parameter: The synth parameter the note range controls"
+                           panel-container-id="Utility Strip" dont-snap-to-pixels="1" short-labels="1"/>
+        <ParamPropDragAndDrop pos-x="42.6667%" pos-y="17.6%" pos-width="14.6667%" pos-height="75%"
+                              destination-uid="MidiTrigger_836650004001" destination-property="select-parameter"
+                              destination-min="panel:ParamMin_val-836650004004" destination-max="panel:ParamMax_val-836650004005"
+                              placeholder="None" lookAndFeel="PopupMenuLookAndFeel" label-text="00000000"
+                              dragger-icon="71FFFFFF" dragger-icon-line-width="1.6" parameter="t1_pitch"
+                              dont-snap-to-pixels="1" short-labels="1"
+                              tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which parameter the note range controls"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="START" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Start: Where in the parameter's range the lowest key lands"/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Start--Start" property-variable="0" target-value="panel:Start_val-836650004007"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         tooltip="Start: Where in the parameter's range the lowest key lands"
+                         parameter="macro_knob_1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="DEPTH" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Depth: How far toward the parameter's maximum the keys sweep, of the range above Start. At zero (or Start at full) the keys become a switch: key down sets the Start value, key up resets the parameter to zero"/>
+        <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                         control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Depth--Depth" property-variable="1" target-value="panel:Depth_val-836650004008"
+                         filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                         slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                         tooltip="Depth: How far toward the parameter's maximum the keys sweep, of the range above Start. At zero (or Start at full) the keys become a switch: key down sets the Start value, key up resets the parameter to zero"
+                         parameter="macro_knob_2"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Param Min" value="panel:ParamMin_val-836650004004"/>
+      <OutputPort name="Param Max" value="panel:ParamMax_val-836650004005"/>
+      <OutputPort name="Start" value="panel:Start_val-836650004007"/>
+      <OutputPort name="Depth" value="panel:Depth_val-836650004008"/>
+    </View>
+  </View>
+</_multiCopy>

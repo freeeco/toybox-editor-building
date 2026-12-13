@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500660" id="Panic" consume-mode-value="1" trigger-colour="FF943131" trigger-trigger="All Notes Off"
+             trigger-low-note-value="36" trigger-high-note-value="36" trigger-enabled-value="panel:enable"
+             trigger-label="PANIC" tooltip="Pressing this key will stop all playing MIDI notes "/>

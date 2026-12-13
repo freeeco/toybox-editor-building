@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319500626" id="Simple Arp" select-low-note-value="36"
+               select-high-note-value="59" consume-mode-value="0" tooltip="Hold notes in this range to arpeggiate them"
+               trigger-label="ARP" trigger-colour="ff7d403f" select-enabled-value="panel:enable"/>
+  <View tooltip="Simple Arp: Arpeggiates held notes with a small set of controls, synced to host tempo" padding="6" display="contents" max-width="200" min-width="200"
+        id="Simple Arp" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Arpeggiator id="Simple Arp" arp-uid="Arpeggiator_835652423035" position="0" process-band="after_triggers" input-low-note="36"
+                 input-high-note="59" sync-to-host="1" enabled="panel:enable"
+                 rate="panel:Arp_rate-835652423036" direction="panel:Arp_direction-835652423037"
+                 octaves="panel:Arp_octaves-835652423038"/>
+    <PropertyChooser visible="0" include-in-panel-menu="1" id="Speed Mode" target-mode="menu"
+                     definitions="Straight [1/4 [0.25] | 1/8 [0.125] | 1/16 [0.0625] | 1/32 [0.03125] | 1/64 [0.015625]] | Straight &amp; Triplet [1/4 [0.25] | 1/4T [0.16666667] | 1/8 [0.125] | 1/8T [0.08333333] | 1/16 [0.0625] | 1/16T [0.04166667] | 1/32 [0.03125] | 1/32T [0.02083333] | 1/64 [0.015625]] | Straight, Triplet &amp; Dotted [1/4. [0.375] | 1/4 [0.25] | 1/8. [0.1875] | 1/4T [0.16666667] | 1/8 [0.125] | 1/16. [0.09375] | 1/8T [0.08333333] | 1/16 [0.0625] | 1/32. [0.046875] | 1/16T [0.04166667] | 1/32 [0.03125] | 1/32T [0.02083333] | 1/64 [0.015625]]"
+                     destination-uid="PropertyControl-839975124277" destination-property="definitions"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffc08383,64% ffc88888,100% ffc88888)"
+               corner-radius="6" id="Background"/>
+    <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+          flex-direction="column">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="1">
+        <Text id="Label" text="ARPEGGIATOR" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+              pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+              font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="SPEED" stretch="1" margin="0" padding="0" border="0"
+              background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Speed: Arpeggiator step length, synced to host tempo"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="0.0625" lookAndFeel="PopupMenuLookAndFeel"
+                         propertycontrol-uid="PropertyControl-839975124277" id="Speed (Synced)--Spd Sync" definitions="1/4 [0.25] | 1/4T [0.16666667] | 1/8 [0.125] | 1/8T [0.08333333] | 1/16 [0.0625] | 1/16T [0.04166667] | 1/32 [0.03125] | 1/32T [0.02083333] | 1/64 [0.015625]"
+                         property-variable="0.0625" target-value="panel:Arp_rate-835652423036"
+                         tooltip="Speed: Arpeggiator step length, synced to host tempo"
+                         parameter="macro_select_1" presets="Classic Up[0.0625],Octave Up[0.0625],Three Up[0.0625],Wide Up[0.0625],Down Run[0.0625],Deep Down[0.0625],Bounce[0.125],Wide Bounce[0.0625],Down-Up Roll[0.0625],Quarter Pulse[0.25],Eighth Climb[0.125],Triplet Up[0.08333333],Sextuplet[0.16666667],Fast Scatter[0.04166667],Machine Gun[0.03125],Random Walk[0.0625]"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="DIRECTION" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Direction: The order notes are played through"/>
+        <View pos-x="62%" pos-y="33.3333%" pos-width="27" pos-height="16.5"
+                dont-snap-to-pixels="1" display="tabbed" tab-height="0" id="Icons"
+                tab-selected="panel:shape_icons-836450000005">
+            <View display="contents" id="Up">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="0%" pos-width="100%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="70.38%"
+                    pos-y="0%" pos-width="29.62%" pos-height="18.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="79.2%"
+                    pos-y="0%" pos-width="20.8%" pos-height="45.38%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Down">
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="0%"
+                    pos-y="0%" pos-width="100%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="79.2%"
+                    pos-y="54.62%" pos-width="20.8%" pos-height="45.38%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="70.38%"
+                    pos-y="81.25%" pos-width="29.62%" pos-height="18.75%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Up-Down">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="44.44%"
+                    pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="84.81%"
+                    pos-y="50.77%" pos-width="15.19%" pos-height="49.23%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="71.21%"
+                    pos-y="71.96%" pos-width="28.79%" pos-height="28.04%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Down-Up">
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="0%"
+                    pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="44.44%"
+                    pos-y="0%" pos-width="55.56%" pos-height="100%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="71.21%"
+                    pos-y="0%" pos-width="28.79%" pos-height="28.04%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="84.81%"
+                    pos-y="0%" pos-width="15.19%" pos-height="49.23%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="As Played">
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="0%"
+                    pos-y="40.62%" pos-width="100%" pos-height="18.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="72.85%"
+                    pos-y="25%" pos-width="27.15%" pos-height="34.38%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="72.85%"
+                    pos-y="40.62%" pos-width="27.15%" pos-height="34.38%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Random">
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="0%"
+                    pos-y="15.62%" pos-width="100%" pos-height="68.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="78.57%"
+                    pos-y="45.98%" pos-width="21.43%" pos-height="38.39%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="73.65%"
+                    pos-y="65.62%" pos-width="26.35%" pos-height="24.01%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="15.62%" pos-width="100%" pos-height="68.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="73.65%"
+                    pos-y="10.36%" pos-width="26.35%" pos-height="24.01%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="78.57%"
+                    pos-y="15.62%" pos-width="21.43%" pos-height="38.39%" dont-snap-to-pixels="1"/>
+            </View>
+            <View display="contents" id="Random Walk">
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="0%"
+                    pos-y="12.19%" pos-width="33.33%" pos-height="55.31%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="22.22%"
+                    pos-y="12.19%" pos-width="33.33%" pos-height="71.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-up" round-ends="1" pos-x="44.44%"
+                    pos-y="24.38%" pos-width="33.33%" pos-height="59.38%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="66.67%"
+                    pos-y="24.38%" pos-width="33.33%" pos-height="71.56%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="87.33%"
+                    pos-y="49.19%" pos-width="12.67%" pos-height="46.75%" dont-snap-to-pixels="1"/>
+              <Line line-width="3" direction="angled-down" round-ends="1" pos-x="73.74%"
+                    pos-y="65.47%" pos-width="26.26%" pos-height="30.47%" dont-snap-to-pixels="1"/>
+            </View>
+          </View>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                         control-type="menu" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Direction--Direction" definitions="Up [0] | Down [1] | Up-Down--Up-Dwn [2] | Down-Up--Dwn-Up [3] | As Played--Played [4] | Random [5] | Random Walk--Walk [6]"
+                         property-variable="0" target-value="panel:Arp_direction-835652423037"
+                         tooltip="Direction: The order notes are played through" parameter="macro_select_2"
+                         presets="0,0,0,0,1,1,2,2,3,0,0,0,2,5,0,6" combo-text="00000000"
+                         control-value="panel:shape_icons-836450000005"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Menu-Item"
+            border-color="" background-color="00000000">
+        <Text id="Label" text="OCTAVES" stretch="1" margin="0" padding="0"
+              border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+              pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+              tooltip="Octaves: How many octaves the pattern spans"/>
+        <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="60" pos-height="16"
+                         control-type="carousel" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                         id="Octaves--Octaves" definitions="1 Octave--1 [1] | 2 Octaves--2 [2] | 3 Octaves--3 [3] | 4 Octaves--4 [4]"
+                         property-variable="1" target-value="panel:Arp_octaves-835652423038"
+                         tooltip="Octaves: How many octaves the pattern spans" parameter="macro_select_3"
+                         presets="1,2,3,4,2,3,2,3,2,1,2,2,2,2,1,3"/>
+      </View>
+      <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+            border-color="" background-color="00000000" flex-grow="0.15"
+            pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+      <OutputPort name="Speed (Synced)" value="panel:Arp_rate-835652423036"/>
+      <OutputPort name="Direction" value="panel:Arp_direction-835652423037"/>
+      <OutputPort name="Octaves" value="panel:Arp_octaves-835652423038"/>
+    </View>
+  </View>
+</_multiCopy>

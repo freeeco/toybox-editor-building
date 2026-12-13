@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319500643" id="Expression Random Walk" trigger-colour="ff7d403f" trigger-label="EXP WALK"
+               tooltip="Notes in this range step the random walk and receive its value as their chosen per-note expression"
+               select-low-note-value="36" select-high-note-value="59" consume-mode-value="0"
+               select-enabled-value="panel:enable" select-type-value="2" select-start-value="1"
+               select-max-value="1" select-value-id="panel:Tick_val-837387070681"/>
+  <View tooltip="Expression Random Walk: Drifts a per-note expression with a random walk on each incoming MIDI note" padding="6" display="contents" max-width="340" min-width="340"
+        id="Expression Random Walk" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+    <Calculator id="Walk" calculator-uid="Calculator_837387342056" expression="random_walk(b)"
+                enable-midi="1" midi-filter="note" consume-mode="3" position="0"
+                process-band="after_sequencers" enabled="panel:enable"
+                input-b-value="panel:Distance_val-837387342057" output-value-1="panel:Rnd_val-837387342052"/>
+    <Calculator id="Scale" calculator-uid="Calculator_837463667988" expression="(b + a * (c - b)) * 127"
+                input-a-value="panel:Rnd_val-837387342052" input-b-value="panel:Min_val-837387342059"
+                input-c-value="panel:Max_val-837387342061" output-value-1="panel:Walk127_out-837463667989"/>
+    <LFO id="LFO" lfo-uid="LFO_837463667987" position="1" process-band="after_sequencers"
+         waveform="square" pulse-width="0" min-value="panel:Walk127_out-837463667989"
+         polyphonic-aftertouch-channel="panel:Expr_val-837387342055" use-input-note-number="1"
+         input-low-note="36" input-high-note="59" consume-mode="0"
+         enabled="panel:enable"/>
+    <Rectangle fill-gradient="linear-gradient(0,0% ffd5ad7b,64% ffdeb480,100% ffdeb480)"
+               corner-radius="6" id="Background"/>
+    <View flex-direction="column" id="Panel">
+      <View margin="0" padding="0" border="0" display="contents" id="Label"
+            background-color="00000000" flex-grow="0.31">
+        <Text id="Label" text="EXPRESSION RANDOM WALK" stretch="1" margin="0"
+              padding="0" border="0" background-color="00000000" pos-x="7%"
+              pos-width="86%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+              justification="centred" font="NunitoBlack_ttf" pos-y="31.9149%"
+              opacity="1"/>
+      </View>
+      <View id="2 Columns">
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Expression Menu Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="-6.91489%" pos-y="34.2857%"
+                  pos-width="54.2553%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Expression: the per-note expression the random walk drives"/>
+            <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                             control-type="menu" default="-1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Expression--Expr" definitions="system:expression_names"
+                             property-variable="-1" target-value="panel:Expr_val-837387342055"
+                             tooltip="Expression: the per-note expression the random walk drives"
+                             propertycontrol-uid="propertycontrol-837387342062"/>
+            <ParamPropDragAndDrop pos-x="45.2128%" pos-y="17.1429%" pos-width="22" pos-height="74.2857%"
+                                  destination-property="property-variable" lookAndFeel="PopupMenuLookAndFeel"
+                                  label-text="00000000" dragger-icon="71FFFFFF" dragger-icon-line-width="1.6"
+                                  dont-snap-to-pixels="1" short-labels="1" tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which expression to control"
+                                  destination-uid="propertycontrol-837387342062" description="system:expression_names"
+                                  definitions="system:expression_names"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="MIN" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Min: the lowest expression value the walk can reach"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Minimum--Min" property-variable="0" target-value="panel:Min_val-837387342059"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Min: the lowest expression value the walk can reach"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="MAX" stretch="1" margin="0" padding="0" border="0"
+                  background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Max: the highest expression value the walk can reach"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="1" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Maximum--Max" property-variable="1" target-value="panel:Max_val-837387342061"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Max: the highest expression value the walk can reach"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Controls" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column">
+          <View margin="0" padding="0" border="0" display="contents" id="Knob-Item"
+                border-color="" background-color="00000000">
+            <Text id="Label" text="DISTANCE" stretch="1" margin="0" padding="0"
+                  border="0" background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                  pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                  justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                  tooltip="Distance: how far the value can step on each note - small drifts gently, large jumps freely"/>
+            <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                             control-type="slider" default="0.2" lookAndFeel="PopupMenuLookAndFeel"
+                             id="Distance--Distance" property-variable="0.2" target-value="panel:Distance_val-837387342057"
+                             filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                             slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                             tooltip="Distance: how far the value can step on each note - small drifts gently, large jumps freely"
+                             parameter="macro_knob_1"/>
+          </View>
+          <View margin="0" padding="0" border="0" display="contents" id="Blank"
+                border-color="" background-color="00000000"/>
+          <View margin="0" padding="0" border="0" display="contents" id="Blank"
+                border-color="" background-color="00000000"/>
+          <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+                border-color="" background-color="00000000" flex-grow="0.15"
+                pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        </View>
+        <View id="Spacer" margin="0" padding="0" border="0" background-color="00000000"
+              flex-direction="column" flex-grow="0.12"/>
+      </View>
+      <OutputPort name="Expression" value="panel:Expr_val-837387342055"/>
+      <OutputPort name="Minimum" value="panel:Min_val-837387342059"/>
+      <OutputPort name="Maximum" value="panel:Max_val-837387342061"/>
+      <OutputPort name="Distance" value="panel:Distance_val-837387342057"/>
+    </View>
+  </View>
+</_multiCopy>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500678" id="Randomize Preset" consume-mode-value="1" trigger-colour="FF2A3566"
+             trigger-trigger="Randomize Preset" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="RAND PRESET" tooltip="Pressing this key will randomise the current preset parameters (respects the Logo Mutates preference)"/>

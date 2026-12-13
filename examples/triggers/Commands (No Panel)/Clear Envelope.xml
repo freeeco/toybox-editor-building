@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger miditrigger-uid="MidiTrigger_840319500649" id="Clear Envelope" consume-mode-value="1" trigger-colour="FF7A4A1F"
+             trigger-trigger="Clear Envelope" trigger-low-note-value="36" trigger-high-note-value="36"
+             trigger-enabled-value="panel:enable" quantise-value="sequence:trigger_quantize"
+             trigger-label="CLEAR ENV" tooltip="Pressing this key will reset the current envelope to its default shape"/>

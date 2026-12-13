@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger id="Bypass Kick" select-low-note-value="38" select-high-note-value="38"
+             select-enabled-value="panel:enable" consume-mode-value="1" trigger-colour="FF381E4F"
+             select-type-value="0" select-parameter="kick_bypass" select-start-value="1" miditrigger-uid="MidiTrigger_840319500709"
+             select-max-value="0" trigger-label="BYPASS KICK" tooltip="Pressing this key toggles the kick bypass button on and off"
+             select-toggle-mode="1"/>

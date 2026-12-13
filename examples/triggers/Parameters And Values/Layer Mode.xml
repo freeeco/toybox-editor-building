@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MidiTrigger id="Layer Mode" select-low-note-value="48" select-high-note-value="59"
+             select-enabled-value="panel:enable" consume-mode-value="1"
+             trigger-colour="FFA46065" quantise-value="sequence:trigger_quantize"
+             select-type-value="0" trigger-label="LAYER MODE" tooltip="The 12 keys in this trigger range select the layer mode"
+             select-parameter="layer_mode" miditrigger-uid="MidiTrigger_840319500711"/>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<_multiCopy>
+  <MidiTrigger miditrigger-uid="MidiTrigger_840319500648" id="Knob To Expression" trigger-colour="ff5c4362" trigger-label="EXPR"
+               tooltip="Notes in this range have their per-note expression set to the panel's Value knob"
+               select-low-note-value="36" select-high-note-value="59" consume-mode-value="0" select-enabled-value="panel:enable"/>
+    <View tooltip="Knob To Expression: Sends a knob's value to a per-note expression" padding="6" display="contents" max-width="200" min-width="200"
+          id="Knob To Expression" canvas-viewport="1" hide-canvas-header="1" max-height="160">
+      <Calculator calculator-uid="Calculator_837380149358" enable-midi="1" position="0"
+                  process-band="after_sequencers" id="Knob To Expression" midi-filter="polyphonic-aftertouch"
+                  destination="vel" input-low-note="36" input-high-note="59" input-channel="panel:Expr_val-837380149359"
+                  expression="a*127" input-a-value="panel:Knob_val-837380149360"
+                  enabled="panel:enable"/>
+      <Rectangle fill-gradient="linear-gradient(0,0% ff866190,64% ff8c6596,100% ff8c6596)"
+                 corner-radius="6" id="Background"/>
+      <View id="Panel" margin="0" padding="0" border="0" background-color="00000000"
+            flex-direction="column">
+        <View margin="0" padding="0" border="0" display="contents" id="Label"
+              background-color="00000000" flex-grow="1">
+          <Text id="Label" text="KNOB TO EXPRESSION" stretch="1" margin="0" padding="0"
+                border="0" background-color="00000000" pos-x="7%" pos-width="86%"
+                pos-height="16" lookAndFeel="CustomLookAndFeel" justification="centred"
+                font="NunitoBlack_ttf" pos-y="31.9149%" opacity="1"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Knob Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="VALUE" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="2.65957%" pos-y="33.3333%"
+                pos-width="53.7234%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Value: The value written to the chosen expression for every note (0 = minimum, full = maximum)."/>
+          <PropertyControl pos-x="59.3548%" pos-y="16.6667%" pos-width="22" pos-height="25"
+                           control-type="slider" default="0.5" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Value--Value" property-variable="0.5" target-value="panel:Knob_val-837380149360"
+                           filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                           slider-textbox="no-textbox" slider-type="rotary-horizontal-vertical"
+                           parameter="macro_knob_1" tooltip="Value: The value written to the chosen expression for every note (0 = minimum, full = maximum)."/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Expression Menu Item"
+              border-color="" background-color="00000000">
+          <Text id="Label" text="PARAM" stretch="1" margin="0" padding="0" border="0"
+                background-color="00000000" pos-x="-6.91489%" pos-y="34.2857%"
+                pos-width="54.2553%" pos-height="16" lookAndFeel="CustomLookAndFeel"
+                justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                tooltip="Expression: The per-note expression the knob value is written to"/>
+          <PropertyControl pos-x="57.4468%" pos-y="33.3333%" pos-width="39.8936%" pos-height="16"
+                           control-type="menu" default="-1" lookAndFeel="PopupMenuLookAndFeel"
+                           id="Expression--Expr" definitions="system:expression_names"
+                           property-variable="-1" target-value="panel:Expr_val-837380149359"
+                           tooltip="Expression: The per-note expression the knob value is written to"
+                           propertycontrol-uid="propertycontrol-837380149361"/>
+          <ParamPropDragAndDrop pos-x="45.2128%" pos-y="17.1429%" pos-width="22" pos-height="74.2857%"
+                                destination-property="property-variable" lookAndFeel="PopupMenuLookAndFeel"
+                                label-text="00000000" dragger-icon="71FFFFFF" dragger-icon-line-width="1.6"
+                                parameter="t1_pitch" dont-snap-to-pixels="1" short-labels="1"
+                                tooltip="Drag And Drop To Select Parameter: Drag the icon onto a parameter to set which expression to control"
+                                destination-uid="propertycontrol-837380149361" description="system:expression_names"
+                                definitions="system:expression_names"/>
+        </View>
+        <View margin="0" padding="0" border="0" display="contents" id="Blank"
+              border-color="" background-color="00000000"/>
+        <View margin="0" padding="0" border="0" display="contents" id="Spacer"
+              border-color="" background-color="00000000" flex-grow="0.15"
+              pos-x="0.403226%" pos-y="85.1351%" pos-width="100%" pos-height="14.8649%"/>
+        <OutputPort name="Value" value="panel:Knob_val-837380149360"/>
+        <OutputPort name="Expression" value="panel:Expr_val-837380149359"/>
+      </View>
+    </View>
+</_multiCopy>
