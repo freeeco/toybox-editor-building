@@ -1,19 +1,19 @@
 <_multiCopy>
   <PropertyControl node-data="x=36,y=420,minimise=1" id="Cutoff" display-colour="Amber"
                    visible="0" parameter="macro_knob_1" control-type="slider"
-                   default="0.4" property-variable="0.4" target-value="Cutoff:target_value_850439193715"
+                   default="0.4" property-variable="0.4" target-value="Cutoff:target_value_850439552282"
                    pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
   <PropertyControl node-data="x=36,y=520,minimise=1" id="Resonance" display-colour="Amber"
                    visible="0" parameter="macro_knob_2" control-type="slider"
-                   default="0.3" property-variable="0.3" target-value="Resonance:target_value_850439193716"
+                   default="0.3" property-variable="0.3" target-value="Resonance:target_value_850439552283"
                    pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
   <Comment node-data="x=116,y=56,w=560" text="The kick through a resonant low pass filter that the punch envelope sweeps open on every hit" display-colour="Cyan"/>
-  <mono_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850439193710" midi_gate="Audio_Gate_850439193711" display-colour="Amber"/>
-  <mono_synth node-data="x=260,y=132" pitch="Audio_Pitch_850439193710" gate="Audio_Gate_850439193711" out-l="Audio_KickL_850439193712" out-r="Audio_KickR_850439193713" envelope_punch="Audio_Punch_850439193714" display-colour="Amber"/>
-  <mono_range node-data="x=260,y=420,minimise=1" in="Cutoff:target_value_850439193715" low="400" high="12000" out="Audio_CutTop_850439193717" display-colour="Amber"/>
-  <mono_range node-data="x=500,y=420,minimise=1" in="Audio_Punch_850439193714" low="150" high="Audio_CutTop_850439193717" out="Audio_Sweep_850439193718" display-colour="Amber"/>
-  <mono_fourpolefilter node-data="x=640,y=132" in="Audio_KickL_850439193712" freq="Audio_Sweep_850439193718" resonance="Resonance:target_value_850439193716" lp4="Audio_FiltL_850439193719" display-colour="Amber"/>
-  <mono_fourpolefilter node-data="x=640,y=332" in="Audio_KickR_850439193713" freq="Audio_Sweep_850439193718" resonance="Resonance:target_value_850439193716" lp4="Audio_FiltR_850439193720" display-colour="Amber"/>
-  <mono_out node-data="x=880,y=132,minimise=1" in-l="Audio_FiltL_850439193719" in-r="Audio_FiltR_850439193720" display-colour="Amber"/>
+  <mono_midiin node-data="x=116,y=132,minimise=1" midi_pitch="Audio_Pitch_850439552277" midi_gate="Audio_Gate_850439552278" display-colour="Amber"/>
+  <mono_synth node-data="x=260,y=132" pitch="Audio_Pitch_850439552277" gate="Audio_Gate_850439552278" out-l="Audio_KickL_850439552279" out-r="Audio_KickR_850439552280" envelope_punch="Audio_Punch_850439552281" display-colour="Amber"/>
+  <mono_range node-data="x=260,y=420,minimise=1" in="Cutoff:target_value_850439552282" low="400" high="12000" out="Audio_CutTop_850439552284" display-colour="Amber"/>
+  <mono_range node-data="x=500,y=420,minimise=1" in="Audio_Punch_850439552281" low="150" high="Audio_CutTop_850439552284" out="Audio_Sweep_850439552285" display-colour="Amber"/>
+  <mono_fourpolefilter node-data="x=640,y=132" in="Audio_KickL_850439552279" freq="Audio_Sweep_850439552285" resonance="Resonance:target_value_850439552283" lp4="Audio_FiltL_850439552286" display-colour="Amber"/>
+  <mono_fourpolefilter node-data="x=640,y=332" in="Audio_KickR_850439552280" freq="Audio_Sweep_850439552285" resonance="Resonance:target_value_850439552283" lp4="Audio_FiltR_850439552287" display-colour="Amber"/>
+  <mono_out node-data="x=880,y=132,minimise=1" in-l="Audio_FiltL_850439552286" in-r="Audio_FiltR_850439552287" display-colour="Amber"/>
   <Comment node-data="x=116,y=640,w=520" text="Cutoff sets how far the filter opens on each hit, from 400 Hz to 12 kHz, and Resonance sets the peak at the cutoff" display-colour="Mint"/>
 </_multiCopy>
