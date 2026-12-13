@@ -4,23 +4,17 @@ Build your own patches for the Toybox Editor, the modular patcher inside every T
 
 ## For AI assistants
 
-Everything you need is in one file, **toybox-building.md**. Read all of it before writing anything:
+Read the guide for the task in full before writing anything. Each guide ends with an END line; many web tools only return the first part of a long file, so if you can't see that line, ask the user to download the file and attach it to the chat, and don't guess names.
 
-https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-building.md
+| Task | Read | Ends with |
+|---|---|---|
+| A patch or preset (Thump One, Buzz Zone), or a Mega Tune Mode | https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-building.md (about 30,000 words) | `<!-- END OF TOYBOX-BUILDING -->` |
+| A Utility Strip panel or keyboard trigger | https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-panels.md | `<!-- END OF TOYBOX-PANELS -->` |
+| A custom GUI, a reskin, or a new instrument or effect with its own front panel | https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-gui.md, plus toybox-building.md for the patch | `<!-- END OF TOYBOX-GUI -->` |
 
-That file is long (about 30,000 words) and ends with the line `<!-- END OF TOYBOX-BUILDING -->`. Many web tools only return the first part of a long file. If you can't see that last line, ask the user to download `toybox-building.md` and attach it to the chat, and don't guess module or port names. Example patches for each plugin are in `examples/`, and `tools/check_mode.py` checks a finished file.
+Reference files the guides point to: https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-gui-library.md (every GUI item and property, long: read the sections you need), https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-parameters.md (each plugin's parameter ids). Examples are in `examples/` and the checking tools in `tools/`; any file here can be fetched as https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/<path> (spaces as `%20`).
 
-**Utility Strip panels** (the small modules along the bottom of every plugin) have their own reference, **toybox-panels.md**, with 138 factory panels in `examples/panels/`:
-
-https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-panels.md
-
-It ends with the line `<!-- END OF TOYBOX-PANELS -->`.
-
-**Custom GUIs and new instruments** (a whole new front panel for a plugin, delivered as a preset) are in **toybox-gui.md**, which uses `toybox-gui-library.md` (every GUI item) and `toybox-parameters.md` (each plugin's parameters):
-
-https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-gui.md
-
-It ends with the line `<!-- END OF TOYBOX-GUI -->`.
+**Deliver a file.** Give the user one complete, downloadable file (`<Name>.mode`, `<Name>.preset` or `<Name>.xml`), named as the guide says. If you can't create files, give the whole file in a single code block and tell the user the exact file name to save it as.
 
 ## For people
 
