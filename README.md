@@ -22,7 +22,7 @@ Paste the link to this page into a chat with your AI assistant (ChatGPT, Claude,
 
 > Build me a Mega Tune Mode for a barber shop quartet: the lead plus tenor, baritone and bass voices in close harmony, each with its own voice character. The baritone should change note less often than the others. Knobs: Blend, Voicing, Formant, Baritone Lag, Space. https://github.com/freeeco/toybox-editor-building
 
-If the AI can't open the link, or its file doesn't load, download **toybox-building.md** from this page and attach it to the chat with the same request. Attaching works with any AI assistant.
+If the AI can't open the link, or its file doesn't load, attach the files instead, with the same request. An assistant that can run code can take the whole repository: **Code > Download ZIP** above, then attach the zip. Otherwise attach the guide on its own: **toybox-building.md** (patches, presets and Mega Tune Modes), **toybox-panels.md** (panels and triggers) or **toybox-gui.md** (a new GUI, with toybox-building.md too).
 
 The AI gives you a file (or text to save as a file with the name it gives):
 
