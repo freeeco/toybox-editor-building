@@ -147,7 +147,7 @@ A front panel control and a control inside the patch can share one parameter: bo
    - a built-in filmstrip (section 9, `examples/gui/filmstrips.png`) if one suits the design;
    - otherwise, if you can run code, a ready-made filmstrip from `examples/knobs/` (vintage black, brass and ivory, cream chicken-head, chrome skirt, soft-touch; see its README for sizes and the backgrounds each suits), downloaded and embedded in the preset (section 9a);
    - or, if you can run Blender's Python module, a knob rendered for this design (`tools/blender_knob.py`).
-   Tell the user which you used. Without a way to run code, use a built-in filmstrip or a drawn knob (shapes under a `Blank_IconKnobV3` arc).
+   Tell the user which you used. Without a way to run code, use a built-in filmstrip or a drawn knob (shapes under a `Blank_IconKnobV3` arc). A filmstrip you make needs frames **twice the size the knob is shown at** the design size, for high-resolution screens: a main knob shown about 130 px wide needs 260 to 300 px frames, a small one shown 80 px needs about 160 px. Smaller frames look pixelated on a Mac or a scaled Windows screen.
 5. Put it together in the template: the front panel in place of the marker, the patch in its guiNode, the `PARAM` values for the sound. Add a `PARAM` line for every macro you use, with its starting value (the factory demo presets do), so the sound loads the same every time.
 6. Check it (section 10 and `tools/check_gui.py`).
 
@@ -281,7 +281,7 @@ def juce_base64(data: bytes) -> str:
 3. The Root guiNode comes first and holds one `View id="Root"` with the kept parts from section 3 and your `Body`.
 4. Thump One / Buzz Zone: the patch is in the `Utility Strip` guiNode after the Root. Mega Tune: the Mode's PARAM lines and three guiNodes are in, and `Effect Controls` / `Tweak Controls` exist in your Body.
 5. Every `parameter` is a real id (`toybox-parameters.md`) or a macro; each patch macro is used once in the patch.
-6. Every image, filmstrip, SVG and font name is in section 9 for that plugin or embedded in the preset (section 9a).
+6. Every image, filmstrip, SVG and font name is in section 9 for that plugin or embedded in the preset (section 9a); a filmstrip you made has frames at least twice the size the knob is shown at.
 7. Every control has a tooltip; no other company's names or logos.
 8. Sizes in `%` where they should scale; nothing depends on a window size below the plugin's minimum.
 9. `tools/check_gui.py` (and, for the patch, `tools/check_mode.py`) reports no errors.
