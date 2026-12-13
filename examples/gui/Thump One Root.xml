@@ -1,0 +1,1646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View id="Root" flex-direction="column">
+  <View margin="0" padding="0" border="0" id="Top Bar" flex-grow="0.105"
+        flex-align-self="stretch" display="contents" max-height="79">
+    <Evaluate id="Show Trigger Presets Menu" input-a-value="visibility:value-2"
+              expression="1-a" output-value-1="gui:show_trigger_preset_menu"/>
+    <Evaluate id="Enable MIDI Triggers" expression="and(a,1-b)" input-a-value="gui:midi_playback_button"
+              output-value-1="panel:enable" input-b-value="visibility:value-2"/>
+    <GuiProperty id="Show / Hide Keyboard" value="visibility:value-2" ID="Keyboard"
+                 property="max-height" range-min="160" range-max="0" percent="0"
+                 layout-only="1"/>
+    <Tooltips pos-width="10%" pos-height="100%" background-color="00000000"/>
+    <View id="Background">
+      <View id="Left Edge" background-image="Top_Left_Corner_png" image-placement="stretch"
+            max-width="20"/>
+      <View id="Middle" background-image="Top_Bar_png" image-placement="stretch"/>
+      <View id="Right Edge" background-image="Top_Right_Corner_png" image-placement="stretch"
+            max-width="20"/>
+    </View>
+    <NewMidiLearn pos-x="21.6973%" pos-y="25.6757%" pos-width="9.71129%" pos-height="36.4865%"
+                  margin="0" padding="0" border="0" background-color="00000000"
+                  image="Drag_And_Drop_Icon_png" tooltip="MIDI Learn: Assign MIDI CC messages to the plugin&#8217;s knobs and sliders. To use: turn a knob on your hardware controller (the MIDI CC number will be displayed), then drag &amp; drop the number onto a control on the GUI"/>
+    <View id="Title" pos-x="0%" pos-y="0%" pos-width="27.242%" pos-height="100%"
+          margin="0" padding="0" border="0" background-color="00000000"
+          display="flexbox" min-width="200" max-width="200">
+      <View min-width="200" max-width="200" display="contents">
+        <ImageButton margin="0" padding="0" border="0" background-color="00000000"
+                     pos-width="60.5%" normal-image="Logo_Button_Normal_png" down-image="Logo_Button_Down_png"
+                     pos-y="0%" pos-height="81.5789%" momentary="1" id="Title Text"
+                     tooltip="Randomize / Mutate Preset: Clicking here will re-apply the last used 'randomize' function from the presets menu (either 'Randomize Preset' or 'Mutate Preset'). Envelope nodes will be included in the randomization"
+                     onDown="Randomize All" parameter="randomize_all" pos-x="10%"
+                     horizontal-justification="left" dont-snap-to-pixels="1"/>
+        <ImageButton margin="0" padding="0" border="0" background-color="00000000"
+                     pos-width="26%" normal-image="Title_Dice_Button_Nomal_png" down-image="Title_Dice_Button_Down_png"
+                     pos-x="71%" pos-y="15.7895%" pos-height="50%" momentary="1" id="Title Dice"
+                     tooltip="Randomize / Mutate Preset: Clicking here will re-apply the last used 'randomize' function from the presets menu (either 'Randomize Preset' or 'Mutate Preset')"
+                     over-image="Title_Dice_Button_Over_png" onDown="Randomize Preset"
+                     parameter="randomize" stretch-mode="maintain-aspect" horizontal-justification="left"
+                     dont-snap-to-pixels="1"/>
+      </View>
+      <View/>
+    </View>
+    <View id="Presets" pos-x="33.4392%" pos-y="0%" pos-width="33.2804%"
+          pos-height="100%" margin="0" padding="0" border="0" background-color="00000000"
+          display="tabbed" tab-height="0" view-aspect="4.6">
+      <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+            background-color="00000000">
+        <SystemInfoLabel pos-x="16.2534%" pos-y="22.7848%" pos-width="65.8402%" pos-height="39.2405%"
+                         margin="0" padding="0" border="0" background-color="00000000"
+                         value-source="current-preset" stretch="1" justification="centred"
+                         id="Current Preset Label" lookAndFeel="CustomLookAndFeel" font="NunitoBlack_ttf"
+                         font-italic="NunitoBlackItalic_ttf" upper-case-label="1"/>
+        <PresetMenu pos-x="14.8997%" pos-y="15.7895%" pos-width="68.7679%" pos-height="50%"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" tooltip="Preset Menu: Use this menu to select and manage presets"
+                    part-lock-menu-item="Load Sound Only" part-lock-file="part_lock_txt"
+                    snapshots-include-envelopes="1" container-id="Utility Strip"/>
+        <ImageButton pos-x="0%" pos-y="-2.53165%" pos-width="25.0689%" pos-height="84.8101%"
+                     margin="0" padding="0" border="0" normal-image="Previous_Preset_Normal_png"
+                     down-image="Previous_Preset_Down_png" background-color="00000000"
+                     over-image="Previous_Preset_Over_png" momentary="1" onClick="Previous Preset"
+                     id="Previous Preset Button"/>
+        <ImageButton pos-x="76.5%" pos-y="-2.53165%" pos-width="17.9063%" pos-height="84.8101%"
+                     margin="0" padding="0" border="0" normal-image="Next_Preset_Normal_png"
+                     down-image="Next_Preset_Down_png" background-color="00000000"
+                     over-image="Next_Preset_Over_png" momentary="1" onClick="Next Preset"
+                     id="Next Preset Button"/>
+      </View>
+    </View>
+    <View id="Volume" pos-x="67.5207%" pos-y="3.33333%" pos-width="31.8182%"
+          pos-height="90%" margin="0" padding="0" border="0" background-color="00000000"
+          display="tabbed" tab-height="0" view-aspect="6" view-justification="right">
+      <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+            background-color="00000000">
+        <View pos-x="10.9091%" pos-y="-7.8125%" pos-width="18.1818%" pos-height="103.125%"
+              margin="0" padding="0" border="0" background-color="00000000"
+              display="tabbed" tab-height="0" tab-selected="undo:undo-possible"
+              id="Undo">
+          <ImageButton margin="0" padding="0" border="0" normal-image="Undo_Disabled_png"
+                       down-image="Undo_Disabled_png" background-color="00000000" id="Undo_Disabled"
+                       over-image="Undo_Disabled_png" momentary="1" tooltip="Undo: Undoes the last action"/>
+          <ImageButton margin="0" padding="0" border="0" normal-image="Undo_Normal_png"
+                       down-image="Undo_Down_png" background-color="00000000" id="Undo"
+                       onClick="Undo" over-image="Undo_Over_png" momentary="1" tooltip="Undo: Undoes the last action"
+                       opacity="0.9"/>
+        </View>
+        <View pos-x="25.7143%" pos-y="-7.8125%" pos-width="15.5844%" pos-height="103.125%"
+              margin="0" padding="0" border="0" background-color="00000000"
+              display="tabbed" tab-height="0" tab-selected="undo:redo-possible"
+              id="Redo">
+          <ImageButton pos-x="11.7647%" pos-y="0%" pos-width="88.2353%" pos-height="86.8421%"
+                       margin="0" padding="0" border="0" normal-image="Redo_Disabled_png"
+                       down-image="Redo_Disabled_png" background-color="00000000" id="Redo_Disabled"
+                       tooltip="Redo: Redoes the last action that was undone" over-image="Redo_Disabled_png"
+                       momentary="1"/>
+          <ImageButton pos-x="11.7647%" pos-y="0%" pos-width="88.2353%" pos-height="86.8421%"
+                       margin="0" padding="0" border="0" normal-image="Redo_Normal_png"
+                       down-image="Redo_Down_png" background-color="00000000" id="Redo"
+                       tooltip="Redo: Redoes the last action that was undone" onClick="Redo"
+                       over-image="Redo_Over_png" momentary="1" opacity="0.9"/>
+        </View>
+        <Image pos-x="41.8182%" pos-y="-9.375%" pos-width="48.0519%" pos-height="103.125%"
+               id="Volume Background" margin="0" padding="0" border="0" background-color="00000000"
+               image="Volume_Background_png" dont-snap-to-pixels="1"/>
+        <Meter pos-x="47.2727%" pos-y="25%" pos-width="37.1429%" pos-height="32.8125%"
+               source="output" margin="0" padding="0" border="0" background-color="00000000"
+               bar-background-color="FF3B3737" bar-fill-color="FFFF7F86" outline-color="00000000"
+               tickmark-color="FFFF7F86" id="Output" bar-corner="0.8" peak-line-thickness="1"
+               dont-snap-to-pixels="1" glow-radius="6" glow-opacity="0.5"/>
+        <Slider slider-type="rotary-horizontal-vertical" pos-x="49.3506%" pos-y="18.75%"
+                pos-width="38.4416%" slider-textbox="no-textbox" margin="0" padding="0"
+                border="0" background-color="00000000" pos-height="48.4375%"
+                parameter="master_volume" id="Master Volume" tooltip="Master Volume: Adjusts the volume of the entire sound"
+                image="Volume_Handle_png" image-mode="horizontal" scale="1.2"
+                dont-snap-to-pixels="1" sensitivity="200"/>
+        <Image image="Hamburger_Icon_png" stretch-mode="maintain-aspect" horizontal-justification="right"
+               margin="0" padding="0" border="0" background-color="00000000"
+               pos-x="86.4935%" pos-y="-7.8125%" pos-width="16.8831%" pos-height="100%"
+               id="Hamburger Icon" dont-snap-to-pixels="1"/>
+        <PopupMenu background-color="00FFFFFF" margin="0" padding="0" border="0"
+                   pos-x="87.6404%" pos-y="8.47458%" pos-width="12.0787%" pos-height="64.4068%"
+                   id="Settings Menu" combo-background="00FFFFFF" combo-text="00FFFFFF"
+                   combo-outline="00FFFFFF" lookAndFeel="SettingsMenuLookAndFeel"
+                   tooltip="Settings Menu: Use this menu to adjust the window size, copy &amp; paste between envelopes or show tooltips and the manual"
+                   class="iOS_Class Desktop_Class"/>
+      </View>
+    </View>
+  </View>
+  <View id="Body" margin="0" padding="0" border="0" display="tabbed"
+        tab-height="0" tab-selected="tab-selected:value-4">
+    <View id="Main" margin="0" padding="0" border="0" flex-direction="column">
+      <View margin="0" padding="0" border="0" id="Global Section" flex-grow="0.4"
+            display="contents" max-height="125">
+        <View id="Background">
+          <View id="Left Edge" background-image="Upper_Left_Edge_png" image-placement="stretch"
+                max-width="20"/>
+          <View id="Middle" background-image="Upper_Panel_png" image-placement="stretch"/>
+          <View id="Right Edge" background-image="Upper_Right_Edge_png" image-placement="stretch"
+                max-width="20"/>
+        </View>
+        <ImageButton pos-x="1.07143%" pos-y="0%" pos-width="12.6786%" pos-height="86.9919%"
+                     margin="0" padding="0" border="0" normal-image="Options_Normal_png"
+                     down-image="Options_Down_png" background-color="00000000" id="Show_Options"
+                     value="tab-selected:value-4" tooltip="Options Panel: Displays a panel of additional parameters and sound settings"
+                     horizontal-justification="left" vertical-justification="top"
+                     dont-snap-to-pixels="1" opacity="" vertical-position="" onClick="Show Editor"
+                     modifiers-ingnore-clicks="1"/>
+        <View pos-x="86.25%" pos-y="0%" pos-width="12.6786%" pos-height="86.9919%"
+              dont-snap-to-pixels="1" display="tabbed" tab-selected="gui:show_trigger_panel"
+              tab-height="0" id="Keybpard Icon">
+          <ImageButton margin="0" padding="0" border="0" normal-image="Keyboard_Down_png"
+                       background-color="00000000" id="Keyboard_View" tooltip="Keyboard / Panel View: Switches the Utility Strip between the on-screen keyboard and the panel view"
+                       opacity="0.9" horizontal-justification="right" vertical-justification="top"/>
+          <ImageButton margin="0" padding="0" border="0" normal-image="Keyboard_Normal_png"
+                       background-color="00000000" id="Keyboard_View" tooltip="Keyboard / Panel View: Switches the Utility Strip between the on-screen keyboard and the panel view"
+                       opacity="0.9" horizontal-justification="right" vertical-justification="top"/>
+        </View>
+        <ImageButton pos-x="86.4286%" pos-y="0%" pos-width="12.6786%" pos-height="85.3659%"
+                     margin="0" padding="0" border="0" background-color="00000000"
+                     id="Keyboard_View" tooltip="Keyboard / Panel View: Switches the Utility Strip between the on-screen keyboard and the panel view"
+                     onClick="Reveal Utility Strip" opacity="0.9" horizontal-justification="right"
+                     vertical-justification="top" dont-snap-to-pixels="1" parameter="show_panels_view"
+                     value="gui:show_trigger_panel" value-sets-parameter="1"/>
+        <View id="Controls" pos-x="16%" pos-y="0%" pos-width="67.438%" pos-height="100%"
+              margin="0" padding="0" border="0" background-color="00000000"
+              display="tabbed" tab-height="0" view-aspect="5.1">
+          <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+                background-color="00000000">
+            <View id="Global Section" margin="0" padding="0" border="0" background-color="00000000"
+                  display="flexbox" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%">
+              <View display="contents" id="Attack">
+                <Hold pos-height="0" input-value="gui:attack_hover" output-value="gui:attack_held"
+                      hold-time-ms="500" hold-value="0.5"/>
+                <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_4_polar_red_png"
+                        num-filmstrip-images="128" pos-x="0%" pos-y="-8%" pos-width="100%"
+                        pos-height="96%" slider-textbox="no-textbox" margin="0" padding="0"
+                        border="0" background-color="00000000" caption="Teardrop" caption-size="0"
+                        parameter="attack_time" lookAndFeel="CustomLookAndFeel" tooltip="Attack: Sets the speed for the first 20% of the envelope"
+                        over-value="gui:attack_hover"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="86.2069%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" parameter="attack_time" label-editing-background="48FFFFFF"
+                                opacity="0" upper-case-label="1" text="ATTACK" value-file="Labels_10000_20_txt"
+                                value-scale="X&#94;2 inverted" label-highlight-background="FF170900"
+                                label-caret="FF001E21" font="NunitoBlack_ttf" opacity-value="gui:attack_held"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="86.2069%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" parameter="attack_time" label-editing-background="48FFFFFF"
+                                opacity="0.5" upper-case-label="1" text=" " hide-label="1" value-file="Labels_10000_20_txt"
+                                value-scale="X&#94;2 inverted" label-highlight-background="FF170900"
+                                label-caret="FF001E21" font="NunitoBlack_ttf" hide-value="1"/>
+                <Image margin="0" padding="0" border="0" background-color="00000000"
+                       pos-x="34.7107%" pos-y="30.4762%" pos-width="32.2314%" pos-height="20.9524%"
+                       image="Icon_Attack_svg" id="Icon" opacity="0.6"/>
+              </View>
+              <View display="contents" id="Release">
+                <Hold pos-height="0" input-value="gui:decay_hover" output-value="gui:decay_held"
+                      hold-time-ms="500" hold-value="0.5"/>
+                <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_4_polar_red_png"
+                        num-filmstrip-images="128" pos-x="0%" pos-y="-8%" pos-width="100%"
+                        pos-height="96%" slider-textbox="no-textbox" margin="0" padding="0"
+                        border="0" background-color="00000000" caption="Teardrop" caption-size="0"
+                        parameter="decay_time" tooltip="Decay: Sets the speed for the remaining 80% of the envelope"
+                        over-value="gui:decay_hover"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="85.5172%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" parameter="decay_time" label-editing-background="48FFFFFF"
+                                opacity="0" upper-case-label="1" postfix="" text="RELEASE" value-file="Labels_20_10000_txt"
+                                value-scale="X&#94;2" label-highlight-background="FF170900" label-caret="FF001E21"
+                                font="NunitoBlack_ttf" opacity-value="gui:decay_held"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="85.5172%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" parameter="decay_time" label-editing-background="48FFFFFF"
+                                opacity="0.5" upper-case-label="1" postfix="" text=" " hide-label="1"
+                                value-file="Labels_20_10000_txt" value-scale="X&#94;2" label-highlight-background="FF170900"
+                                label-caret="FF001E21" font="NunitoBlack_ttf" hide-value="1"/>
+                <Image margin="0" padding="0" border="0" background-color="00000000"
+                       pos-x="34.0909%" pos-y="30.3279%" pos-width="32.5758%" pos-height="21.3115%"
+                       image="Icon_Release_svg" id="Icon" opacity="0.6"/>
+              </View>
+              <View display="contents" id="Master Tune">
+                <Hold pos-height="0" input-value="gui:master_pitch_hover" output-value="gui:master_pitch_held"
+                      hold-time-ms="500" hold-value="0.5"/>
+                <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_4_bipolar_red_png"
+                        num-filmstrip-images="128" pos-x="0%" pos-y="-8%" pos-width="100%"
+                        pos-height="96%" slider-textbox="no-textbox" margin="0" padding="0"
+                        border="0" background-color="00000000" caption="Icon" caption-size="0"
+                        parameter="master_pitch" tooltip="Master Pitch: Adjusts the pitch of the entire sound"
+                        sensitivity="500" over-value="gui:master_pitch_hover"/>
+                <Image margin="0" padding="0" border="0" background-color="00000000"
+                       pos-x="28.0303%" pos-y="28.6885%" pos-width="43.9394%" pos-height="21.3115%"
+                       image="Icon_Note_svg" id="Note Icon" opacity="0.6"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="88.9655%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" decimal-places="2" parameter="master_pitch"
+                                custom-label="1" label-editing-background="48FFFFFF" opacity="0"
+                                upper-case-label="1" text="PITCH" postfix="" label-highlight-background="FF170900"
+                                label-caret="FF001E21" font="NunitoBlack_ttf" label-text="B0FFFFFF"
+                                opacity-value="gui:master_pitch_held"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="88.9655%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" decimal-places="2" parameter="master_pitch"
+                                custom-label="1" label-editing-background="48FFFFFF" opacity="0.5"
+                                upper-case-label="1" text=" " hide-value="1" hide-label="1" postfix=""
+                                label-highlight-background="FF170900" label-caret="FF001E21"
+                                font="NunitoBlack_ttf" label-text="B0FFFFFF"/>
+              </View>
+              <View display="contents" id="Glide">
+                <Hold pos-height="0" input-value="gui:glide_hover" output-value="gui:glide_held"
+                      hold-time-ms="500" hold-value="0.5"/>
+                <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_4_polar_red_png"
+                        num-filmstrip-images="128" pos-x="0%" pos-y="-8%" pos-width="100%"
+                        pos-height="96%" slider-textbox="no-textbox" margin="0" padding="0"
+                        border="0" background-color="00000000" caption="Icon" caption-size="0"
+                        parameter="glide" tooltip="Glide: Causes the notes to smoothly slide from one pitch to the next"
+                        over-value="gui:glide_hover"/>
+                <Image margin="0" padding="0" border="0" background-color="00000000"
+                       pos-x="33.6066%" pos-y="29.5238%" pos-width="33.6066%" pos-height="25.7143%"
+                       image="Icon_Glide_svg" id="Glide Icon" opacity="0.6"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="86.2069%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" decimal-places="2" parameter="glide"
+                                custom-label="1" label-editing-background="48FFFFFF" opacity="0"
+                                upper-case-label="1" text="GLIDE" postfix="" label-highlight-background="FF170900"
+                                label-caret="FF001E21" font="NunitoBlack_ttf" label-text="B0FFFFFF"
+                                opacity-value="gui:glide_held"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="86.2069%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" decimal-places="2" parameter="glide"
+                                custom-label="1" label-editing-background="48FFFFFF" opacity="0.5"
+                                upper-case-label="1" text=" " hide-value="1" hide-label="1" postfix=""
+                                label-highlight-background="FF170900" label-caret="FF001E21"
+                                font="NunitoBlack_ttf" label-text="B0FFFFFF"/>
+              </View>
+              <View display="contents" id="Width">
+                <Hold pos-height="0" input-value="gui:width_hover" output-value="gui:width_held"
+                      hold-time-ms="500" hold-value="0.5"/>
+                <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_4_polar_red_png"
+                        num-filmstrip-images="128" pos-x="0%" pos-y="-8%" pos-width="100%"
+                        pos-height="96%" slider-textbox="no-textbox" margin="0" padding="0"
+                        border="0" background-color="00000000" caption="Icon" caption-size="0"
+                        tooltip="Stereo Width: Widens the stereo image by subtly chorusing and detuning the left and right channels"
+                        parameter="stereo_width" over-value="gui:width_hover"/>
+                <Image margin="0" padding="0" border="0" background-color="00000000"
+                       pos-x="34.8485%" pos-y="33.6066%" pos-width="29.5455%" pos-height="15.5738%"
+                       image="Icon_Width_svg" id="Width Icon" opacity="0.6"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="84.8276%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" decimal-places="2" parameter="stereo_width"
+                                custom-label="1" label-editing-background="48FFFFFF" opacity="0"
+                                upper-case-label="1" text="WIDTH" postfix="" label-highlight-background="FF170900"
+                                label-caret="FF001E21" font="NunitoBlack_ttf" label-text="B0FFFFFF"
+                                opacity-value="gui:width_held"/>
+                <ParameterLabel pos-x="6.2069%" pos-y="84%" pos-width="84.8276%" pos-height="16%"
+                                lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                border="0" background-color="00000000" justification="centred"
+                                stretch="1" editable="1" decimal-places="2" parameter="stereo_width"
+                                custom-label="1" label-editing-background="48FFFFFF" opacity="0.5"
+                                upper-case-label="1" text=" " hide-value="1" hide-label="1" postfix=""
+                                label-highlight-background="FF170900" label-caret="FF001E21"
+                                font="NunitoBlack_ttf" label-text="B0FFFFFF"/>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+      <View margin="0" padding="0" border="0" id="Envelope Section" display="contents"
+            flex-grow="0.699999988079071">
+        <View id="Background">
+          <View id="Left Edge" background-image="Middle_Left_Edge_png" image-placement="stretch"
+                max-width="20"/>
+          <View id="Middle" background-image="Middle_Panel_png" image-placement="stretch"/>
+          <View id="Right Edge" background-image="Middle_Right_Edge_png" image-placement="stretch"
+                max-width="20"/>
+        </View>
+        <View id="Position">
+          <View id="Left Edge" max-width="11"/>
+          <View id="Middle" display="contents">
+            <View pos-x="0%" pos-y="2%" pos-width="100%" pos-height="98%" margin="0"
+                  padding="0" border="0" background-color="00000000" display="tabbed"
+                  tab-selected="tab-selected:value-2" id="Oscilloscope" tab-height="0">
+              <View background-color="00000000" margin="0" padding="0" border="0"
+                    id="Oscilloscope Hidden"/>
+              <Plot pos-x="0%" pos-y="21.9192%" pos-width="100%" pos-height="40.202%"
+                    source="oscilloscope" background-color="00000000" margin="0"
+                    padding="0" border="0" plot-gradient="none(0% 40ffffff,52% 15ffffff,100% 00ffffff)"
+                    line-width="0%" rounded-corners="1"/>
+            </View>
+            <View id="Envelopes" margin="0" padding="0" border="0" background-color="00000000"
+                  pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" display="tabbed"
+                  tab-height="0" tab-selected="tab-selected:value-1">
+              <EnvelopeEditor RNBO-buffer="envBuffer1" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" playhead-size-max="5.6" line-width-max="4.5"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+              <EnvelopeEditor RNBO-buffer="envBuffer2" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" line-width-max="4.5" playhead-size-max="5.6"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+              <EnvelopeEditor RNBO-buffer="envBuffer3" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" line-width-max="4.5" playhead-size-max="5.6"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+              <EnvelopeEditor RNBO-buffer="envBuffer4" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" line-width-max="4.5" playhead-size-max="5.6"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+              <EnvelopeEditor RNBO-buffer="envBuffer5" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" line-width-max="4.5" playhead-size-max="5.6"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+              <EnvelopeEditor RNBO-buffer="envBuffer6" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" line-width-max="4.5" playhead-size-max="5.6"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+              <EnvelopeEditor RNBO-buffer="envBuffer7" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" line-width-max="4.5" playhead-size-max="5.6"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+              <EnvelopeEditor RNBO-buffer="envBuffer8" background-color="00000000" line-width="1.3%"
+                              handle-size="3%" margin="0" padding="4" border="0" line="74FFFFFF"
+                              handle-normal="FFFFFFFF" handle-down="FFE6C0C0" handle-over="FFECDEDE"
+                              Playhead-meter-buffer="meters" Playhead-meter-index="0" playhead-size="2.6%"
+                              tooltip="Envelope: There are 8 separate envelopes, one for each of the main knobs below. Double click to create or delete nodes"
+                              line-width-min="3.6" playhead-size-min="5" handle-size-min="5.2"
+                              handle-size-max="5.7" line-width-max="4.5" playhead-size-max="5.6"
+                              lookAndFeel="PopupMenuLookAndFeel" record-armed="FFEA1414"/>
+            </View>
+            <View id="Sequencer" flex-direction="column" visible="0">
+              <View id="Editors" display="contents">
+                <Evaluate id="Set Scale Constrain Mode" input-a-value="sequence:scale"
+                          expression="greater_than(a,0)*(2-b)" output-value-1="sequence:enable_scale_constrain"
+                          input-b-value="sequence:always_snap_scale"/>
+                <View pos-x="1.15702%" pos-y="4.31267%" pos-width="97.8512%" pos-height="94.6092%"
+                      tab-height="0" display="tabbed" parameter="enable_sequence_id"
+                      id="Midi Editors">
+                  <MidiEditor midi-state-index="0" note-colour="FFE4898A" background-colour="6E232323"
+                              white-note-colour="A6BEBEBE" editor-key-value="sequence:key"
+                              editor-scale-value="sequence:scale" editor-snap-enabled-value="sequence:quantize"
+                              grid-white-note-highlighted-colour="00000000" grid-black-note-highlighted-colour="00000000"
+                              white-note-highlighted-colour="FFBEBEBE" black-note-highlighted-colour="FF141414"
+                              black-note-colour="DF141414" playhead-colour="5DFFFFFF" tooltip="MIDI Editor: Double-click to add or remove notes from the editor. Drag vertically on the left-hand ruler to scroll up and down, drag horizontally on the left-hand ruler to zoom in and out horizontally. Drag horizontally on the top ruler to scroll left and right, drag vertically on the top ruler to zoom in and out vertically\n\nKeyboard Shortcuts:\n\nControl + drag = snaps to 'half' values (1/32 note grid)\nHold option key while dragging = snaps to triplet values (1/24 note grid)\nHold option key before drag = duplicate selection\nCommand or Control + drag up and down = adjust velocity\nShift + A = selects arrow tool, Shift + S = toggles split tool, Shift + D = toggles draw tool, Shift + E = toggles expression tool"
+                              panic-value="sequence:panic" playback-enabled-value="sequence:playback_enabled"
+                              grid-line-colour-1="FF474747" corner-radius="2%" drag-and-drop-colour="2EFFFFFF"
+                              convert-midi-files-value="sequence:convert_midi_files" loop-enabled-colour="FFE4898A"
+                              loop-outline-colour="FF4B4B4B" playhead-hover-colour="A0FFFFFF"
+                              disable-drag-and-drop-value="sequence:is_dragging" brush-triggers-sound-value="editor:brush_triggers_sound"
+                              show-velocity-bars-on-notes="1" show-note-names-on-notes="0"
+                              grid-black-note-colour="841B1717" grid-white-note-colour="00FFFFFF"
+                              expression-select-value="gui:select_expression" expression-defaults="0,0,0,0,0,0,0,0,63,0,0,0,0,63,63"
+                              number-of-expressions="15" zoom-to-fit-value="sequence:zoom_to_fit"
+                              mute-parameter-enabled-value="1" mute-parameter-id="enable_sequence_id"
+                              mute-parameter-index="0" continue-held-notes-value="editor:allow_held_notes_to_finish"
+                              current-tool-value="sequence:current_tool" scale-snap-enabled-value="sequence:scale_snap"
+                              capture-output-value="panel:enable" flash-preset-name-value="gui:flash_preset0"
+                              hud-background-colour="AD3C3435" capture-bars-value="sequence:capture_bars"
+                              expression-lollipop-colour="FF625357" dice-mode-value="sequence:expression_dice_mode"
+                              velocity-mode-value="sequence:velocity_mode" audition-while-editing-value="editor:audition_while_editing"
+                              maximise-value="menu:Maximize_Sequencers" maximize-button-colour="B36D6566"/>
+                  <MidiEditor midi-state-index="1" note-colour="FFE4898A" background-colour="6E232323"
+                              white-note-colour="A6BEBEBE" editor-key-value="sequence:key"
+                              editor-scale-value="sequence:scale" editor-snap-enabled-value="sequence:quantize"
+                              grid-white-note-highlighted-colour="00000000" grid-black-note-highlighted-colour="00000000"
+                              white-note-highlighted-colour="FFBEBEBE" black-note-highlighted-colour="FF141414"
+                              black-note-colour="DF141414" playhead-colour="5DFFFFFF" tooltip="MIDI Editor: Double-click to add or remove notes from the editor. Drag vertically on the left-hand ruler to scroll up and down, drag horizontally on the left-hand ruler to zoom in and out horizontally. Drag horizontally on the top ruler to scroll left and right, drag vertically on the top ruler to zoom in and out vertically\n\nKeyboard Shortcuts:\n\nControl + drag = snaps to 'half' values (1/32 note grid)\nHold option key while dragging = snaps to triplet values (1/24 note grid)\nHold option key before drag = duplicate selection\nCommand or Control + drag up and down = adjust velocity\nShift + A = selects arrow tool, Shift + S = toggles split tool, Shift + D = toggles draw tool, Shift + E = toggles expression tool"
+                              panic-value="sequence:panic" playback-enabled-value="sequence:playback_enabled"
+                              grid-line-colour-1="FF474747" corner-radius="2%" drag-and-drop-colour="2EFFFFFF"
+                              convert-midi-files-value="sequence:convert_midi_files" loop-enabled-colour="FFE4898A"
+                              loop-outline-colour="FF4B4B4B" playhead-hover-colour="A0FFFFFF"
+                              disable-drag-and-drop-value="sequence:is_dragging" brush-triggers-sound-value="editor:brush_triggers_sound"
+                              show-velocity-bars-on-notes="1" show-note-names-on-notes="0"
+                              grid-black-note-colour="841B1717" grid-white-note-colour="00FFFFFF"
+                              expression-select-value="gui:select_expression" expression-defaults="0,0,0,0,0,0,0,0,63,0,0,0,0,63,63"
+                              number-of-expressions="15" zoom-to-fit-value="sequence:zoom_to_fit"
+                              mute-parameter-enabled-value="1" mute-parameter-id="enable_sequence_id"
+                              mute-parameter-index="1" continue-held-notes-value="editor:allow_held_notes_to_finish"
+                              current-tool-value="sequence:current_tool" scale-snap-enabled-value="sequence:scale_snap"
+                              capture-output-value="panel:enable" flash-preset-name-value="gui:flash_preset1"
+                              hud-background-colour="AD3C3435" capture-bars-value="sequence:capture_bars"
+                              expression-lollipop-colour="FF625357" dice-mode-value="sequence:expression_dice_mode"
+                              velocity-mode-value="sequence:velocity_mode" audition-while-editing-value="editor:audition_while_editing"
+                              maximise-value="menu:Maximize_Sequencers" maximize-button-colour="B36D6566"/>
+                  <MidiEditor midi-state-index="2" note-colour="FFE4898A" background-colour="6E232323"
+                              white-note-colour="A6BEBEBE" editor-key-value="sequence:key"
+                              editor-scale-value="sequence:scale" editor-snap-enabled-value="sequence:quantize"
+                              grid-white-note-highlighted-colour="00000000" grid-black-note-highlighted-colour="00000000"
+                              white-note-highlighted-colour="FFBEBEBE" black-note-highlighted-colour="FF141414"
+                              black-note-colour="DF141414" playhead-colour="5DFFFFFF" tooltip="MIDI Editor: Double-click to add or remove notes from the editor. Drag vertically on the left-hand ruler to scroll up and down, drag horizontally on the left-hand ruler to zoom in and out horizontally. Drag horizontally on the top ruler to scroll left and right, drag vertically on the top ruler to zoom in and out vertically\n\nKeyboard Shortcuts:\n\nControl + drag = snaps to 'half' values (1/32 note grid)\nHold option key while dragging = snaps to triplet values (1/24 note grid)\nHold option key before drag = duplicate selection\nCommand or Control + drag up and down = adjust velocity\nShift + A = selects arrow tool, Shift + S = toggles split tool, Shift + D = toggles draw tool, Shift + E = toggles expression tool"
+                              panic-value="sequence:panic" playback-enabled-value="sequence:playback_enabled"
+                              grid-line-colour-1="FF474747" corner-radius="2%" drag-and-drop-colour="2EFFFFFF"
+                              convert-midi-files-value="sequence:convert_midi_files" loop-enabled-colour="FFE4898A"
+                              loop-outline-colour="FF4B4B4B" playhead-hover-colour="A0FFFFFF"
+                              disable-drag-and-drop-value="sequence:is_dragging" brush-triggers-sound-value="editor:brush_triggers_sound"
+                              show-velocity-bars-on-notes="1" show-note-names-on-notes="0"
+                              grid-black-note-colour="841B1717" grid-white-note-colour="00FFFFFF"
+                              expression-select-value="gui:select_expression" expression-defaults="0,0,0,0,0,0,0,0,63,0,0,0,0,63,63"
+                              number-of-expressions="15" zoom-to-fit-value="sequence:zoom_to_fit"
+                              mute-parameter-enabled-value="1" mute-parameter-id="enable_sequence_id"
+                              mute-parameter-index="2" continue-held-notes-value="editor:allow_held_notes_to_finish"
+                              current-tool-value="sequence:current_tool" scale-snap-enabled-value="sequence:scale_snap"
+                              capture-output-value="panel:enable" flash-preset-name-value="gui:flash_preset2"
+                              hud-background-colour="AD3C3435" capture-bars-value="sequence:capture_bars"
+                              expression-lollipop-colour="FF625357" dice-mode-value="sequence:expression_dice_mode"
+                              velocity-mode-value="sequence:velocity_mode" audition-while-editing-value="editor:audition_while_editing"
+                              maximise-value="menu:Maximize_Sequencers" maximize-button-colour="B36D6566"/>
+                  <MidiEditor midi-state-index="3" note-colour="FFE4898A" background-colour="6E232323"
+                              white-note-colour="A6BEBEBE" editor-key-value="sequence:key"
+                              editor-scale-value="sequence:scale" editor-snap-enabled-value="sequence:quantize"
+                              grid-white-note-highlighted-colour="00000000" grid-black-note-highlighted-colour="00000000"
+                              white-note-highlighted-colour="FFBEBEBE" black-note-highlighted-colour="FF141414"
+                              black-note-colour="DF141414" playhead-colour="5DFFFFFF" tooltip="MIDI Editor: Double-click to add or remove notes from the editor. Drag vertically on the left-hand ruler to scroll up and down, drag horizontally on the left-hand ruler to zoom in and out horizontally. Drag horizontally on the top ruler to scroll left and right, drag vertically on the top ruler to zoom in and out vertically\n\nKeyboard Shortcuts:\n\nControl + drag = snaps to 'half' values (1/32 note grid)\nHold option key while dragging = snaps to triplet values (1/24 note grid)\nHold option key before drag = duplicate selection\nCommand or Control + drag up and down = adjust velocity\nShift + A = selects arrow tool, Shift + S = toggles split tool, Shift + D = toggles draw tool, Shift + E = toggles expression tool"
+                              panic-value="sequence:panic" playback-enabled-value="sequence:playback_enabled"
+                              grid-line-colour-1="FF474747" corner-radius="2%" drag-and-drop-colour="2EFFFFFF"
+                              convert-midi-files-value="sequence:convert_midi_files" loop-enabled-colour="FFE4898A"
+                              loop-outline-colour="FF4B4B4B" playhead-hover-colour="A0FFFFFF"
+                              disable-drag-and-drop-value="sequence:is_dragging" brush-triggers-sound-value="editor:brush_triggers_sound"
+                              show-velocity-bars-on-notes="1" show-note-names-on-notes="0"
+                              grid-black-note-colour="841B1717" grid-white-note-colour="00FFFFFF"
+                              expression-select-value="gui:select_expression" expression-defaults="0,0,0,0,0,0,0,0,63,0,0,0,0,63,63"
+                              number-of-expressions="15" zoom-to-fit-value="sequence:zoom_to_fit"
+                              mute-parameter-enabled-value="1" mute-parameter-id="enable_sequence_id"
+                              mute-parameter-index="3" continue-held-notes-value="editor:allow_held_notes_to_finish"
+                              current-tool-value="sequence:current_tool" scale-snap-enabled-value="sequence:scale_snap"
+                              capture-output-value="panel:enable" flash-preset-name-value="gui:flash_preset3"
+                              hud-background-colour="AD3C3435" capture-bars-value="sequence:capture_bars"
+                              expression-lollipop-colour="FF625357" dice-mode-value="sequence:expression_dice_mode"
+                              velocity-mode-value="sequence:velocity_mode" audition-while-editing-value="editor:audition_while_editing"
+                              maximise-value="menu:Maximize_Sequencers" maximize-button-colour="B36D6566"/>
+                  <MidiEditor midi-state-index="4" note-colour="FFE4898A" background-colour="6E232323"
+                              white-note-colour="A6BEBEBE" editor-key-value="sequence:key"
+                              editor-scale-value="sequence:scale" editor-snap-enabled-value="sequence:quantize"
+                              grid-white-note-highlighted-colour="00000000" grid-black-note-highlighted-colour="00000000"
+                              white-note-highlighted-colour="FFBEBEBE" black-note-highlighted-colour="FF141414"
+                              black-note-colour="DF141414" playhead-colour="5DFFFFFF" tooltip="MIDI Editor: Double-click to add or remove notes from the editor. Drag vertically on the left-hand ruler to scroll up and down, drag horizontally on the left-hand ruler to zoom in and out horizontally. Drag horizontally on the top ruler to scroll left and right, drag vertically on the top ruler to zoom in and out vertically\n\nKeyboard Shortcuts:\n\nControl + drag = snaps to 'half' values (1/32 note grid)\nHold option key while dragging = snaps to triplet values (1/24 note grid)\nHold option key before drag = duplicate selection\nCommand or Control + drag up and down = adjust velocity\nShift + A = selects arrow tool, Shift + S = toggles split tool, Shift + D = toggles draw tool, Shift + E = toggles expression tool"
+                              panic-value="sequence:panic" playback-enabled-value="sequence:playback_enabled"
+                              grid-line-colour-1="FF474747" corner-radius="2%" drag-and-drop-colour="2EFFFFFF"
+                              convert-midi-files-value="sequence:convert_midi_files" loop-enabled-colour="FFE4898A"
+                              loop-outline-colour="FF4B4B4B" playhead-hover-colour="A0FFFFFF"
+                              disable-drag-and-drop-value="sequence:is_dragging" brush-triggers-sound-value="editor:brush_triggers_sound"
+                              show-velocity-bars-on-notes="1" show-note-names-on-notes="0"
+                              grid-black-note-colour="841B1717" grid-white-note-colour="00FFFFFF"
+                              expression-select-value="gui:select_expression" expression-defaults="0,0,0,0,0,0,0,0,63,0,0,0,0,63,63"
+                              number-of-expressions="15" zoom-to-fit-value="sequence:zoom_to_fit"
+                              mute-parameter-enabled-value="1" mute-parameter-id="enable_sequence_id"
+                              mute-parameter-index="4" continue-held-notes-value="editor:allow_held_notes_to_finish"
+                              current-tool-value="sequence:current_tool" scale-snap-enabled-value="sequence:scale_snap"
+                              capture-output-value="panel:enable" flash-preset-name-value="gui:flash_preset4"
+                              hud-background-colour="AD3C3435" capture-bars-value="sequence:capture_bars"
+                              expression-lollipop-colour="FF625357" dice-mode-value="sequence:expression_dice_mode"
+                              velocity-mode-value="sequence:velocity_mode" audition-while-editing-value="editor:audition_while_editing"
+                              maximise-value="menu:Maximize_Sequencers" maximize-button-colour="B36D6566"/>
+                  <MidiEditor midi-state-index="5" note-colour="FFE4898A" background-colour="6E232323"
+                              white-note-colour="A6BEBEBE" editor-key-value="sequence:key"
+                              editor-scale-value="sequence:scale" editor-snap-enabled-value="sequence:quantize"
+                              grid-white-note-highlighted-colour="00000000" grid-black-note-highlighted-colour="00000000"
+                              white-note-highlighted-colour="FFBEBEBE" black-note-highlighted-colour="FF141414"
+                              black-note-colour="DF141414" playhead-colour="5DFFFFFF" tooltip="MIDI Editor: Double-click to add or remove notes from the editor. Drag vertically on the left-hand ruler to scroll up and down, drag horizontally on the left-hand ruler to zoom in and out horizontally. Drag horizontally on the top ruler to scroll left and right, drag vertically on the top ruler to zoom in and out vertically\n\nKeyboard Shortcuts:\n\nControl + drag = snaps to 'half' values (1/32 note grid)\nHold option key while dragging = snaps to triplet values (1/24 note grid)\nHold option key before drag = duplicate selection\nCommand or Control + drag up and down = adjust velocity\nShift + A = selects arrow tool, Shift + S = toggles split tool, Shift + D = toggles draw tool, Shift + E = toggles expression tool"
+                              panic-value="sequence:panic" playback-enabled-value="sequence:playback_enabled"
+                              grid-line-colour-1="FF474747" corner-radius="2%" drag-and-drop-colour="2EFFFFFF"
+                              convert-midi-files-value="sequence:convert_midi_files" loop-enabled-colour="FFE4898A"
+                              loop-outline-colour="FF4B4B4B" playhead-hover-colour="A0FFFFFF"
+                              disable-drag-and-drop-value="sequence:is_dragging" brush-triggers-sound-value="editor:brush_triggers_sound"
+                              show-velocity-bars-on-notes="1" show-note-names-on-notes="0"
+                              grid-black-note-colour="841B1717" grid-white-note-colour="00FFFFFF"
+                              expression-select-value="gui:select_expression" expression-defaults="0,0,0,0,0,0,0,0,63,0,0,0,0,63,63"
+                              number-of-expressions="15" zoom-to-fit-value="sequence:zoom_to_fit"
+                              mute-parameter-enabled-value="1" mute-parameter-id="enable_sequence_id"
+                              mute-parameter-index="5" continue-held-notes-value="editor:allow_held_notes_to_finish"
+                              current-tool-value="sequence:current_tool" scale-snap-enabled-value="sequence:scale_snap"
+                              capture-output-value="panel:enable" flash-preset-name-value="gui:flash_preset5"
+                              hud-background-colour="AD3C3435" capture-bars-value="sequence:capture_bars"
+                              expression-lollipop-colour="FF625357" dice-mode-value="sequence:expression_dice_mode"
+                              velocity-mode-value="sequence:velocity_mode" audition-while-editing-value="editor:audition_while_editing"
+                              maximise-value="menu:Maximize_Sequencers" maximize-button-colour="B36D6566"/>
+                </View>
+              </View>
+              <View max-height="0" id="Playheads">
+                <Playhead id="root" playhead-uid="Playhead_root" toggle-play-from-start-value="sequence:root_play"
+                          tempo-value="sequence:root_tempo"/>
+                <Playhead playhead-index="0" activate-value="panel:enable" playhead-uid="Playhead_seq0"
+                          id="seq0" midi-state-index="0" speed-value="sequence:speed_ranged1"/>
+                <Playhead playhead-index="0" activate-value="panel:enable" playhead-uid="Playhead_seq1"
+                          id="seq1" midi-state-index="1" speed-value="sequence:speed_ranged2"/>
+                <Playhead playhead-index="0" activate-value="panel:enable" playhead-uid="Playhead_seq2"
+                          id="seq2" midi-state-index="2" speed-value="sequence:speed_ranged3"/>
+                <Playhead playhead-index="0" activate-value="panel:enable" playhead-uid="Playhead_seq3"
+                          id="seq3" midi-state-index="3" speed-value="sequence:speed_ranged4"/>
+                <Playhead playhead-index="0" activate-value="panel:enable" playhead-uid="Playhead_seq4"
+                          id="seq4" midi-state-index="4" speed-value="sequence:speed_ranged5"/>
+                <Playhead playhead-index="0" activate-value="panel:enable" playhead-uid="Playhead_seq5"
+                          id="seq5" midi-state-index="5" speed-value="sequence:speed_ranged6"/>
+              </View>
+            </View>
+          </View>
+          <View id="Right Edge" max-width="9"/>
+        </View>
+      </View>
+      <View margin="0" padding="0" border="0" id="Lower Section" flex-grow="1.25"
+            max-height="386" display="contents">
+        <View id="Background" flex-direction="column">
+          <View id="Main Background">
+            <View id="Left Edge" background-image="Lower_Left_Edge_png" image-placement="stretch"
+                  max-width="20"/>
+            <View id="Middle" background-image="Lower_Panel_png" image-placement="stretch"/>
+            <View id="Right Edge" background-image="Lower_Right_Edge_png" image-placement="stretch"
+                  max-width="20"/>
+          </View>
+          <View id="Bottom Edge" max-height="20">
+            <View id="Left Edge" background-image="Bottom_Left_Corner_png" image-placement="stretch"
+                  max-width="20"/>
+            <View id="Middle" background-image="Bottom_Edge_png" image-placement="stretch"/>
+            <View id="Right Edge" background-image="Bottom_Right_Corner_png" image-placement="stretch"
+                  max-width="20"/>
+          </View>
+        </View>
+        <View id="Controls" pos-x="1.5%" pos-y="3.38983%" pos-width="96.5%"
+              pos-height="91%" margin="0" padding="0" border="0" background-color="00000000"
+              display="tabbed" tab-height="0" view-aspect="3.5">
+          <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+                background-color="00000000" background-image="Knob_Panel_png"
+                image-placement="stretch">
+            <View id="Synth Section" margin="0" padding="0" border="0" background-color="00000000"
+                  display="contents" pos-x="3.9%" pos-y="0%" pos-width="58.6%"
+                  pos-height="100%" dont-snap-to-pixels="1">
+              <View id="Controls" pos-x="0%" pos-y="2.92208%" pos-width="100%" pos-height="94.4805%"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    display="contents" dont-snap-to-pixels="1">
+                <View pos-x="2.8481%" pos-width="15.8228%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="1" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="0" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="p1_punch" tooltip="Punch: Controls the amount of pitch modulation from the MSEG assigned to this control"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,0),0,0.5)"
+                            output-value-1="knob_label:opacity1" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="p1_punch" upper-case-label="1" text="PUNCH" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity1"
+                                  opacity="0.5"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="62.8866%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Icon"
+                          caption-size="0" parameter="t1_pitch" tooltip="Pitch: Adjusts the pitch of the Kick engine"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         pos-x="38%" pos-y="72.1649%" pos-width="26%" pos-height="6.18557%"
+                         image="Icon_Note_svg" id="Knob Icon" dont-snap-to-pixels="1"
+                         opacity="0.6"/>
+                  <ParameterLabel pos-x="11%" pos-y="89%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="t1_pitch" opacity="0.5" upper-case-label="1" hide-value="1"
+                                  hide-label="1" text=" " custom-label="1" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" font="NunitoBlack_ttf" label-editing-background="48FFFFFF"
+                                  label-text="B0FFFFFF"/>
+                </View>
+                <View pos-x="19.9052%" pos-width="15.8228%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="2" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="1" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="p2_wt_pos" tooltip="Wavetable Position: Sets the playback position of the wavetable used for the Kick engine&#8217;s main oscillator"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,1),0,0.5)"
+                            output-value-1="knob_label:opacity2" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="p2_wt_pos" upper-case-label="1" text="TABLE" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity2"
+                                  opacity="0.5"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="62.8866%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Icon"
+                          caption-size="0" parameter="t2_select_buffer" tooltip="Select Wavetable: Selects the wavetable used for the Kick engine&#8217;s main oscillator"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <ParameterLabel pos-x="11%" pos-y="89%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="t2_select_buffer" opacity="0.5" upper-case-label="1"
+                                  hide-value="1" hide-label="1" text=" " custom-label="1" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" font="NunitoBlack_ttf" label-editing-background="48FFFFFF"
+                                  label-text="B0FFFFFF"/>
+                  <Plot source="rnbob-buffer-wt_display_synced" always-plot="1" line-width="15%"
+                        plot-fill-color="00000000" plot-color="FFFFFFFF" background-color="00000000"
+                        margin="0" padding="0" border="0" rounded-corners="0" pos-x="42.5%"
+                        pos-y="72.5086%" pos-width="18%" pos-height="5.84192%" id="wavetable"
+                        opacity="0.6" scaled="1" always-plot-Hz="30" dont-snap-to-pixels="1"/>
+                </View>
+                <View pos-x="36.8088%" pos-width="15.8228%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="3" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="2" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="p3_drive" tooltip="Drive: Controls the amount of saturation. This control has an effect on both engines"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,2),0,0.5)"
+                            output-value-1="knob_label:opacity3" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="p3_drive" upper-case-label="1" text="DRIVE" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity3"
+                                  opacity="0.5"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="62.8866%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Icon"
+                          caption-size="0" parameter="t3_filter" tooltip="Drive Filter: Adjusts the amount of filtering in the drive section. This control has an effect on both engines"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         pos-x="42%" pos-y="72.5086%" pos-width="21%" pos-height="5.49828%"
+                         image="Lower_Filter_icon_png" id="Knob Icon" dont-snap-to-pixels="1"/>
+                  <ParameterLabel pos-x="11%" pos-y="89%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="t3_filter" opacity="0.5" upper-case-label="1" hide-value="1"
+                                  hide-label="1" text=" " custom-label="1" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" font="NunitoBlack_ttf" label-editing-background="48FFFFFF"
+                                  label-text="B0FFFFFF"/>
+                </View>
+                <View pos-x="54.0284%" pos-width="15.8228%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="4" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="3" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="p4_buzz" tooltip="Buzz: Adds a buzzy, grinding sound on top of the kick simulating a torn speaker cone"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,3),0,0.5)"
+                            output-value-1="knob_label:opacity4" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="p4_buzz" upper-case-label="1" text="BUZZ" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity4"
+                                  opacity="0.5"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="62.8866%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Icon"
+                          caption-size="0" parameter="t4_buzz_filter" tooltip="Buzz Tone: Adjusts the tone of the buzz sound"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         pos-x="38%" pos-y="72.5086%" pos-width="26%" pos-height="6.18557%"
+                         image="Icon_Dirt_svg" id="Knob Icon" dont-snap-to-pixels="1"
+                         opacity="0.6"/>
+                  <ParameterLabel pos-x="11%" pos-y="89.0034%" pos-width="81%" pos-height="6.52921%"
+                                  lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                                  border="0" background-color="00000000" justification="centred"
+                                  stretch="1" editable="1" decimal-places="2" parameter="t4_buzz_filter"
+                                  opacity="0.5" upper-case-label="1" hide-value="1" hide-label="1"
+                                  text=" " custom-label="1" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" font="NunitoBlack_ttf" label-editing-background="48FFFFFF"
+                                  label-text="B0FFFFFF"/>
+                </View>
+                <View pos-x="70.9321%" pos-width="15.8228%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="5" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="4" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="p5_level" tooltip="Level: Controls the volume of the Kick engine"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,4),0,0.5)"
+                            output-value-1="knob_label:opacity5" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="p5_level" upper-case-label="1" text="LEVEL" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity5"
+                                  opacity="0.5"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="62.8866%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Icon"
+                          caption-size="0" parameter="t5_fm_depth" tooltip="FM: Modulates the frequency of the Kick engine using an oscillator to produce a richer tone"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         pos-x="39%" pos-y="72.1649%" pos-width="25%" pos-height="6.52921%"
+                         image="Icon_FM_svg" id="Knob Icon" dont-snap-to-pixels="1" opacity="0.6"/>
+                  <ParameterLabel pos-x="11%" pos-y="89%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="t5_fm_depth" opacity="0.5" upper-case-label="1" hide-value="1"
+                                  hide-label="1" text=" " custom-label="1" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" font="NunitoBlack_ttf" label-editing-background="48FFFFFF"
+                                  label-text="B0FFFFFF"/>
+                </View>
+              </View>
+            </View>
+            <View id="Sample Section" margin="0" padding="0" border="0" background-color="00000000"
+                  display="contents" pos-x="65.4%" pos-y="0%" pos-width="29.8%"
+                  pos-height="100%" dont-snap-to-pixels="1">
+              <View id="Controls" pos-x="0%" pos-y="2.92208%" pos-width="100%" pos-height="94.4805%"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    display="contents" dont-snap-to-pixels="1">
+                <View pos-x="0%" pos-width="31.677%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="6" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="5" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="l1_detune" tooltip="Detune: Detunes the voices of the supersaws. If Layer Mode is set to &#8216;Noise&#8217; then this control adjusts the amount of &#8216;static&#8217;; if Layer Mode is &#8216;FM&#8217; then this control sets the amount of feedback in the FM algorithm"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,5),0,0.5)"
+                            output-value-1="knob_label:opacity7" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="l1_detune" upper-case-label="1" text="PUNCH" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity7"
+                                  opacity="0.5" label-file="Detune_Knob_Labels_txt" label-parameter="layer_mode"/>
+                </View>
+                <View pos-x="33.2298%" pos-width="31.677%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="7" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="6" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="l2_filter" tooltip="Filter: Adjusts the filter amount"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,6),0,0.5)"
+                            output-value-1="knob_label:opacity8" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="l2_filter" upper-case-label="1" text="FILTER" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity8"
+                                  opacity="0.5"/>
+                </View>
+                <View pos-x="66.7702%" pos-width="31.677%" pos-height="100%" id="Control Bundle"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      display="contents" view-aspect="0.5" tab-height="0" dont-snap-to-pixels="1"
+                      pos-y="0%">
+                  <GlowingRadioButton RNBO-buffer="meters" buffer-index="8" normal-image="Tab_Normal_png"
+                                      down-image="Tab_Down_png" pos-x="13.5%" pos-y="1.03093%" pos-width="74%"
+                                      pos-height="10.9966%" background-color="00000000" margin="0"
+                                      padding="0" border="0" glow-min="0.5" glow-max="1" over-image="Tab_Over_png"
+                                      button-radio-group="1" button-radio-value="7" trigger-on-mouse-down="1"
+                                      property="tab-selected:value-1" tooltip="Select Envelope: Displays the MSEG (Multi-Segment Envelope Generator) for the control below"
+                                      dont-snap-to-pixels="1"/>
+                  <Slider slider-type="rotary-horizontal-vertical" filmstrip="knob_2_red_png"
+                          num-filmstrip-images="128" pos-x="10%" pos-y="23.0241%" pos-width="82%"
+                          pos-height="25.4296%" slider-textbox="no-textbox" margin="0"
+                          padding="0" border="0" background-color="00000000" caption="Teardrop"
+                          caption-size="0" parameter="layer_level" tooltip="Level: Controls the volume of the Layer engine"
+                          dont-snap-to-pixels="1" sensitivity="500"/>
+                  <Evaluate input-a-value="tab-selected:value-1" expression="mix(equal_to(a,7),0,0.5)"
+                            output-value-1="knob_label:opacity9" pos-width="0%" pos-height="0%"/>
+                  <ParameterLabel pos-x="11%" pos-y="51.4%" pos-width="81%" pos-height="6.4%" lookAndFeel="CustomLookAndFeel"
+                                  font-size="13" margin="0" padding="0" border="0" background-color="00000000"
+                                  justification="centred" stretch="1" editable="1" decimal-places="2"
+                                  parameter="layer_level" upper-case-label="1" text="LEVEL" label-highlight-background="FF170900"
+                                  label-caret="FF001E21" dont-snap-to-pixels="1" font="NunitoBlack_ttf"
+                                  label-editing-background="48FFFFFF" opacity-value="knob_label:opacity9"
+                                  opacity="0.5"/>
+                </View>
+              </View>
+              <Slider id="Layer Mode Buttons" parameter="layer_mode" pos-x="71.118%"
+                      pos-y="72.0779%" pos-width="13.354%" pos-height="7.14286%" slider-type="inc-dec-buttons"
+                      slider-textbox="no-textbox" lookAndFeel="CustomLookAndFeel" background-color="00000000"
+                      margin="0" padding="0" border="0" tooltip="Select Mode: Selects the mode for the Layer engine. The first 10 modes make adjustments to the intervals between the 2 supersaw notes and also change the amount of internal FM modulation from the Kick engine, adding some extra dirt to the sound. There are 2 extra modes: &#8216;Noise&#8217;, a simple noise oscillator with a control for &#8216;static&#8217; and &#8216;FM&#8217; a simple FM operator with feedback that is connected to the output of the Kick engine"
+                      disable-scroll-wheel="1"/>
+              <Text text="MODE:" pos-x="6.21118%" pos-y="72.7273%" pos-width="21.4286%"
+                    pos-height="6.16883%" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                    font="NunitoBlack_ttf" label-text="FFEFBDBE" id="Sample Label"
+                    dont-snap-to-pixels="1"/>
+              <ParameterLabel id="Layer Mode Label" pos-x="27.9503%" pos-y="72.7273%" pos-width="35.4037%"
+                              pos-height="6.16883%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                              background-color="00000000" parameter="layer_mode" value-only="1"
+                              upper-case-value="1" font="NunitoBlack_ttf"/>
+              <PopupMenu id="Layer Mode" margin="0" padding="0" border="0" pos-x="8.69565%"
+                         pos-y="69.4805%" pos-width="56.8323%" pos-height="12.3377%" background-color="00000000"
+                         combo-text="00FFFFFF" parameter="layer_mode" lookAndFeel="PopupMenuLookAndFeel"
+                         combo-button="00FFFFFF" title="Select Mode:" tooltip="Select Mode: Selects the mode for the Layer engine. The first 10 modes make adjustments to the intervals between the 2 supersaw notes and also changes the amount of internal FM modulation from the Kick engine, adding some extra dirt to the sound. There are 2 extra modes: &#8216;Noise&#8217;, a simple noise oscillator with a control for &#8216;static&#8217; and &#8216;FM&#8217; a simple FM operator with feedback that is connected to the output of the Kick engine"/>
+            </View>
+            <ImageButton pos-x="0%" pos-y="34.0909%" pos-width="4.44033%" pos-height="27.2727%"
+                         momentary="1" value="misc:value-1" id="Randomize Wavetable" normal-image="Kick_Title_Button_Normal_png"
+                         down-image="Kick_Title_Button_Normal_png" dont-snap-to-pixels="1"/>
+            <ImageButton pos-x="95.3747%" pos-y="31.4935%" pos-width="4.62535%" pos-height="30.1948%"
+                         momentary="1" value="misc:value-2" id="Randomize Sample" normal-image="Layer_Title_Button_Normal_png"
+                         down-image="Layer_Title_Button_Normal_png" dont-snap-to-pixels="1"/>
+            <ImageButton pos-x="0%" pos-y="62.6623%" pos-width="4.34783%" pos-height="12.013%"
+                         margin="0" padding="0" border="0" normal-image="Bypass_Off_png"
+                         down-image="Bypass_On_png" background-color="00000000" parameter="kick_bypass"
+                         id="Synth Bypass" tooltip="Bypass Kick: Bypasses the Kick engine"
+                         dont-snap-to-pixels="1"/>
+            <ImageButton pos-x="96.1147%" pos-y="62.6623%" pos-width="4.34783%" pos-height="12.013%"
+                         margin="0" padding="0" border="0" normal-image="Bypass_Off_png"
+                         down-image="Bypass_On_png" background-color="00000000" parameter="layer_bypass"
+                         id="Sample Bypass" tooltip="Bypass Layer: Bypasses the Layer engine"
+                         dont-snap-to-pixels="1"/>
+          </View>
+        </View>
+        <View display="tabbed" margin="0" padding="0" border="0" background-color="00000000"
+              pos-x="95.9%" pos-y="90.31%" pos-width="3.7%" pos-height="7.4%"
+              tab-height="0" id="Resize Corner" tab-selected="visibility:value-2"
+              dont-snap-to-pixels="1" min-height="0.0" visibility="system:is-desktop">
+          <Image margin="0" padding="0" border="0" background-color="00000000"
+                 pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" id="Blank"/>
+          <Image margin="0" padding="0" border="0" background-color="00000000"
+                 pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" image="Resize_Corner_png"
+                 vertical-justification="bottom" horizontal-justification="right"
+                 stretch-mode="maintain-aspect" id="Corner" min-height="40" opacity="0.6"/>
+        </View>
+        <View pos-x="-0.578512%" pos-y="3.72093%" pos-width="4.46281%" pos-height="9.06977%"
+              id="Top Left Side Menus" display="tabbed" tab-height="0" tab-selected="gui:show_sequencers"
+              pass-mouse-clicks="1">
+          <View id="Envelopes" display="contents">
+            <View id="Down Arrow" pos-x="50%" pos-y="3.22581%" pos-width="58%"
+                  pos-height="64.5161%" display="tabbed" tab-height="0" tab-selected="down_arrow:env_select">
+              <Image margin="0" padding="0" border="0" background-color="00000000"
+                     image="Down_Arrow_png" id="Down Arrow" opacity="0.7"/>
+              <Image margin="0" padding="0" border="0" background-color="00000000"
+                     image="Down_Arrow_png" id="Down Arrow" opacity="0.7"/>
+              <Image margin="0" padding="0" border="0" background-color="00000000"
+                     image="Down_Arrow_Over_png" id="Down Arrow" opacity="0.7"/>
+              <Image margin="0" padding="0" border="0" background-color="00000000"
+                     image="Down_Arrow_Over_png" id="Down Arrow" opacity="0.7"/>
+            </View>
+            <View pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" id="Envelope Selectors"
+                  display="tabbed" tab-height="0">
+              <View display="tabbed" tab-height="0" tab-selected="tab-selected:value-1"
+                    id="Envelope Selectors A">
+                <SubPresetMenu sub-preset-index="1" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer1"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="2" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer2"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="3" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer3"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="4" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer4"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="5" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer5"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="6" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer6"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="7" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer7"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="8" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer8"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+                <SubPresetMenu sub-preset-index="9" presets-folder-name="Envelopes" preset-name="Envelope"
+                               extension="preset" include-envelopes="1" envelope-buffer="envBuffer9"
+                               lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" mouse-value="down_arrow:env_select"
+                               tooltip="Envelope Select: Use this menu to select the preset for the current envelope"/>
+              </View>
+            </View>
+          </View>
+          <View id="Sequencers" display="contents" pass-mouse-clicks="1"/>
+        </View>
+        <View pos-x="0%" pos-y="72.8426%" pos-width="8.09917%" pos-height="25.6345%"
+              flex-direction="column" id="Bottom Left Side Menu" pass-mouse-clicks="1">
+          <View id="Padding" pass-mouse-clicks="1"/>
+          <View max-height="36" min-height="36" pass-mouse-clicks="1">
+            <View id="" display="tabbed" tab-height="0" tab-selected="gui:show_trigger_preset_menu"
+                  pass-mouse-clicks="1" min-height="0.0" max-width="54" min-width="54">
+              <View id="Hidden" display="contents" pass-mouse-clicks="1"/>
+              <View id="Showing" display="contents">
+                <View id="Down Arrow" pos-x="37.037%" pos-y="11.1111%" pos-width="53.7037%"
+                      pos-height="50%" display="tabbed" tab-height="0" tab-selected="down_arrow:trigger_select">
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         image="Down_Arrow_png" id="Down Arrow" opacity="0.7"/>
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         image="Down_Arrow_png" id="Down Arrow" opacity="0.7"/>
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         image="Down_Arrow_Over_png" id="Down Arrow" opacity="0.7"/>
+                  <Image margin="0" padding="0" border="0" background-color="00000000"
+                         image="Down_Arrow_Over_png" id="Down Arrow" opacity="0.7"/>
+                </View>
+                <SubPresetMenu sub-preset-index="10" presets-folder-name="Strip Presets" preset-name="Strip"
+                               extension="preset" lookAndFeel="FileMenuLookAndFeel" combo-text="00000000"
+                               show-randomize="0" mouse-value="down_arrow:trigger_select" tooltip="Strips Menu: Use this menu to select a preset for the trigger bank"
+                               id="Templates Menu" template-mode="1"/>
+              </View>
+            </View>
+            <View id="Padding" pass-mouse-clicks="1"/>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View id="Options Panel" display="contents" margin="0" padding="0"
+          border="0" background-color="00000000">
+      <View id="Background" flex-direction="column">
+        <View margin="0" padding="0" border="0" id="Global Background" flex-grow="0.4"
+              display="contents" max-height="125">
+          <View id="Background">
+            <View id="Left Edge" background-image="Upper_Left_Edge_png" image-placement="stretch"
+                  max-width="20"/>
+            <View id="Middle" background-image="Upper_Panel_png" image-placement="stretch"/>
+            <View id="Right Edge" background-image="Upper_Right_Edge_png" image-placement="stretch"
+                  max-width="20"/>
+          </View>
+          <ImageButton pos-x="1.07143%" pos-y="0%" pos-width="12.6786%" pos-height="86.9919%"
+                       margin="0" padding="0" border="0" normal-image="Options_Normal_png"
+                       down-image="Options_Down_png" background-color="00000000" id="Show_Options"
+                       value="tab-selected:value-4" tooltip="Options Panel: Displays a panel of additional parameters and sound settings"
+                       horizontal-justification="left" vertical-justification="top"
+                       dont-snap-to-pixels="1" opacity="" vertical-position=""/>
+          <ImageButton pos-x="86.25%" pos-y="0%" pos-width="12.6786%" pos-height="86.9919%"
+                       margin="0" padding="0" border="0" normal-image="Keyboard_Down_png"
+                       down-image="Keyboard_Normal_png" background-color="00000000"
+                       id="Keyboard_View" tooltip="Keyboard / Panel View: Switches the Utility Strip between the on-screen keyboard and the panel view"
+                       onClick="Reveal Utility Strip" opacity="0.9" horizontal-justification="right"
+                       vertical-justification="top" dont-snap-to-pixels="1" parameter="show_panels_view"
+                       value="gui:show_trigger_panel" value-sets-parameter="1"/>
+        </View>
+        <View margin="0" padding="0" border="0" id="Envelope Background" display="contents"
+              flex-grow="0.7">
+          <View id="Background">
+            <View id="Left Edge" background-image="Middle_Left_Edge_No_Crease_png"
+                  image-placement="stretch" max-width="20"/>
+            <View id="Middle" background-image="Middle_Panel_No_Crease_png" image-placement="stretch"/>
+            <View id="Right Edge" background-image="Middle_Right_Edge_No_Crease_png"
+                  image-placement="stretch" max-width="20"/>
+          </View>
+        </View>
+        <View margin="0" padding="0" border="0" id="Lower Background" flex-grow="1.25"
+              max-height="430" display="contents">
+          <View id="Background" flex-direction="column">
+            <View id="Main Background">
+              <View id="Left Edge" background-image="Lower_Left_Edge_No_Crease_png"
+                    image-placement="stretch" max-width="20"/>
+              <View id="Middle" background-image="Lower_Panel_No_Crease_png" image-placement="stretch"/>
+              <View id="Right Edge" background-image="Lower_Right_Edge_No_Crease_png"
+                    image-placement="stretch" max-width="20"/>
+            </View>
+            <View id="Bottom Edge" max-height="20">
+              <View id="Left Edge" background-image="Bottom_Left_Corner_png" image-placement="stretch"
+                    max-width="20"/>
+              <View id="Middle" background-image="Bottom_Edge_png" image-placement="stretch"/>
+              <View id="Right Edge" background-image="Bottom_Right_Corner_png" image-placement="stretch"
+                    max-width="20"/>
+            </View>
+          </View>
+          <View display="tabbed" margin="0" padding="0" border="0" background-color="00000000"
+                pos-x="95.9%" pos-y="90.31%" pos-width="3.7%" pos-height="7.4%"
+                tab-height="0" id="Resize Corner" tab-selected="visibility:value-2"
+                dont-snap-to-pixels="1" min-height="0.0" visibility="system:is-desktop">
+            <Image margin="0" padding="0" border="0" background-color="00000000"
+                   pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" id="Blank"/>
+            <Image margin="0" padding="0" border="0" background-color="00000000"
+                   pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" image="Resize_Corner_png"
+                   vertical-justification="bottom" horizontal-justification="right"
+                   stretch-mode="maintain-aspect" id="Corner" min-height="40" opacity="0.6"/>
+          </View>
+        </View>
+      </View>
+      <SystemInfoLabel margin="0" padding="0" border="0" background-color="00000000"
+                       pos-x="2.41071%" pos-y="95.5801%" pos-width="25.0893%" pos-height="3.03867%"
+                       justification="bottom-left" value-source="osc-port" lookAndFeel="CustomLookAndFeel"
+                       opacity="0.3" id="OSC Port"/>
+      <SystemInfoLabel margin="0" padding="0" border="0" background-color="00000000"
+                       pos-x="75%" pos-y="95.5801%" pos-width="22.0661%" pos-height="3.03867%"
+                       justification="bottom-right" value-source="version-number" lookAndFeel="CustomLookAndFeel"
+                       opacity="0.3" id="Version"/>
+      <View id="Controls" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+            margin="0" padding="0" border="0" background-color="00000000"
+            display="tabbed" tab-height="0" view-aspect="1.4" pass-mouse-clicks="1">
+        <View margin="0" padding="0" border="0" display="flexbox" id="Aspect"
+              background-color="00000000" flex-direction="row" pass-mouse-clicks="1">
+          <View id="Options_Spacer" margin="0" padding="0" border="0" background-color="00000000"
+                flex-direction="column" max-height="800" flex-shrink="0.2" flex-grow="0.2"
+                pass-mouse-clicks="1"/>
+          <View id="Options_Spacer" margin="0" padding="0" border="0" background-color="00000000"
+                flex-direction="column" max-height="800" flex-shrink="0.2" flex-grow="0.2"
+                pass-mouse-clicks="1"/>
+          <View id="Options_Settings" margin="0" padding="0" border="0" background-color="00000000"
+                flex-direction="column" max-height="800">
+            <View id="HIDDEN" max-height="0">
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             parameter="quantize" tooltip="Grid Snapping: When enabled notes will snap to a grid when they are edited"
+                             value="sequence:quantize" value-sets-parameter="1"/>
+                <Text id="Options-Reset Label" text="GRID SNAP" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="17.1815%"
+                      pos-width="61.9691%" pos-height="33.3333%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" pos-y="33.3333%"
+                      opacity="0.55" tooltip="Grid Snapping: When enabled notes will snap to a grid when they are edited"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             parameter="scale_snap" tooltip="Scale Snapping: When enabled notes will snap to the currently selected scale when they are edited"
+                             value="sequence:scale_snap" value-sets-parameter="1"/>
+                <Text id="Options-Reset Label" text="SCALE SNAP" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="17.1815%"
+                      pos-width="61.9691%" pos-height="33.3333%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" pos-y="33.3333%"
+                      opacity="0.55" tooltip="Scale Snapping: When enabled notes will snap to the currently selected scale when they are edited"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <Setting pos-height="0" pos-width="0" value-to-store="sequence:zoom_to_fit"
+                         initialize="1" id="Zoom To Fit"/>
+                <Setting pos-height="0" pos-width="0" value-to-store="gui:hide_utility_strip"
+                         initialize="0" id="Hide Utility Strip"/>
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             tooltip="Zoom To Fit: When enabled the sequencer windows will automatically zoom to fit all notes in the sequence"
+                             value="sequence:zoom_to_fit"/>
+                <Text id="Options-Reset Label" text="ZOOM TO FIT" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="17.1815%"
+                      pos-width="61.9691%" pos-height="33.3333%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" pos-y="33.3333%"
+                      opacity="0.55" tooltip="Zoom To Fit: When enabled the sequencer windows will automatically zoom to fit all notes in the sequence"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             parameter="midi_playback" tooltip="MIDI Notes Trigger Sequences: When enabled incoming MIDI notes can be used to start and stop the sequences"
+                             value="gui:midi_playback_button" value-sets-parameter="1"/>
+                <Text id="Options-Reset Label" text="MIDI NOTES TRIGGER SEQUENCES"
+                      stretch="1" margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0%" pos-width="79.0698%" pos-height="32.7869%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" pos-y="32.7869%"
+                      opacity="0.55" tooltip="MIDI Notes Trigger Sequences: When enabled incoming MIDI notes can be used to start and stop the sequences"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             tooltip="Expression Dice Mode: When enabled the per-note expression levels will apply a set amount of randomisation to that expression, rather than setting the expression directly"
+                             parameter="expression_dice_mode" value="sequence:expression_dice_mode"
+                             value-sets-parameter="1"/>
+                <Text id="Options-Reset Label" text="EXPRESSION DICE MODE" stretch="1"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0.290698%" pos-width="78.7791%" pos-height="33.3333%"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="Expression Dice Mode: When enabled the per-note expression levels will apply a set amount of randomisation to that expression, rather than setting the expression directly"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    border-color="" background-color="00000000">
+                <Text id="Options-Polyphony" text="VELOCITY MODE" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="0.290698%"
+                      pos-y="33.3333%" pos-width="78.7791%" pos-height="33.3333%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                      tooltip="Velocity Mode: Selects 1 of 5 different modes for interpreting the sequences's velocity value:&#10;Normal - Velocity plays exactly as set&#10;Dice Mode Upwards - Velocity randomises between 1 and the set value. Louder notes have more variation; quieter notes stay quiet&#10;Dice Mode Downwards - Velocity randomises between the set value and 127. Quieter notes have more variation; louder notes stay loud&#10;Dice Mode Bidirectional - Velocity randomises between the set value and 64. All notes drift toward the middle&#10;Probability Mode - Set velocity becomes hit probability. Notes either fire at full level or drop entirely"/>
+                <ParameterLabel id="Polyphony Label" pos-x="81.3953%" pos-y="33.3333%" pos-width="19.7674%"
+                                pos-height="33.3333%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                                background-color="00000000" parameter="velocity_mode" value-only="1"
+                                upper-case-value="1" justification="centred-left" decimal-places="0"
+                                value-file="Labels_Velocity_Modes_txt"/>
+                <PopupMenu id="Polyphony" margin="0" padding="0" border="0" pos-x="80.8%"
+                           pos-y="15%" pos-width="18%" pos-height="65%" background-color="00000000"
+                           combo-text="00FFFFFF" parameter="velocity_mode" lookAndFeel="PopupMenuLookAndFeel"
+                           combo-button="00FFFFFF" tooltip="Velocity Mode: Selects 1 of 5 different modes for interpreting the sequences's velocity value:&#10;Normal - Velocity plays exactly as set&#10;Dice Mode Upwards - Velocity randomises between 1 and the set value. Louder notes have more variation, quieter notes stay quiet&#10;Dice Mode Downwards - Velocity randomises between the set value and 127. Quieter notes have more variation; louder notes stay loud&#10;Dice Mode Bidirectional - Velocity randomises between the set value and 64. All notes drift toward the middle&#10;Probability Mode - Set velocity becomes hit probability. Notes either fire at full level or drop entirely"
+                           value="sequence:velocity_mode"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <Setting pos-height="0" pos-width="0" value-to-store="editor:audition_while_editing"
+                         initialize="1" id="Audition While Editing"/>
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             tooltip="Audition While Editing: When enabled notes will be auditioned while they are being edited"
+                             value="editor:audition_while_editing"/>
+                <Text id="Options-Reset Label" text="AUDITION WHILE EDITING" stretch="1"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0.290698%" pos-width="78.7791%" pos-height="33.3333%"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="Audition While Editing: When enabled notes will be auditioned while they are being edited"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    border-color="" background-color="00000000">
+                <Text id="Options-Polyphony" text="KEY" stretch="1" margin="0" padding="0"
+                      border="0" background-color="00000000" pos-x="22.8%" pos-y="32.6923%"
+                      pos-width="56.4%" pos-height="32.6923%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                      tooltip="Key: Sets the key to be used when the sequences are transposed.&#10;When Scale Snap is enabled, drawing and editing tools snap notes to this key"/>
+                <ParameterLabel id="Polyphony Label" pos-x="81.5%" pos-y="33.33%" pos-width="18%"
+                                pos-height="33.33%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                                background-color="00000000" parameter="key" value-only="1" upper-case-value="1"
+                                justification="centred-left" decimal-places="0"/>
+                <PopupMenu id="Polyphony" margin="0" padding="0" border="0" pos-x="80.8%"
+                           pos-y="15%" pos-width="18%" pos-height="65%" background-color="00000000"
+                           combo-text="00FFFFFF" parameter="key" lookAndFeel="PopupMenuLookAndFeel"
+                           combo-button="00FFFFFF" tooltip="Key: Sets the key to be used when the sequences are transposed.&#10;When Scale Snap is enabled, drawing and editing tools snap notes to this key"
+                           value="sequence:key"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    border-color="" background-color="00000000">
+                <Text id="Options-Polyphony" text="SCALE" stretch="1" margin="0" padding="0"
+                      border="0" background-color="00000000" pos-x="22.8%" pos-y="32.6923%"
+                      pos-width="56.4%" pos-height="32.6923%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                      tooltip="Scale: Sets the scale used when sequences are transposed.&#10;When Scale Snap is enabled, drawing and editing tools snap notes to this scale"/>
+                <ParameterLabel id="Polyphony Label" pos-x="81.5%" pos-y="33.33%" pos-width="18%"
+                                pos-height="33.33%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                                background-color="00000000" parameter="key_scale" value-only="1"
+                                upper-case-value="1" justification="centred-left" decimal-places="0"/>
+                <PopupMenu id="Polyphony" margin="0" padding="0" border="0" pos-x="80.8%"
+                           pos-y="15%" pos-width="18%" pos-height="65%" background-color="00000000"
+                           combo-text="00FFFFFF" parameter="key_scale" lookAndFeel="PopupMenuLookAndFeel"
+                           combo-button="00FFFFFF" tooltip="Scale: Sets the scale used when sequences are transposed.&#10;When Scale Snap is enabled, drawing and editing tools snap notes to this scale"
+                           value="sequence:scale"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    border-color="" background-color="00000000">
+                <Text id="Options-Polyphony" text="TRIGGER QUANTIZE" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="22.8%"
+                      pos-y="32.6923%" pos-width="56.4%" pos-height="32.6923%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                      tooltip="Trigger Quantize: Quantises MIDI sequence triggering"/>
+                <ParameterLabel id="Polyphony Label" pos-x="81.5%" pos-y="33.33%" pos-width="18%"
+                                pos-height="33.33%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                                background-color="00000000" parameter="launch_quantize" value-only="1"
+                                upper-case-value="1" justification="centred-left" decimal-places="0"/>
+                <PopupMenu id="Polyphony" margin="0" padding="0" border="0" pos-x="80.8%"
+                           pos-y="15%" pos-width="18%" pos-height="65%" background-color="00000000"
+                           combo-text="00FFFFFF" parameter="launch_quantize" lookAndFeel="PopupMenuLookAndFeel"
+                           combo-button="00FFFFFF" value="sequence:trigger_quantize" tooltip="Trigger Quantize: Quantises MIDI sequence triggering"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             parameter="trigger_legato" tooltip="Trigger Legato: When enabled, playing overlapping notes will not cause the sequence to restart when MIDI triggers are enabled"
+                             value="sequence:trigger_legato"/>
+                <Text id="Options-Reset Label" text="TRIGGER LEGATO" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="0%"
+                      pos-width="79.0698%" pos-height="32.7869%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" pos-y="32.7869%"
+                      opacity="0.55" tooltip="Trigger Legato: When enabled playing overlapping notes will not cause the sequence to restart when MIDI triggers are enabled"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             parameter="lock_sequencer" tooltip="Lock Sequencers: When enabled the sequencers will always be enabled even when they are not visible. You can also enable Lock Sequencers by clicking on the LED on the Show Sequences button on the front panel"
+                             value="gui:lock_sequence_button"/>
+                <Text id="Options-Reset Label" text="LOCK SEQUENCERS ENABLED" stretch="1"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0%" pos-width="79.0698%" pos-height="32.7869%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" pos-y="32.7869%"
+                      opacity="0.55" tooltip="Lock Sequencers: When enabled the sequencers will always be enabled even when they are not visible. You can also enable Lock Sequencers by clicking on the LED on the Show Sequences button on the front panel"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <Setting pos-height="0" pos-width="0" value-to-store="editor:brush_triggers_sound"
+                         initialize="0" id="Draw Triggers Sound"/>
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             tooltip="Audition While Drawing: When enabled new notes will be auditioned when they are added to the sequence using the Draw tool"
+                             value="editor:brush_triggers_sound"/>
+                <Text id="Options-Reset Label" text="AUDITION WHILE DRAWING" stretch="1"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0.290698%" pos-width="78.7791%" pos-height="33.3333%"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="Audition While Drawing: When enabled new notes will be auditioned when they are added to the sequence using the Draw tool"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             tooltip="Allow Held Notes To Finish: When enabled any notes that are currently playing will be allowed to finish naturally when switching between sequences"
+                             value="editor:allow_held_notes_to_finish" parameter="allow_held_notes"/>
+                <Text id="Options-Reset Label" text="ALLOW HELD NOTES TO FINISH" stretch="1"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0.290698%" pos-width="78.7791%" pos-height="33.3333%"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="Allow Held Notes To Finish: When enabled any notes that are currently playing will be allowed to finish naturally when switching between sequences"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             tooltip="Always Snap To Scale: When enabled, the notes in the sequences will always be snapped to the chosen scale, even if they aren't transposed when triggering the sequences with MIDI"
+                             value="sequence:always_snap_scale" parameter="always_snap_scale"/>
+                <Text id="Options-Reset Label" text="ALWAYS SNAP TO SCALE" stretch="1"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0.290698%" pos-width="78.7791%" pos-height="33.3333%"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="Always Snap To Scale: When enabled, the notes in the sequences will always be snapped to the chosen scale, even if they aren't transposed when triggering the sequences with MIDI"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    border-color="" background-color="00000000">
+                <Text id="Options-Polyphony" text="CAPTURE BARS" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="0.290698%"
+                      pos-y="33.3333%" pos-width="78.7791%" pos-height="33.3333%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                      tooltip="Capture Bars: Sets how many bars the capture function captures.&#10;'All' = everything that was played.&#10;'Last' = just the last bar.&#10;'Last 2' = the last 2 bars.&#10;'Last 4' = the last 4 bars"/>
+                <ParameterLabel id="Polyphony Label" pos-x="81.5%" pos-y="33.33%" pos-width="18%"
+                                pos-height="33.33%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                                background-color="00000000" parameter="capture_bars" value-only="1"
+                                upper-case-value="1" justification="centred-left" decimal-places="0"/>
+                <PopupMenu id="Polyphony" margin="0" padding="0" border="0" pos-x="80.8%"
+                           pos-y="15%" pos-width="18%" pos-height="65%" background-color="00000000"
+                           combo-text="00FFFFFF" parameter="capture_bars" lookAndFeel="PopupMenuLookAndFeel"
+                           combo-button="00FFFFFF" tooltip="Capture Bars: Sets how many bars the capture function captures.&#10;'All' = everything that was played.&#10;'Last' = just the last bar.&#10;'Last 2' = the last 2 bars.&#10;'Last 4' = the last 4 bars"
+                           value="sequence:capture_bars"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    border-color="" background-color="00000000">
+                <Evaluate input-a-value="gui:max_snapshots_menu" output-value-1="system:max_parameter_snapshots"
+                          expression="select(a,8,12,16,24,32,48,64)"/>
+                <Text id="Options-Polyphony" text="MAXIMUM SNAPSHOTS" stretch="1" margin="0"
+                      padding="0" border="0" background-color="00000000" pos-x="1.30435%"
+                      pos-y="32.7869%" pos-width="77.8261%" pos-height="32.7869%" lookAndFeel="CustomLookAndFeel"
+                      justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                      tooltip="Maximum Snapshots: Sets the maximum number of snapshots"/>
+                <ParameterLabel id="Polyphony Label" pos-x="81.5%" pos-y="33.33%" pos-width="18%"
+                                pos-height="33.33%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                                background-color="00000000" parameter="max_snapshots" value-only="1"
+                                upper-case-value="1" justification="centred-left" decimal-places="0"/>
+                <PopupMenu id="Polyphony" margin="0" padding="0" border="0" pos-x="80.8%"
+                           pos-y="16.0714%" pos-width="18%" pos-height="67.8571%" background-color="00000000"
+                           combo-text="00FFFFFF" parameter="max_snapshots" lookAndFeel="PopupMenuLookAndFeel"
+                           combo-button="00FFFFFF" title="Polyphony" tooltip="Maximum Snapshots: Sets the maximum number of snapshots"
+                           value="gui:max_snapshots_menu"/>
+              </View>
+              <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                    background-color="00000000">
+                <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                             margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                             pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                             tooltip="Show Panels View: Shows the panels view" parameter="show_panels_view"
+                             value="gui:show_trigger_panel" value-sets-parameter="1"/>
+                <Text id="Options-Reset Label" text="SHOW PANELS VIEW" stretch="1"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      pos-x="0.290698%" pos-width="78.7791%" pos-height="33.3333%"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="Show Panels View: Shows the panels view"/>
+              </View>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000" pass-mouse-clicks="1"/>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  background-color="00000000">
+              <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           margin="0" padding="0" border="0" id="Options-Reset" background-color="00000000"
+                           pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                           parameter="reset_oscillators" tooltip="MIDI Resets Oscillators: When enabled, incoming MIDI notes will cause the phase of the oscillators to reset"/>
+              <Text id="Options-Reset Label" text="MIDI RESETS OSCILLATORS" stretch="1"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    pos-x="-0.217391%" pos-width="79.3478%" pos-height="33.3333%"
+                    lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                    font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="MIDI Resets Oscillators: When enabled, incoming MIDI notes will cause the phase of the oscillators to reset"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  background-color="00000000">
+              <ImageButton normal-image="Tickbox_Normal_svg" down-image="Tickbox_Down_svg"
+                           margin="0" padding="0" border="0" id="Options-HQ Filters" background-color="00000000"
+                           pos-x="78.4%" pos-y="9.85915%" pos-width="12%" pos-height="80.2817%"
+                           parameter="stereo_mode" tooltip="Stereo Kick Engine: When enabled the Kick engine will be affected by the 'STEREO WIDTH' control. If disabled the Kick engine will always be mono"/>
+              <Text id="Options-Reset Label" text="STEREO KICK ENGINE" stretch="1"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    pos-x="-0.217391%" pos-width="79.3478%" pos-height="33.3333%"
+                    lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                    font="NunitoBold_ttf" pos-y="33.3333%" opacity="0.55" tooltip="Stereo Kick Engine: When enabled the Kick engine will be affected by the 'STEREO WIDTH' control. If disabled the Kick engine will always be mono"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000">
+              <Text id="Options-Polyphony" text="LEGATO" stretch="1" margin="0" padding="0"
+                    border="0" background-color="00000000" pos-x="-0.217391%" pos-y="33.3333%"
+                    pos-width="79.3478%" pos-height="33.3333%" lookAndFeel="CustomLookAndFeel"
+                    justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                    tooltip="Legato: When enabled and monophonic mode is on, overlapping MIDI notes will not re-trigger the envelopes, allowing overlapping notes to smoothly transition between pitches. When 'Slide' is selected the 'Glide' control (below) will only affect the notes that are overlapping each other"/>
+              <ParameterLabel id="Polyphony Label" pos-x="81.5%" pos-y="33.33%" pos-width="18%"
+                              pos-height="33.33%" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                              background-color="00000000" parameter="legato" value-only="1"
+                              upper-case-value="1" justification="centred-left" decimal-places="0"/>
+              <PopupMenu id="Polyphony" margin="0" padding="0" border="0" pos-x="80.8%"
+                         pos-y="16.0714%" pos-width="18%" pos-height="67.8571%" background-color="00000000"
+                         combo-text="00FFFFFF" parameter="legato" lookAndFeel="PopupMenuLookAndFeel"
+                         combo-button="00FFFFFF" title="Polyphony" tooltip="Legato: When enabled and monophonic mode is on, overlapping MIDI notes will not re-trigger the envelopes, allowing overlapping notes to smoothly transition between pitches. When 'Slide' is selected the 'Glide' control (below) will only affect the notes that are overlapping each other"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000">
+              <ParameterLabel id="Velocity Dest Label" pos-x="-0.217391%" pos-y="33.3333%"
+                              pos-width="73.913%" pos-height="33.3333%" margin="0" padding="0"
+                              border="0" lookAndFeel="CustomLookAndFeel" background-color="00000000"
+                              parameter="velocity_dest" value-only="1" justification="centred-right"
+                              upper-case-value="1" opacity="0.55"/>
+              <ParameterLabel pos-x="78.7645%" pos-y="74.3243%" pos-width="11.9691%" pos-height="25.6757%"
+                              lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                              border="0" background-color="00000000" justification="centred"
+                              stretch="1" editable="1" decimal-places="2" parameter="velocity_depth"
+                              custom-label="1" label-editing-background="48FFFFFF" opacity="0.5"
+                              upper-case-label="1" text=" " hide-value="1" hide-label="1" postfix=""
+                              label-highlight-background="FF170900" label-caret="FF001E21"/>
+              <Image margin="0" padding="0" border="0" background-color="00000000"
+                     pos-x="73.0435%" pos-y="35%" pos-width="6.08696%" pos-height="25%"
+                     image="Down_Arrow_png" id="Down Arrow"/>
+              <PopupMenu id="Velocity Dest" margin="0" padding="0" border="0" pos-x="18.913%"
+                         pos-y="19.697%" pos-width="61.087%" pos-height="59.0909%" background-color="00000000"
+                         combo-text="00FFFFFF" parameter="velocity_dest" lookAndFeel="PopupMenuLookAndFeel"
+                         combo-button="00FFFFFF" tooltip="Velocity Modulation Destination: Allows you to choose a destination to modulate using the velocity of incoming MIDI notes"
+                         items-per-column="11"/>
+              <Slider slider-type="rotary-horizontal-vertical" filmstrip="Blank_IconKnobV3_2_png"
+                      num-filmstrip-images="128" pos-x="78.7645%" pos-y="20.7317%"
+                      pos-width="11.9691%" pos-height="59.7561%" slider-textbox="no-textbox"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      caption="Icon" caption-size="0" parameter="velocity_depth" tooltip="Velocity Depth: Sets how much MIDI velocity affects the selected destination"
+                      id="Velocity Depth"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000">
+              <Text id="Options-Velocity to Vol Label" text="VELOCITY TO VOLUME"
+                    stretch="1" margin="0" padding="0" border="0" background-color="00000000"
+                    pos-x="-0.217391%" pos-y="33.3333%" pos-width="79.3478%" pos-height="33.3333%"
+                    lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                    font="NunitoBold_ttf" opacity="0.55" tooltip="Velocity To Volume: Sets how much MIDI velocity affects the volume of the sound"/>
+              <ParameterLabel pos-x="78.7645%" pos-y="74.3243%" pos-width="11.9691%" pos-height="25.6757%"
+                              lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                              border="0" background-color="00000000" justification="centred"
+                              stretch="1" editable="1" decimal-places="2" parameter="velocity_vol"
+                              custom-label="1" label-editing-background="48FFFFFF" opacity="0.5"
+                              upper-case-label="1" text=" " hide-value="1" hide-label="1" postfix=""
+                              label-highlight-background="FF170900" label-caret="FF001E21"/>
+              <Slider slider-type="rotary-horizontal-vertical" filmstrip="Blank_IconKnobV3_2_png"
+                      num-filmstrip-images="128" pos-x="78.7645%" pos-y="20.7317%"
+                      pos-width="11.9691%" pos-height="59.7561%" slider-textbox="no-textbox"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      caption="Icon" caption-size="0" parameter="velocity_vol" tooltip="Velocity To Volume: Sets how much MIDI velocity affects the volume of the sound"
+                      id="Velocity Volume"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000">
+              <Text id="Options-Velocity to Vol Label" text="SMOOTH LEVEL" stretch="1"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    pos-x="-0.217391%" pos-y="33.3333%" pos-width="79.3478%" pos-height="33.3333%"
+                    lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                    font="NunitoBold_ttf" opacity="0.55" tooltip="Smooth: Adds a small amount of smoothing to the &#8216;LEVEL&#8217; envelopes to remove unwanted clicks at the start of the sound. Turn off &#8216;MIDI RESETS OSCILLATORS&#8217; to reduce clicks further if desired"/>
+              <ParameterLabel pos-x="78.7645%" pos-y="74.3243%" pos-width="11.9691%" pos-height="25.6757%"
+                              lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                              border="0" background-color="00000000" justification="centred"
+                              stretch="1" editable="1" decimal-places="2" parameter="smooth"
+                              custom-label="1" label-editing-background="48FFFFFF" opacity="0.5"
+                              upper-case-label="1" text=" " hide-value="1" hide-label="1" postfix=""
+                              label-highlight-background="FF170900" label-caret="FF001E21"/>
+              <Slider slider-type="rotary-horizontal-vertical" filmstrip="Blank_IconKnobV3_2_png"
+                      num-filmstrip-images="128" pos-x="78.7645%" pos-y="20.7317%"
+                      pos-width="11.9691%" pos-height="59.7561%" slider-textbox="no-textbox"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      caption="Icon" caption-size="0" parameter="smooth" tooltip="Smooth: Adds a small amount of smoothing to the &#8216;LEVEL&#8217; envelopes to remove unwanted clicks at the start of the sound. Turn off &#8216;MIDI RESETS OSCILLATORS&#8217; to reduce clicks further if desired"
+                      id="Velocity Volume"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000">
+              <Text id="" text="PARAMETER SMOOTHING" stretch="1" margin="0" padding="0"
+                    border="0" background-color="00000000" pos-x="-0.217391%" pos-y="33.3333%"
+                    pos-width="79.3478%" pos-height="33.3333%" lookAndFeel="CustomLookAndFeel"
+                    justification="centred-right" font="NunitoBold_ttf" opacity="0.55"
+                    tooltip="Parameter Smoothing: Sets the amount of parameter smoothing"/>
+              <ParameterLabel pos-x="78.7645%" pos-y="74.3243%" pos-width="11.9691%" pos-height="25.6757%"
+                              lookAndFeel="CustomLookAndFeel" font-size="13" margin="0" padding="0"
+                              border="0" background-color="00000000" justification="centred"
+                              stretch="1" editable="1" decimal-places="2" parameter="smooth_parameters"
+                              custom-label="1" label-editing-background="48FFFFFF" opacity="0.5"
+                              upper-case-label="1" text=" " hide-value="1" hide-label="1" postfix=""
+                              label-highlight-background="FF170900" label-caret="FF001E21"/>
+              <Slider slider-type="rotary-horizontal-vertical" filmstrip="Blank_IconKnobV3_2_png"
+                      num-filmstrip-images="128" pos-x="78.7645%" pos-y="20.7317%"
+                      pos-width="11.9691%" pos-height="59.7561%" slider-textbox="no-textbox"
+                      margin="0" padding="0" border="0" background-color="00000000"
+                      caption="Icon" caption-size="0" parameter="smooth_parameters"
+                      tooltip="Parameter Smoothing: Sets the amount of parameter smoothing"
+                      id=""/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000">
+              <Text id="Options-Pitchbend Range" text="PITCHBEND RANGE" stretch="1"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    pos-x="-0.217391%" pos-y="33.3333%" pos-width="79.3478%" pos-height="33.3333%"
+                    lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                    font="NunitoBold_ttf" opacity="0.55" tooltip="Pitchbend Range: Sets the maximum number of semitones that the pitchbend wheel can bend the notes up or down"/>
+              <ParameterLabel id="Pitchbend Range Label" pos-x="80.5199%" pos-y="33.3333%"
+                              pos-width="7.97448%" pos-height="33.3333%" margin="0" padding="0"
+                              border="0" lookAndFeel="CustomLookAndFeel" background-color="00000000"
+                              parameter="pitchbend_range" value-only="1" upper-case-value="1"
+                              justification="centred"/>
+              <PopupMenu id="Pitchbend Range" margin="0" padding="0" border="0" pos-x="80.8696%"
+                         pos-y="21.2121%" pos-width="6.95652%" pos-height="57.5758%" background-color="00000000"
+                         combo-text="00FFFFFF" parameter="pitchbend_range" lookAndFeel="PopupMenuLookAndFeel"
+                         combo-button="00FFFFFF" title="Pitchbend Range" tooltip="Pitchbend Range: Sets the maximum number of semitones that the pitchbend wheel can bend the notes up or down"/>
+            </View>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000" pass-mouse-clicks="1"/>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000"/>
+            <View margin="0" padding="0" border="0" display="contents" id="Options-Item"
+                  border-color="" background-color="00000000"/>
+          </View>
+          <View id="Options_Spacer" margin="0" padding="0" border="0" background-color="00000000"
+                flex-direction="column" max-height="800" flex-shrink="0.2" flex-grow="0.2"
+                pass-mouse-clicks="1"/>
+          <View id="Options_Spacer" margin="0" padding="0" border="0" background-color="00000000"
+                flex-direction="column" max-height="800" flex-shrink="0.2" flex-grow="0.2"
+                pass-mouse-clicks="1"/>
+          <View id="Options_Spacer" margin="0" padding="0" border="0" background-color="00000000"
+                flex-direction="column" max-height="800" flex-shrink="0.2" flex-grow="0.2"
+                pass-mouse-clicks="1"/>
+          <View id="Options_Spacer" margin="0" padding="0" border="0" background-color="00000000"
+                flex-direction="column" max-height="800" flex-shrink="0.2" flex-grow="0.2"
+                pass-mouse-clicks="1"/>
+        </View>
+      </View>
+      <ImageButton pos-x="0.803571%" pos-y="0%" pos-width="12.9464%" pos-height="15.0552%"
+                   margin="0" padding="0" border="0" background-color="00000000"
+                   id="Close_Options" value="tab-selected:value-4" tooltip="Close Options Panel: Click here to close the Options Panel"
+                   opacity="0.9"/>
+    </View>
+  </View>
+  <View id="Keyboard" max-height="160.0" flex-grow="0.35" display="tabbed"
+        tab-height="0" tab-selected="gui:show_trigger_panel">
+    <View id="Keyboard View">
+      <KeyboardComponent border="0" padding="2" margin="2" class="iOS_Class Desktop_Class"
+                         key-down-color="FFE38181" mouse-over-color="FFC08287" text-label-color="FFA09E9E"
+                         id="" edit-container-id="Utility Strip" lookAndFeel="PopupMenuLookAndFeel"
+                         flex-grow="1.0" macro-panel-value="gui:show_trigger_panel" edit-mode="1"
+                         bypass-value="gui:midi_playback_button" corner-button-color="FFFFFFFF"
+                         corner-button-inactive-color="FFF3BDBD" corner-button-background-color="FFE38181"
+                         edit-outline-color="FFC8C8C8" edit-zone-hover-color="17000000"/>
+    </View>
+    <View id="Triggers View" display="contents">
+      <View id="Background">
+        <View id="Left Edge" background-image="Left_Macro_png" image-placement="stretch"
+              max-width="20"/>
+        <View id="Middle" background-image="Middle_Macro_png" image-placement="stretch"
+              pos-x="1.65289%" pos-y="0%" pos-width="96.6942%" pos-height="100%"/>
+        <View id="Right Edge" background-image="Right_Macro_png" image-placement="stretch"
+              max-width="20"/>
+      </View>
+      <View display="contents" id="Controls">
+        <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel"
+              opacity-value="panel:enable" opacity="0.5">
+          <MidiTrigger miditrigger-uid="MidiTrigger_840320465002" id="Select Snapshot"
+                       select-low-note-value="24" select-high-note-value="31" select-enabled-value="panel:enable"
+                       consume-mode-value="1" trigger-colour="FFA46065" quantise-value="sequence:trigger_quantize"
+                       select-type-value="1" trigger-label="SNAPSHOT" tooltip="The 8 keys in this trigger range select snapshots 1 to 8"/>
+          <View padding="6" display="contents" max-width="144" min-width="144"
+                id="Select Snapshot" tab-height="12">
+            <Rectangle fill-gradient="linear-gradient(0,0% fff68284,64% fff98d92,100% fff98d92)"
+                       corner-radius="6" id="Background"/>
+            <ListBox id="" list-box-model="snapshot-list" lookAndFeel="CustomLookAndFeel"
+                     row-height="28" padding="6" listbox-background-color="00000000"/>
+          </View>
+        </View>
+        <DragToReorder container-id="Utility Strip" handle-position="top" handle-size="41"
+                       drag-ghost-opacity="0.5" drag-ghost-corner-radius="6" hover-bar-opacity="0.08"
+                       hover-bar-padding="6" hover-bar-distance="6" hover-bar-corner-radius="6"
+                       insert-bar="FFCA8988" insert-bar-padding="6" lookAndFeel="PopupMenuLookAndFeel"
+                       enable-clear="1" enable-reset="1" enable-visibility-menu="1"
+                       enable-add="1" snippet-folder="Panels" enable-clear-all="1" enable-colour="1"
+                       snippet-extension="panel" enable-preset="1" reorder-midi-processing="1"
+                       enable-position-menu="1" enable-edit-menu="1" enable-bypass="1"
+                       visibility="system:show_overlays"/>
+      </View>
+      <KeyboardComponent border="0" padding="2" margin="2" class="iOS_Class Desktop_Class"
+                         key-down-color="FFE38181" mouse-over-color="FFC08287" text-label-color="FFA09E9E"
+                         id="" edit-container-id="Utility Strip" lookAndFeel="PopupMenuLookAndFeel"
+                         flex-grow="1.0" macro-panel-value="gui:show_trigger_panel" edit-mode="1"
+                         bypass-value="gui:midi_playback_button" corner-button-color="FFFFFFFF"
+                         corner-button-inactive-color="FFF3BDBD" corner-button-background-color="FFE38181"
+                         edit-outline-color="FFC8C8C8" edit-zone-hover-color="17000000"
+                         visibility="system:show_overlays"/>
+    </View>
+  </View>
+</View>

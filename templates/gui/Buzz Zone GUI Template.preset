@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters presetPath="" version="1.0.0">
+  <PARAM id="FM" value="0.0"/>
+  <PARAM id="FM_pitch" value="1.0"/>
+  <PARAM id="aftertouch_depth" value="0.0"/>
+  <PARAM id="aftertouch_dest" value="3.0"/>
+  <PARAM id="aftertouch_invert" value="0.0"/>
+  <PARAM id="attack_time" value="0.5"/>
+  <PARAM id="chord_mode" value="0.0"/>
+  <PARAM id="detune" value="0.34"/>
+  <PARAM id="env7_retrig_sample" value="0.0"/>
+  <PARAM id="env7_retrig_sampleb" value="0.0"/>
+  <PARAM id="env8_retrig_sample" value="0.0"/>
+  <PARAM id="env8_retrig_sampleb" value="0.0"/>
+  <PARAM id="env9_retrig_sample" value="0.0"/>
+  <PARAM id="env9_retrig_sampleb" value="0.0"/>
+  <PARAM id="feedback" value="0.0"/>
+  <PARAM id="filter" value="1.0"/>
+  <PARAM id="filter_select" value="0.0"/>
+  <PARAM id="framesize" value="2048.0"/>
+  <PARAM id="glide" value="0.0"/>
+  <PARAM id="harmony" value="0.0"/>
+  <PARAM id="hq_filters" value="0.0"/>
+  <PARAM id="keytrack" value="1.0"/>
+  <PARAM id="legato" value="0.0"/>
+  <PARAM id="loop_mode1" value="0.0"/>
+  <PARAM id="loop_mode1b" value="0.0"/>
+  <PARAM id="loop_mode2" value="0.0"/>
+  <PARAM id="loop_mode2b" value="0.0"/>
+  <PARAM id="loop_mode3" value="0.0"/>
+  <PARAM id="loop_mode3b" value="0.0"/>
+  <PARAM id="loop_mode4" value="0.0"/>
+  <PARAM id="loop_mode4b" value="0.0"/>
+  <PARAM id="loop_mode5" value="0.0"/>
+  <PARAM id="loop_mode5b" value="0.0"/>
+  <PARAM id="loop_mode6" value="0.0"/>
+  <PARAM id="loop_mode6b" value="0.0"/>
+  <PARAM id="loop_mode7" value="0.0"/>
+  <PARAM id="loop_mode7b" value="0.0"/>
+  <PARAM id="loop_mode8" value="0.0"/>
+  <PARAM id="loop_mode8b" value="0.0"/>
+  <PARAM id="loop_mode9" value="0.0"/>
+  <PARAM id="loop_mode9b" value="0.0"/>
+  <PARAM id="loop_speed1" value="31.0"/>
+  <PARAM id="loop_speed1b" value="31.0"/>
+  <PARAM id="loop_speed2" value="31.0"/>
+  <PARAM id="loop_speed2b" value="31.0"/>
+  <PARAM id="loop_speed3" value="31.0"/>
+  <PARAM id="loop_speed3b" value="31.0"/>
+  <PARAM id="loop_speed4" value="31.0"/>
+  <PARAM id="loop_speed4b" value="31.0"/>
+  <PARAM id="loop_speed5" value="31.0"/>
+  <PARAM id="loop_speed5b" value="31.0"/>
+  <PARAM id="loop_speed6" value="31.0"/>
+  <PARAM id="loop_speed6b" value="31.0"/>
+  <PARAM id="loop_speed7" value="31.0"/>
+  <PARAM id="loop_speed7b" value="31.0"/>
+  <PARAM id="loop_speed8" value="31.0"/>
+  <PARAM id="loop_speed8b" value="31.0"/>
+  <PARAM id="loop_speed9" value="31.0"/>
+  <PARAM id="loop_speed9b" value="31.0"/>
+  <PARAM id="master_pitch" value="0.0"/>
+  <PARAM id="master_volume" value="0.707"/>
+  <PARAM id="max_poly" value="2.0"/>
+  <PARAM id="modwheel_depth" value="0.0"/>
+  <PARAM id="modwheel_depth2" value="0.0"/>
+  <PARAM id="modwheel_dest" value="3.0"/>
+  <PARAM id="modwheel_dest2" value="4.0"/>
+  <PARAM id="modwheel_invert" value="0.0"/>
+  <PARAM id="modwheel_invert2" value="0.0"/>
+  <PARAM id="mono_fx/effect_depth" value="0.0"/>
+  <PARAM id="mono_fx/effect_select" value="19.0"/>
+  <PARAM id="mono_note/stealmode" value="3.0"/>
+  <PARAM id="offset" value="0.0"/>
+  <PARAM id="pitch" value="0.0"/>
+  <PARAM id="pitchbend_depth" value="0.0"/>
+  <PARAM id="pitchbend_dest" value="3.0"/>
+  <PARAM id="pitchbend_invert" value="0.0"/>
+  <PARAM id="pitchbend_range" value="7.0"/>
+  <PARAM id="position" value="0.0"/>
+  <PARAM id="release_time" value="1000.0"/>
+  <PARAM id="reset_oscillators" value="0.0"/>
+  <PARAM id="resonance" value="0.45"/>
+  <PARAM id="sample_FM" value="0.0"/>
+  <PARAM id="sample_bypass" value="1.0"/>
+  <PARAM id="sample_detune" value="0.0"/>
+  <PARAM id="sample_drive" value="0.0"/>
+  <PARAM id="sample_filter" value="1.0"/>
+  <PARAM id="sample_filter_select" value="0.0"/>
+  <PARAM id="sample_keytrack" value="1.0"/>
+  <PARAM id="sample_level" value="0.75"/>
+  <PARAM id="sample_pitch" value="0.0"/>
+  <PARAM id="stack_mode_detune" value="0.1"/>
+  <PARAM id="steal" value="2.0"/>
+  <PARAM id="stereo_width" value="0.0"/>
+  <PARAM id="sync_mode" value="0.0"/>
+  <PARAM id="synth_bypass" value="1.0"/>
+  <PARAM id="synth_level" value="0.75"/>
+  <PARAM id="unison" value="0.0"/>
+  <PARAM id="show_env_bank_b" value="0.0"/>
+  <PARAM id="velocity_depth" value="0.0"/>
+  <PARAM id="velocity_dest" value="4.0"/>
+  <PARAM id="velocity_invert" value="0.0"/>
+  <PARAM id="velocity_vol" value="0.65"/>
+  <PARAM id="vocoder_attack" value="0.12"/>
+  <PARAM id="vocoder_release" value="0.6"/>
+  <PARAM id="main_tab_selected" value="5.0"/>
+  <PARAM id="capture_bars" value="1.0"/>
+  <PARAM id="allow_held_notes" value="0.0"/>
+  <PARAM id="attack_mode" value="1.0"/>
+  <PARAM id="bank_level_xfade_mode"/>
+  <PARAM id="bars"/>
+  <PARAM id="enable_sequence_id" value="0.0"/>
+  <PARAM id="env_bank_b_depth" value="1.0"/>
+  <PARAM id="extra_expressions" value="0.0"/>
+  <PARAM id="key" value="0.0"/>
+  <PARAM id="key_scale" value="0.0"/>
+  <PARAM id="lock_sequencer" value="1.0"/>
+  <PARAM id="midi_playback" value="1.0"/>
+  <PARAM id="mono_note[1]/stealmode"/>
+  <PARAM id="mono_note[2]/stealmode"/>
+  <PARAM id="notes_stop_envs" value="0.0"/>
+  <PARAM id="osc_mod_dest"/>
+  <PARAM id="osc_mod_mode" value="0.0"/>
+  <PARAM id="poly_engine/portamento/glidecurve"/>
+  <PARAM id="poly_engine/portamento/portamento_glissando"/>
+  <PARAM id="portamento/glidecurve"/>
+  <PARAM id="portamento_mode"/>
+  <PARAM id="quantize" value="1.0"/>
+  <PARAM id="scale_snap" value="1.0"/>
+  <PARAM id="randomize"/>
+  <PARAM id="randomize_all"/>
+  <PARAM id="release_dest"/>
+  <PARAM id="sequence_speed1" value="31.0"/>
+  <PARAM id="sequence_speed2" value="31.0"/>
+  <PARAM id="sequence_speed3" value="31.0"/>
+  <PARAM id="sequence_speed4" value="31.0"/>
+  <PARAM id="sequence_speed5" value="31.0"/>
+  <PARAM id="sequence_speed6" value="31.0"/>
+  <PARAM id="sequencer_bypass"/>
+  <PARAM id="show_sequencer" value="0.0"/>
+  <PARAM id="sub_routing_mode" value="0.0"/>
+  <PARAM id="udp_port"/>
+  <Settings>
+    <preset-settings system:edit_container_only="0.0" system:global_gui_modified="1.0"/>
+  </Settings>
+  <guiNodes>
+    <guiNode nodeID="Root" fast-load="1">
+      <nodeXML>
+          <View flex-direction="column" id="Root">
+            <View margin="0" padding="0" border="0" id="Top Bar" flex-grow="0.105"
+                  flex-align-self="stretch" display="contents" max-height="79">
+              <GuiProperty id="Show / Hide Keyboard" value="visibility:value-2" ID="Keyboard"
+                           property="max-height" range-min="160" range-max="0" percent="0"
+                           layout-only="1"/>
+              <Evaluate id="Show Trigger Presets Menu" input-b-value="visibility:value-2"
+                        input-a-value="panel:enable" expression="or(a,1-b)" output-value-1="gui:show_trigger_preset_menu"/>
+              <Evaluate id="Show Transport Controls" input-a-value="system:is-standalone"
+                        input-b-value="sequence:playback_enabled" expression="and(a,b)"
+                        output-value-1="gui:show_transport_controls"/>
+              <Evaluate id="Maximize Sequencers" input-a-value="menu:Maximize_Sequencers"
+                        input-b-value="gui:show_sequencers" expression="and(a,b)" output-value-1="gui:hide_lower_section"/>
+              <GuiProperty id="Show / Hide Lower Section" ID="Lower Section" range-min="430"
+                           range-max="0" property="max-height" layout-only="1" value="gui:hide_lower_section"/>
+              <GuiProperty id="Show / Hide Bottom Edge" ID="Extra Bottom Edge" range-min="0"
+                           range-max="13" property="max-height" layout-only="1" value="gui:hide_lower_section"/>
+              <Tooltips pos-width="10%" pos-height="100%" background-color="00000000"/>
+              <View id="Background">
+                <View id="Left Edge" background-image="Top_Left_Corner_Dark_png" image-placement="stretch"
+                      max-width="20"/>
+                <View id="Middle" background-image="Top_Bar_Dark_png" image-placement="stretch"
+                      pos-x="1.65289%" pos-y="0%" pos-width="96.6942%" pos-height="100%"/>
+                <View id="Right Edge" background-image="Top_Right_Corner_Dark_png"
+                      image-placement="stretch" max-width="20"/>
+              </View>
+              <NewMidiLearn pos-x="26.6116%" pos-y="25.3165%" pos-width="8.67769%" pos-height="36.7089%"
+                            margin="0" padding="0" border="0" background-color="00000000"
+                            image="Drag_And_Drop_Icon_png" tooltip="MIDI Learn: Assign MIDI CC messages to the plugin&#8217;s knobs and sliders. To use: turn a knob on your hardware controller (the MIDI CC number will be displayed), then drag &amp; drop the number onto a control on the GUI"/>
+              <View id="Title" pos-x="0%" pos-y="0%" pos-width="28%" pos-height="100%"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    display="flexbox" min-width="340" max-width="340">
+                <View min-width="335" max-width="335" display="contents">
+                  <Keys enabled="system:is-standalone" space-key-value="gui:space_key"
+                        id="Space Key" consume-keys="1"/>
+                  <Trigger id="Space Key Toggle" trigger-value="gui:space_key" output-value-toggle="sequence:root_play"/>
+                  <ImageButton margin="0" padding="0" border="0" background-color="00000000"
+                               pos-width="36.4179%" normal-image="Logo_Button_Normal_png" down-image="Logo_Button_Down_png"
+                               pos-y="0%" pos-height="81.0127%" momentary="1" id="Title Text"
+                               tooltip="Randomize / Mutate Preset: Clicking here will re-apply the last used 'randomize' function from the presets menu (either 'Randomize Preset' or 'Mutate Preset'). Envelope nodes will be included in the randomization"
+                               parameter="randomize_all" pos-x="5.67164%" horizontal-justification="left"
+                               dont-snap-to-pixels="1" triggered-on-mouse-down="1" onClick="Randomize All"/>
+                  <ImageButton margin="0" padding="0" border="0" background-color="00000000"
+                               pos-width="15.5224%" normal-image="Title_Dice_Button_Nomal_png"
+                               down-image="Title_Dice_Button_Down_png" pos-x="42.3881%" pos-y="15.1899%"
+                               pos-height="50.6329%" momentary="1" id="Title Dice" tooltip="Randomize / Mutate Preset: Clicking here will re-apply the last used 'randomize' function from the presets menu (either 'Randomize Preset' or 'Mutate Preset')"
+                               over-image="Title_Dice_Button_Over_png" parameter="randomize"
+                               stretch-mode="maintain-aspect" horizontal-justification="left"
+                               dont-snap-to-pixels="1" opacity="0.8" triggered-on-mouse-down="1"
+                               onClick="Randomize All"/>
+                  <ImageButton margin="0" padding="0" border="0" normal-image="Cog_Icon_Small_Normal_png"
+                               down-image="Cog_Icon_Small_Down_png" background-color="00000000"
+                               id="Show_Options" value="tab-selected:value-4" tooltip="Options Panel: Displays a panel of additional parameters and sound settings"
+                               horizontal-justification="left" vertical-justification="top"
+                               opacity="" vertical-position="" max-height="108" modifiers-ingnore-clicks="1"
+                               onClick="Show Node Editor" pos-x="57.3134%" pos-y="18.9873%"
+                               pos-width="11.9403%" pos-height="45.5696%" dont-snap-to-pixels="1"/>
+                  <View pos-x="70.1493%" pos-y="21.519%" pos-width="10.7463%" pos-height="40.5063%"
+                        dont-snap-to-pixels="1" display="tabbed" id="Play Button" tab-height="0"
+                        tab-selected="gui:show_transport_controls" pass-mouse-clicks="1">
+                    <View pass-mouse-clicks="1"/>
+                    <View id="Showing" pass-mouse-clicks="1">
+                      <ImageButton margin="0" padding="0" border="0" background-color="00000000"
+                                   normal-image="Play_Button_Normal_png" down-image="Play_Button_Down_png"
+                                   id="Play" tooltip="Play: Starts or stops sequence playback (only in 'standalone' mode)"
+                                   stretch-mode="maintain-aspect" horizontal-justification="left"
+                                   opacity="0.8" parameter="root_play" value="sequence:root_play"/>
+                    </View>
+                  </View>
+                  <View pos-x="77.0149%" pos-y="15.4%" pos-width="23.8806%" pos-height="58.2278%"
+                        id="Tempo Slider" display="tabbed" tab-height="0" tab-selected="gui:show_transport_controls"
+                        pass-mouse-clicks="1">
+                    <View pass-mouse-clicks="1"/>
+                    <View display="contents" id="Showing" pass-mouse-clicks="1">
+                      <ParameterLabel id="Tempo Label" margin="0" padding="0" border="0" lookAndFeel="CustomLookAndFeel"
+                                      background-color="00000000" parameter="root_tempo" value-only="1"
+                                      upper-case-value="1" justification="centred-left" decimal-places="1"
+                                      custom-label="1" strip-trailing-zeros="1" opacity="0.4" pos-x="6.94444%"
+                                      pos-y="19.5652%" pos-width="75%" pos-height="54.3478%"/>
+                      <Slider slider-textbox="no-textbox" parameter="root_tempo" slider-type="rotary-horizontal-vertical"
+                              opacity="0" interval="0.1" sensitivity="20000" id="Tempo Slider"
+                              value="sequence:root_tempo" tooltip="Tempo: Sets the default tempo of the sequences (only in 'standalone' mode)"/>
+                    </View>
+                  </View>
+                </View>
+                <View/>
+              </View>
+              <View id="Presets" pos-x="33.4392%" pos-y="0%" pos-width="33.2804%"
+                    pos-height="100%" margin="0" padding="0" border="0" background-color="00000000"
+                    display="tabbed" tab-height="0" view-aspect="4.6">
+                <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+                      background-color="00000000">
+                  <SystemInfoLabel pos-x="16.2534%" pos-y="22.7848%" pos-width="65.8402%" pos-height="39.2405%"
+                                   margin="0" padding="0" border="0" background-color="00000000"
+                                   value-source="current-preset" stretch="1" justification="centred"
+                                   id="Current Preset Label" lookAndFeel="CustomLookAndFeel" font="NunitoBlack_ttf"
+                                   font-italic="NunitoBlackItalic_ttf" upper-case-label="1"/>
+                  <PresetMenu pos-x="14.876%" pos-y="16.4557%" pos-width="68.8705%" pos-height="49%"
+                              margin="0" padding="0" border="0" background-color="00000000"
+                              lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" tooltip="Preset Menu: Use this menu to select and manage presets"
+                              part-lock-file="part_lock_txt" part-lock-menu-item="Load Sound Only"
+                              snapshots-include-envelopes="1" container-id="Utility Strip"/>
+                  <ImageButton pos-x="0%" pos-y="-2.53165%" pos-width="25.0689%" pos-height="84.8101%"
+                               margin="0" padding="0" border="0" normal-image="Previous_Preset_Normal_png"
+                               down-image="Previous_Preset_Down_png" background-color="00000000"
+                               over-image="Previous_Preset_Over_png" momentary="1" onClick="Previous Preset"
+                               id="Previous Preset Button" tooltip="Previous Preset: Loads the previous preset. Hold the option (alt) key while clicking to select the previous parameter snapshot"
+                               opacity="0.65"/>
+                  <ImageButton pos-x="76.5%" pos-y="-2.53165%" pos-width="17.9063%" pos-height="84.8101%"
+                               margin="0" padding="0" border="0" normal-image="Next_Preset_Normal_png"
+                               down-image="Next_Preset_Down_png" background-color="00000000"
+                               over-image="Next_Preset_Over_png" momentary="1" onClick="Next Preset"
+                               id="Next Preset Button" tooltip="Next Preset: Loads the next preset. Hold the option (alt) key while clicking to select the next parameter snapshot"
+                               opacity="0.65"/>
+                </View>
+              </View>
+              <View id="Volume" pos-x="67.5207%" pos-y="3.79747%" pos-width="31.8182%"
+                    pos-height="89.8734%" margin="0" padding="0" border="0" background-color="00000000"
+                    display="tabbed" tab-height="0" view-aspect="6" view-justification="right">
+                <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+                      background-color="00000000">
+                  <View pos-x="10.9091%" pos-y="-7.8125%" pos-width="18.1818%" pos-height="103.125%"
+                        margin="0" padding="0" border="0" background-color="00000000"
+                        display="tabbed" tab-height="0" tab-selected="undo:undo-possible"
+                        id="Undo">
+                    <ImageButton margin="0" padding="0" border="0" normal-image="Undo_Disabled_png"
+                                 down-image="Undo_Disabled_png" background-color="00000000" id="Undo_Disabled"
+                                 over-image="Undo_Disabled_png" momentary="1" tooltip="Undo: Undoes the last action"/>
+                    <ImageButton margin="0" padding="0" border="0" normal-image="Undo_Normal_png"
+                                 down-image="Undo_Down_png" background-color="00000000" id="Undo"
+                                 onClick="Undo" over-image="Undo_Over_png" momentary="1" tooltip="Undo: Undoes the last action"
+                                 opacity="0.9"/>
+                  </View>
+                  <View pos-x="25.7143%" pos-y="-7.8125%" pos-width="15.5844%" pos-height="103.125%"
+                        margin="0" padding="0" border="0" background-color="00000000"
+                        display="tabbed" tab-height="0" tab-selected="undo:redo-possible"
+                        id="Redo">
+                    <ImageButton pos-x="11.7647%" pos-y="0%" pos-width="88.2353%" pos-height="86.8421%"
+                                 margin="0" padding="0" border="0" normal-image="Redo_Disabled_png"
+                                 down-image="Redo_Disabled_png" background-color="00000000" id="Redo_Disabled"
+                                 tooltip="Redo: Redoes the last action that was undone" over-image="Redo_Disabled_png"
+                                 momentary="1"/>
+                    <ImageButton pos-x="11.7647%" pos-y="0%" pos-width="88.2353%" pos-height="86.8421%"
+                                 margin="0" padding="0" border="0" normal-image="Redo_Normal_png"
+                                 down-image="Redo_Down_png" background-color="00000000" id="Redo"
+                                 tooltip="Redo: Redoes the last action that was undone" onClick="Redo"
+                                 over-image="Redo_Over_png" momentary="1" opacity="0.9"/>
+                  </View>
+                  <Image pos-x="41.8182%" pos-y="-9.375%" pos-width="48.0519%" pos-height="103.125%"
+                         id="Volume Background" margin="0" padding="0" border="0" background-color="00000000"
+                         image="Volume_Background_png" dont-snap-to-pixels="1" opacity="0.42"/>
+                  <Meter pos-x="47.2727%" pos-y="25%" pos-width="37.1429%" pos-height="32.8125%"
+                         source="output" margin="0" padding="0" border="0" background-color="00000000"
+                         bar-background-color="FF262426" bar-fill-color="FF8376FF" outline-color="00000000"
+                         tickmark-color="FF8376FF" id="Output" bar-corner="0.8" peak-line-thickness="1"
+                         dont-snap-to-pixels="1" glow-radius="6" glow-opacity="0.5"/>
+                  <Slider slider-type="rotary-horizontal-vertical" pos-x="49.3506%" pos-y="18.75%"
+                          pos-width="38.4416%" slider-textbox="no-textbox" margin="0" padding="0"
+                          border="0" background-color="00000000" pos-height="48.4375%"
+                          parameter="master_volume" id="Master Volume" tooltip="Master Volume: Adjusts the volume of the entire sound"
+                          image="Volume_Handle_png" image-mode="horizontal" scale="1.2"
+                          dont-snap-to-pixels="1" sensitivity="200"/>
+                  <Image image="Hamburger_Icon_png" stretch-mode="maintain-aspect" horizontal-justification="right"
+                         margin="0" padding="0" border="0" background-color="00000000"
+                         pos-x="86.4935%" pos-y="-7.8125%" pos-width="16.8831%" pos-height="100%"
+                         id="Hamburger Icon" dont-snap-to-pixels="1" opacity="0.65"/>
+                  <PopupMenu background-color="00FFFFFF" margin="0" padding="0" border="0"
+                             pos-x="87.5325%" pos-y="10.9375%" pos-width="12.2078%" pos-height="60.9375%"
+                             id="Settings Menu" combo-background="00FFFFFF" combo-text="00FFFFFF"
+                             combo-outline="00FFFFFF" label-file="Settings_Menu_Items_txt"
+                             lookAndFeel="SettingsMenuLookAndFeel" tooltip="Settings Menu: Use this menu to adjust the settings of the plugin"/>
+                </View>
+              </View>
+            </View>
+            <View id="Body" margin="0" padding="0" border="0" display="tabbed"
+                  tab-height="0" tab-selected="tab-selected:value-4">
+              <!-- The front panel goes here -->
+            </View>
+            <View id="Keyboard" max-height="160.0" flex-grow="0.35" display="tabbed"
+                  tab-height="0" tab-selected="gui:show_trigger_panel">
+              <View id="Keyboard View">
+                <KeyboardComponent border="0" padding="2" margin="2" class="iOS_Class Desktop_Class"
+                                   key-down-color="FF69668F" mouse-over-color="FF676878" text-label-color="FFA09E9E"
+                                   id="" edit-container-id="Utility Strip" edit-mode-value="menu:Edit_Triggers"
+                                   lookAndFeel="PopupMenuLookAndFeel" flex-grow="1.0" macro-panel-value="gui:show_trigger_panel"
+                                   bypass-value="gui:midi_playback_button" corner-button-color="FF8376FF"
+                                   edit-mode="1" edit-outline-color="FFC8C8C8" edit-zone-hover-color="17000000"/>
+              </View>
+              <View id="Triggers View" display="contents">
+                <View id="Background">
+                  <View id="Left Edge" background-image="Left_Macro_Dark_png" image-placement="stretch"
+                        max-width="20"/>
+                  <View id="Middle" background-image="Middle_Macro_Dark_png" image-placement="stretch"
+                        pos-x="1.65289%" pos-y="0%" pos-width="96.6942%" pos-height="100%"/>
+                  <View id="Right Edge" background-image="Right_Macro_Dark_png" image-placement="stretch"
+                        max-width="20"/>
+                </View>
+                <View display="contents" id="Controls">
+                  <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel"
+                        opacity-value="panel:enable" opacity="0.5">
+                    <MidiTrigger miditrigger-uid="MidiTrigger_840320465006" id="Select Snapshot"
+                                 select-low-note-value="24" select-high-note-value="31" select-enabled-value="panel:enable"
+                                 consume-mode-value="1" trigger-colour="FF443F66" quantise-value="sequence:trigger_quantize"
+                                 select-type-value="1" trigger-label="SNAPSHOT" tooltip="The 8 keys in this trigger range select parameter snapshots 1 to 8"/>
+                    <View tooltip="Select Snapshot: Selects snapshots 1 to 8 from a range of 8 keys"
+                          padding="6" display="contents" max-width="144" id="Select Snapshot"
+                          tab-height="12" min-width="144">
+                      <Rectangle fill-gradient="linear-gradient(0,0% FF574EA4,64% FF5D53B9,100% FF5D53B9)"
+                                 corner-radius="6" id="Background" line="FF514D73"/>
+                      <ListBox id="" list-box-model="snapshot-list" lookAndFeel="CustomLookAndFeel"
+                               row-height="28" padding="6" listbox-background-color="00000000"/>
+                    </View>
+                  </View>
+                  <DragToReorder container-id="Utility Strip" handle-position="top" handle-size="41"
+                                 drag-ghost-opacity="0.5" drag-ghost-corner-radius="6" hover-bar-opacity="0.08"
+                                 hover-bar-padding="6" hover-bar-distance="6" hover-bar-corner-radius="6"
+                                 insert-bar="FF8376FF" insert-bar-padding="6" lookAndFeel="PopupMenuLookAndFeel"
+                                 enable-clear="1" enable-clear-all="1" enable-reset="1" enable-visibility-menu="1"
+                                 enable-add="1" enable-colour="1" snippet-folder="Panels" snippet-extension="panel"
+                                 enable-position-menu="1" enable-preset="1" reorder-midi-processing="1"
+                                 enable-bypass="1" enable-edit-menu="1" visibility="system:show_overlays"/>
+                </View>
+                <KeyboardComponent border="0" padding="2" margin="2" class="iOS_Class Desktop_Class"
+                                   key-down-color="FF69668F" mouse-over-color="FF676878" text-label-color="FFA09E9E"
+                                   id="" edit-container-id="Utility Strip" edit-mode-value="menu:Edit_Triggers"
+                                   lookAndFeel="PopupMenuLookAndFeel" flex-grow="1.0" macro-panel-value="gui:show_trigger_panel"
+                                   bypass-value="gui:midi_playback_button" corner-button-color="FF8376FF"
+                                   edit-mode="1" edit-zone-hover-color="17000000" edit-outline-color="FFC8C8C8"
+                                   visibility="system:show_overlays"/>
+              </View>
+            </View>
+          </View>
+      </nodeXML>
+    </guiNode>
+    <guiNode nodeID="Utility Strip" fast-load="1">
+      <nodeXML>
+        <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel" opacity-value="panel:enable" opacity="0.5">
+          <MidiTrigger miditrigger-uid="MidiTrigger_840320465006" id="Select Snapshot"
+                       select-low-note-value="24" select-high-note-value="31" select-enabled-value="panel:enable"
+                       consume-mode-value="1" trigger-colour="FF443F66" quantise-value="sequence:trigger_quantize"
+                       select-type-value="1" trigger-label="SNAPSHOT" tooltip="The 8 keys in this trigger range select parameter snapshots 1 to 8"/>
+          <View tooltip="Select Snapshot: Selects snapshots 1 to 8 from a range of 8 keys"
+                padding="6" display="contents" max-width="144" id="Select Snapshot"
+                tab-height="12" min-width="144">
+            <Rectangle fill-gradient="linear-gradient(0,0% FF574EA4,64% FF5D53B9,100% FF5D53B9)"
+                       corner-radius="6" id="Background" line="FF514D73"/>
+            <ListBox id="" list-box-model="snapshot-list" lookAndFeel="CustomLookAndFeel"
+                     row-height="28" padding="6" listbox-background-color="00000000"/>
+          </View>
+          <!-- The patch nodes go here -->
+        </View>
+      </nodeXML>
+    </guiNode>
+  </guiNodes>
+</Parameters>

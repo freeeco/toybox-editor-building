@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters presetPath="" version="1.0.0">
+  <PARAM id="attack_time" value="1000.0"/>
+  <PARAM id="decay_crosspoint" value="0.2000000029802322"/>
+  <PARAM id="decay_time" value="1000.0"/>
+  <PARAM id="framesize" value="2048.0"/>
+  <PARAM id="glide" value="0.1500000059604645"/>
+  <PARAM id="kick_bypass" value="1.0"/>
+  <PARAM id="l1_detune" value="0.3400000035762787"/>
+  <PARAM id="l2_filter" value="0.0"/>
+  <PARAM id="layer_bypass" value="1.0"/>
+  <PARAM id="layer_level" value="0.2616879940032959"/>
+  <PARAM id="layer_mode" value="0.0"/>
+  <PARAM id="master_pitch" value="0.0"/>
+  <PARAM id="master_volume" value="0.5"/>
+  <PARAM id="p1_punch" value="0.5946688055992126"/>
+  <PARAM id="p2_wt_pos" value="0.0"/>
+  <PARAM id="p3_drive" value="0.0"/>
+  <PARAM id="p4_buzz" value="0.0"/>
+  <PARAM id="p5_level" value="1.0"/>
+  <PARAM id="reset_oscillators" value="1.0"/>
+  <PARAM id="t1_pitch" value="0.0"/>
+  <PARAM id="t2_select_buffer" value="6.0"/>
+  <PARAM id="t3_filter" value="1.0"/>
+  <PARAM id="t4_buzz_filter" value="1.0"/>
+  <PARAM id="t5_fm_depth" value="0.0"/>
+  <PARAM id="velocity" value="0.0"/>
+  <PARAM id="legato" value="0.0"/>
+  <PARAM id="velocity_depth" value="0.0"/>
+  <PARAM id="velocity_dest"/>
+  <PARAM id="velocity_vol" value="0.0"/>
+  <PARAM id="mono_note/stealmode"/>
+  <PARAM id="noise_seed"/>
+  <PARAM id="pitchbend_range"/>
+  <PARAM id="smooth"/>
+  <PARAM id="static_seed"/>
+  <PARAM id="stereo_mode"/>
+  <PARAM id="stereo_width"/>
+  <Settings>
+    <preset-settings system:edit_container_only="0.0" system:global_gui_modified="1.0"/>
+  </Settings>
+  <guiNodes>
+    <guiNode nodeID="Root" fast-load="1">
+      <nodeXML>
+          <View id="Root" flex-direction="column">
+            <View margin="0" padding="0" border="0" id="Top Bar" flex-grow="0.105"
+                  flex-align-self="stretch" display="contents" max-height="79">
+              <Evaluate id="Show Trigger Presets Menu" input-a-value="visibility:value-2"
+                        expression="1-a" output-value-1="gui:show_trigger_preset_menu"/>
+              <Evaluate id="Enable MIDI Triggers" expression="and(a,1-b)" input-a-value="gui:midi_playback_button"
+                        output-value-1="panel:enable" input-b-value="visibility:value-2"/>
+              <GuiProperty id="Show / Hide Keyboard" value="visibility:value-2" ID="Keyboard"
+                           property="max-height" range-min="160" range-max="0" percent="0"
+                           layout-only="1"/>
+              <Tooltips pos-width="10%" pos-height="100%" background-color="00000000"/>
+              <View id="Background">
+                <View id="Left Edge" background-image="Top_Left_Corner_png" image-placement="stretch"
+                      max-width="20"/>
+                <View id="Middle" background-image="Top_Bar_png" image-placement="stretch"/>
+                <View id="Right Edge" background-image="Top_Right_Corner_png" image-placement="stretch"
+                      max-width="20"/>
+              </View>
+              <NewMidiLearn pos-x="21.6973%" pos-y="25.6757%" pos-width="9.71129%" pos-height="36.4865%"
+                            margin="0" padding="0" border="0" background-color="00000000"
+                            image="Drag_And_Drop_Icon_png" tooltip="MIDI Learn: Assign MIDI CC messages to the plugin&#8217;s knobs and sliders. To use: turn a knob on your hardware controller (the MIDI CC number will be displayed), then drag &amp; drop the number onto a control on the GUI"/>
+              <View id="Title" pos-x="0%" pos-y="0%" pos-width="27.242%" pos-height="100%"
+                    margin="0" padding="0" border="0" background-color="00000000"
+                    display="flexbox" min-width="200" max-width="200">
+                <View min-width="200" max-width="200" display="contents">
+                  <ImageButton margin="0" padding="0" border="0" background-color="00000000"
+                               pos-width="60.5%" normal-image="Logo_Button_Normal_png" down-image="Logo_Button_Down_png"
+                               pos-y="0%" pos-height="81.5789%" momentary="1" id="Title Text"
+                               tooltip="Randomize / Mutate Preset: Clicking here will re-apply the last used 'randomize' function from the presets menu (either 'Randomize Preset' or 'Mutate Preset'). Envelope nodes will be included in the randomization"
+                               onDown="Randomize All" parameter="randomize_all" pos-x="10%"
+                               horizontal-justification="left" dont-snap-to-pixels="1"/>
+                  <ImageButton margin="0" padding="0" border="0" background-color="00000000"
+                               pos-width="26%" normal-image="Title_Dice_Button_Nomal_png" down-image="Title_Dice_Button_Down_png"
+                               pos-x="71%" pos-y="15.7895%" pos-height="50%" momentary="1" id="Title Dice"
+                               tooltip="Randomize / Mutate Preset: Clicking here will re-apply the last used 'randomize' function from the presets menu (either 'Randomize Preset' or 'Mutate Preset')"
+                               over-image="Title_Dice_Button_Over_png" onDown="Randomize Preset"
+                               parameter="randomize" stretch-mode="maintain-aspect" horizontal-justification="left"
+                               dont-snap-to-pixels="1"/>
+                </View>
+                <View/>
+              </View>
+              <View id="Presets" pos-x="33.4392%" pos-y="0%" pos-width="33.2804%"
+                    pos-height="100%" margin="0" padding="0" border="0" background-color="00000000"
+                    display="tabbed" tab-height="0" view-aspect="4.6">
+                <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+                      background-color="00000000">
+                  <SystemInfoLabel pos-x="16.2534%" pos-y="22.7848%" pos-width="65.8402%" pos-height="39.2405%"
+                                   margin="0" padding="0" border="0" background-color="00000000"
+                                   value-source="current-preset" stretch="1" justification="centred"
+                                   id="Current Preset Label" lookAndFeel="CustomLookAndFeel" font="NunitoBlack_ttf"
+                                   font-italic="NunitoBlackItalic_ttf" upper-case-label="1"/>
+                  <PresetMenu pos-x="14.8997%" pos-y="15.7895%" pos-width="68.7679%" pos-height="50%"
+                              margin="0" padding="0" border="0" background-color="00000000"
+                              lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" tooltip="Preset Menu: Use this menu to select and manage presets"
+                              part-lock-menu-item="Load Sound Only" part-lock-file="part_lock_txt"
+                              snapshots-include-envelopes="1" container-id="Utility Strip"/>
+                  <ImageButton pos-x="0%" pos-y="-2.53165%" pos-width="25.0689%" pos-height="84.8101%"
+                               margin="0" padding="0" border="0" normal-image="Previous_Preset_Normal_png"
+                               down-image="Previous_Preset_Down_png" background-color="00000000"
+                               over-image="Previous_Preset_Over_png" momentary="1" onClick="Previous Preset"
+                               id="Previous Preset Button"/>
+                  <ImageButton pos-x="76.5%" pos-y="-2.53165%" pos-width="17.9063%" pos-height="84.8101%"
+                               margin="0" padding="0" border="0" normal-image="Next_Preset_Normal_png"
+                               down-image="Next_Preset_Down_png" background-color="00000000"
+                               over-image="Next_Preset_Over_png" momentary="1" onClick="Next Preset"
+                               id="Next Preset Button"/>
+                </View>
+              </View>
+              <View id="Volume" pos-x="67.5207%" pos-y="3.33333%" pos-width="31.8182%"
+                    pos-height="90%" margin="0" padding="0" border="0" background-color="00000000"
+                    display="tabbed" tab-height="0" view-aspect="6" view-justification="right">
+                <View margin="0" padding="0" border="0" display="contents" id="Aspect"
+                      background-color="00000000">
+                  <View pos-x="10.9091%" pos-y="-7.8125%" pos-width="18.1818%" pos-height="103.125%"
+                        margin="0" padding="0" border="0" background-color="00000000"
+                        display="tabbed" tab-height="0" tab-selected="undo:undo-possible"
+                        id="Undo">
+                    <ImageButton margin="0" padding="0" border="0" normal-image="Undo_Disabled_png"
+                                 down-image="Undo_Disabled_png" background-color="00000000" id="Undo_Disabled"
+                                 over-image="Undo_Disabled_png" momentary="1" tooltip="Undo: Undoes the last action"/>
+                    <ImageButton margin="0" padding="0" border="0" normal-image="Undo_Normal_png"
+                                 down-image="Undo_Down_png" background-color="00000000" id="Undo"
+                                 onClick="Undo" over-image="Undo_Over_png" momentary="1" tooltip="Undo: Undoes the last action"
+                                 opacity="0.9"/>
+                  </View>
+                  <View pos-x="25.7143%" pos-y="-7.8125%" pos-width="15.5844%" pos-height="103.125%"
+                        margin="0" padding="0" border="0" background-color="00000000"
+                        display="tabbed" tab-height="0" tab-selected="undo:redo-possible"
+                        id="Redo">
+                    <ImageButton pos-x="11.7647%" pos-y="0%" pos-width="88.2353%" pos-height="86.8421%"
+                                 margin="0" padding="0" border="0" normal-image="Redo_Disabled_png"
+                                 down-image="Redo_Disabled_png" background-color="00000000" id="Redo_Disabled"
+                                 tooltip="Redo: Redoes the last action that was undone" over-image="Redo_Disabled_png"
+                                 momentary="1"/>
+                    <ImageButton pos-x="11.7647%" pos-y="0%" pos-width="88.2353%" pos-height="86.8421%"
+                                 margin="0" padding="0" border="0" normal-image="Redo_Normal_png"
+                                 down-image="Redo_Down_png" background-color="00000000" id="Redo"
+                                 tooltip="Redo: Redoes the last action that was undone" onClick="Redo"
+                                 over-image="Redo_Over_png" momentary="1" opacity="0.9"/>
+                  </View>
+                  <Image pos-x="41.8182%" pos-y="-9.375%" pos-width="48.0519%" pos-height="103.125%"
+                         id="Volume Background" margin="0" padding="0" border="0" background-color="00000000"
+                         image="Volume_Background_png" dont-snap-to-pixels="1"/>
+                  <Meter pos-x="47.2727%" pos-y="25%" pos-width="37.1429%" pos-height="32.8125%"
+                         source="output" margin="0" padding="0" border="0" background-color="00000000"
+                         bar-background-color="FF3B3737" bar-fill-color="FFFF7F86" outline-color="00000000"
+                         tickmark-color="FFFF7F86" id="Output" bar-corner="0.8" peak-line-thickness="1"
+                         dont-snap-to-pixels="1" glow-radius="6" glow-opacity="0.5"/>
+                  <Slider slider-type="rotary-horizontal-vertical" pos-x="49.3506%" pos-y="18.75%"
+                          pos-width="38.4416%" slider-textbox="no-textbox" margin="0" padding="0"
+                          border="0" background-color="00000000" pos-height="48.4375%"
+                          parameter="master_volume" id="Master Volume" tooltip="Master Volume: Adjusts the volume of the entire sound"
+                          image="Volume_Handle_png" image-mode="horizontal" scale="1.2"
+                          dont-snap-to-pixels="1" sensitivity="200"/>
+                  <Image image="Hamburger_Icon_png" stretch-mode="maintain-aspect" horizontal-justification="right"
+                         margin="0" padding="0" border="0" background-color="00000000"
+                         pos-x="86.4935%" pos-y="-7.8125%" pos-width="16.8831%" pos-height="100%"
+                         id="Hamburger Icon" dont-snap-to-pixels="1"/>
+                  <PopupMenu background-color="00FFFFFF" margin="0" padding="0" border="0"
+                             pos-x="87.6404%" pos-y="8.47458%" pos-width="12.0787%" pos-height="64.4068%"
+                             id="Settings Menu" combo-background="00FFFFFF" combo-text="00FFFFFF"
+                             combo-outline="00FFFFFF" lookAndFeel="SettingsMenuLookAndFeel"
+                             tooltip="Settings Menu: Use this menu to adjust the window size, copy &amp; paste between envelopes or show tooltips and the manual"
+                             class="iOS_Class Desktop_Class"/>
+                </View>
+              </View>
+            </View>
+            <View id="Body" margin="0" padding="0" border="0" display="tabbed"
+                  tab-height="0" tab-selected="tab-selected:value-4">
+              <!-- The front panel goes here -->
+            </View>
+            <View id="Keyboard" max-height="160.0" flex-grow="0.35" display="tabbed"
+                  tab-height="0" tab-selected="gui:show_trigger_panel">
+              <View id="Keyboard View">
+                <KeyboardComponent border="0" padding="2" margin="2" class="iOS_Class Desktop_Class"
+                                   key-down-color="FFE38181" mouse-over-color="FFC08287" text-label-color="FFA09E9E"
+                                   id="" edit-container-id="Utility Strip" lookAndFeel="PopupMenuLookAndFeel"
+                                   flex-grow="1.0" macro-panel-value="gui:show_trigger_panel" edit-mode="1"
+                                   bypass-value="gui:midi_playback_button" corner-button-color="FFFFFFFF"
+                                   corner-button-inactive-color="FFF3BDBD" corner-button-background-color="FFE38181"
+                                   edit-outline-color="FFC8C8C8" edit-zone-hover-color="17000000"/>
+              </View>
+              <View id="Triggers View" display="contents">
+                <View id="Background">
+                  <View id="Left Edge" background-image="Left_Macro_png" image-placement="stretch"
+                        max-width="20"/>
+                  <View id="Middle" background-image="Middle_Macro_png" image-placement="stretch"
+                        pos-x="1.65289%" pos-y="0%" pos-width="96.6942%" pos-height="100%"/>
+                  <View id="Right Edge" background-image="Right_Macro_png" image-placement="stretch"
+                        max-width="20"/>
+                </View>
+                <View display="contents" id="Controls">
+                  <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel"
+                        opacity-value="panel:enable" opacity="0.5">
+                    <MidiTrigger miditrigger-uid="MidiTrigger_840320465002" id="Select Snapshot"
+                                 select-low-note-value="24" select-high-note-value="31" select-enabled-value="panel:enable"
+                                 consume-mode-value="1" trigger-colour="FFA46065" quantise-value="sequence:trigger_quantize"
+                                 select-type-value="1" trigger-label="SNAPSHOT" tooltip="The 8 keys in this trigger range select snapshots 1 to 8"/>
+                    <View padding="6" display="contents" max-width="144" min-width="144"
+                          id="Select Snapshot" tab-height="12">
+                      <Rectangle fill-gradient="linear-gradient(0,0% fff68284,64% fff98d92,100% fff98d92)"
+                                 corner-radius="6" id="Background"/>
+                      <ListBox id="" list-box-model="snapshot-list" lookAndFeel="CustomLookAndFeel"
+                               row-height="28" padding="6" listbox-background-color="00000000"/>
+                    </View>
+                  </View>
+                  <DragToReorder container-id="Utility Strip" handle-position="top" handle-size="41"
+                                 drag-ghost-opacity="0.5" drag-ghost-corner-radius="6" hover-bar-opacity="0.08"
+                                 hover-bar-padding="6" hover-bar-distance="6" hover-bar-corner-radius="6"
+                                 insert-bar="FFCA8988" insert-bar-padding="6" lookAndFeel="PopupMenuLookAndFeel"
+                                 enable-clear="1" enable-reset="1" enable-visibility-menu="1"
+                                 enable-add="1" snippet-folder="Panels" enable-clear-all="1" enable-colour="1"
+                                 snippet-extension="panel" enable-preset="1" reorder-midi-processing="1"
+                                 enable-position-menu="1" enable-edit-menu="1" enable-bypass="1"
+                                 visibility="system:show_overlays"/>
+                </View>
+                <KeyboardComponent border="0" padding="2" margin="2" class="iOS_Class Desktop_Class"
+                                   key-down-color="FFE38181" mouse-over-color="FFC08287" text-label-color="FFA09E9E"
+                                   id="" edit-container-id="Utility Strip" lookAndFeel="PopupMenuLookAndFeel"
+                                   flex-grow="1.0" macro-panel-value="gui:show_trigger_panel" edit-mode="1"
+                                   bypass-value="gui:midi_playback_button" corner-button-color="FFFFFFFF"
+                                   corner-button-inactive-color="FFF3BDBD" corner-button-background-color="FFE38181"
+                                   edit-outline-color="FFC8C8C8" edit-zone-hover-color="17000000"
+                                   visibility="system:show_overlays"/>
+              </View>
+            </View>
+          </View>
+      </nodeXML>
+    </guiNode>
+    <guiNode nodeID="Utility Strip" fast-load="1">
+      <nodeXML>
+        <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel" opacity-value="panel:enable" opacity="0.5">
+          <!-- The patch nodes go here -->
+        </View>
+      </nodeXML>
+    </guiNode>
+  </guiNodes>
+</Parameters>

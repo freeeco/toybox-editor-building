@@ -16,6 +16,12 @@ https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-pan
 
 It ends with the line `<!-- END OF TOYBOX-PANELS -->`.
 
+**Custom GUIs and new instruments** (a whole new front panel for a plugin, delivered as a preset) are in **toybox-gui.md**, which uses `toybox-gui-library.md` (every GUI item) and `toybox-parameters.md` (each plugin's parameters):
+
+https://raw.githubusercontent.com/freeeco/toybox-editor-building/main/toybox-gui.md
+
+It ends with the line `<!-- END OF TOYBOX-GUI -->`.
+
 ## For people
 
 Paste the link to this page into a chat with your AI assistant (ChatGPT, Claude, Gemini and so on), and say which plugin it's for and what you want. Describe the sound and what the controls should do (for Mega Tune, the five Effect and Tweak knobs). For example:
@@ -31,6 +37,8 @@ The AI gives you a file (or text to save as a file with the name it gives):
 
 - **A Utility Strip panel**: an `.xml` file. Put it in the plugin's Panels folder (macOS `~/Library/Application Support/Toybox/<Plugin>/Panels/`, Windows `%LOCALAPPDATA%\Toybox\<Plugin>\Panels\`), then click an empty part of the Utility Strip and choose it from **Add Panel**. For panels, link the AI to this page and ask for a panel, for example: *Build me a Utility Strip panel that slowly moves any parameter up and down in time with the song, with Rate, Depth and Start knobs.*
 
+- **A custom GUI or new instrument**: a `.preset` file, loaded like any preset. For example: *Make me a vintage-style monosynth for Thump One with its own front panel: two oscillators, a filter with resonance, a filter envelope and glide.* Loading a normal preset afterwards brings the standard GUI back.
+
 Each plugin's manual explains its Editor in detail.
 
 ## What's here
@@ -43,7 +51,13 @@ Each plugin's manual explains its Editor in detail.
 | `toybox-panels.md` | The Utility Strip panel reference: panel file rules, engines, Calculator expressions, controls, layout and loading |
 | `examples/panels/` | The factory Utility Strip panels, in their menu folders |
 | `examples/triggers/` | The factory keyboard trigger files (Thump One, Buzz Zone and FM Zone) |
+| `toybox-gui.md` | Custom GUIs and new instruments: how a GUI preset works, what it must contain, layout, controls, each plugin's images and fonts |
+| `toybox-gui-library.md` | Every GUI item type and property |
+| `toybox-parameters.md` | The parameters each plugin's GUI shows |
+| `templates/gui/` | The starting GUI preset for each plugin |
+| `examples/gui/` | Each plugin's own GUI (its Root view), to learn the style from or reskin |
 | `examples/strip-presets/` | Factory Utility Strip presets (several panels saved together) |
 | `templates/` | The starting preset for each plugin, which an AI builds Thump One and Buzz Zone presets from |
 | `tools/check_mode.py` | Checks a Mode or preset for wiring and format mistakes (Python 3) |
+| `tools/check_gui.py` | Checks a custom GUI preset, including its patch (Python 3) |
 | `tools/check_panel.py` | Checks a Utility Strip panel or trigger file (Python 3) |

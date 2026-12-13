@@ -1,0 +1,1739 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<View id="Root" class="nomargin" flex-direction="column">
+  <View id="Top Bar" class="nomargin" flex-direction="column" flex-grow="65"
+        max-height="79">
+    <View id="Top Bar Content" class="nomargin" display="contents">
+      <View id="Top Bar Background" class="nomargin" display="contents">
+        <Rectangle id="Top Bar Fill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                   fill-gradient="linear-gradient(0,0% FF1A1B1F,80% FF1A1A1F,100% FF17171C)"/>
+      </View>
+      <View id="Top Bar Logic" class="nomargin" display="contents">
+        <Tooltips pos-width="10%" pos-height="100%" background-color="00000000"/>
+        <Keys id="Modifier Keys" pos-width="0%" pos-height="0%" option-key-value="gui:option_key"/>
+        <Evaluate id="Cog Option" pos-width="0%" pos-height="0%" input-a-value="gui:option_key"
+                  input-b-value="gui:show_options" expression="select(less_than(b,0.5),a,0)"
+                  output-value-1="gui:cog_option"/>
+      </View>
+      <View id="Top Bar Items" class="nomargin" display="contents" pos-x="0%"
+            pos-y="0%" pos-width="100%" pos-height="121%" pass-mouse-clicks="1">
+        <View id="Title" class="nomargin" pos-x="0%" pos-y="0%" pos-width="32.3%"
+              pos-height="100%" display="tabbed" tab-height="0" view-aspect="4.467"
+              view-justification="left" pass-mouse-clicks="1">
+          <View id="Title Layout" class="nomargin" display="contents" pass-mouse-clicks="1">
+            <SvgPath id="Title Text" class="nomargin" pos-x="6.27%" pos-y="33.33%"
+                     pos-width="32.95%" pos-height="18%" svg-file="Title_Tune_svg"
+                     stretch-mode="stretch-to-fit" fill="FFADADAF" pass-mouse-clicks="1"/>
+            <ImageButton id="Title Randomize" class="nomargin" pos-x="5.67164%" pos-y="0%"
+                         pos-width="54.2379%" pos-height="81%" momentary="1" triggered-on-mouse-down="1"
+                         onClick="Randomize All" tooltip="Randomize: Re-applies the last randomization to every parameter"/>
+            <ImageButton id="Title Dice" class="nomargin" pos-x="44.92%" pos-y="13.07%"
+                         pos-width="15.88%" pos-height="55.73%" normal-image="Title_Dice_Button_Nomal_png"
+                         down-image="Title_Dice_Button_Down_png" over-image="Title_Dice_Button_Over_png"
+                         momentary="1" stretch-mode="maintain-aspect" horizontal-justification="left"
+                         dont-snap-to-pixels="1" opacity="0.8" triggered-on-mouse-down="1"
+                         onClick="Randomize All" tooltip="Randomize: Re-applies the last randomization to every parameter"/>
+          </View>
+        </View>
+        <View id="Presets" class="nomargin" pos-x="33.4392%" pos-y="0%" pos-width="33.2804%"
+              pos-height="100%" display="tabbed" tab-height="0" view-aspect="4.6">
+          <View id="Presets Aspect" class="nomargin" display="contents">
+            <SystemInfoLabel id="Current Preset Label" class="nomargin" pos-x="16.2534%" pos-y="22.7848%"
+                             pos-width="65.8402%" pos-height="39.2405%" value-source="current-preset"
+                             stretch="1" justification="centred" lookAndFeel="CustomLookAndFeel"
+                             font="NunitoBlack_ttf" font-italic="NunitoBlackItalic_ttf" upper-case-label="1"/>
+            <PresetMenu id="Preset Menu" class="nomargin" pos-x="14.876%" pos-y="16.4557%"
+                        pos-width="68.8705%" pos-height="49%" lookAndFeel="FileMenuLookAndFeel"
+                        combo-text="00000000" part-lock-file="part_lock_txt" part-lock-menu-item="Load Sound Only"
+                        container-id="Editor Container" save-container-ids="Editor Container, Utility Strip, Effect Controls, Tweak Controls"
+                        tooltip="Preset Menu: Use this menu to select and manage presets"/>
+            <ImageButton id="Previous Preset Button" class="nomargin" pos-x="0%" pos-y="-2.53165%"
+                         pos-width="25.0689%" pos-height="84.8101%" normal-image="Previous_Preset_Normal_png"
+                         down-image="Previous_Preset_Down_png" over-image="Previous_Preset_Over_png"
+                         momentary="1" onClick="Previous Preset" opacity="0.65" tooltip="Previous Preset: Loads the previous preset"/>
+            <ImageButton id="Next Preset Button" class="nomargin" pos-x="76.5%" pos-y="-2.53165%"
+                         pos-width="17.9063%" pos-height="84.8101%" normal-image="Next_Preset_Normal_png"
+                         down-image="Next_Preset_Down_png" over-image="Next_Preset_Over_png"
+                         momentary="1" onClick="Next Preset" opacity="0.65" tooltip="Next Preset: Loads the next preset"/>
+          </View>
+        </View>
+        <View id="Volume" class="nomargin" pos-x="67.5207%" pos-y="3.79747%"
+              pos-width="31.8182%" pos-height="89.8734%" display="tabbed" tab-height="0"
+              view-aspect="6" view-justification="right">
+          <View id="Volume Aspect" class="nomargin" display="contents">
+            <View id="Undo" class="nomargin" pos-x="10.9091%" pos-y="-7.8125%"
+                  pos-width="18.1818%" pos-height="103.125%" display="tabbed" tab-height="0"
+                  tab-selected="undo:undo-possible">
+              <ImageButton id="Undo Disabled" class="nomargin" normal-image="Undo_Disabled_png"
+                           down-image="Undo_Disabled_png" over-image="Undo_Disabled_png"
+                           momentary="1" tooltip="Undo: Undoes the last action"/>
+              <ImageButton id="Undo Button" class="nomargin" normal-image="Undo_Normal_png"
+                           down-image="Undo_Down_png" over-image="Undo_Over_png" onClick="Undo"
+                           momentary="1" opacity="0.9" tooltip="Undo: Undoes the last action"/>
+            </View>
+            <View id="Redo" class="nomargin" pos-x="25.7143%" pos-y="-7.8125%"
+                  pos-width="15.5844%" pos-height="103.125%" display="tabbed" tab-height="0"
+                  tab-selected="undo:redo-possible">
+              <ImageButton id="Redo Disabled" class="nomargin" pos-x="11.7647%" pos-y="0%"
+                           pos-width="88.2353%" pos-height="86.8421%" normal-image="Redo_Disabled_png"
+                           down-image="Redo_Disabled_png" over-image="Redo_Disabled_png"
+                           momentary="1" tooltip="Redo: Redoes the last action that was undone"/>
+              <ImageButton id="Redo Button" class="nomargin" pos-x="11.7647%" pos-y="0%"
+                           pos-width="88.2353%" pos-height="86.8421%" normal-image="Redo_Normal_png"
+                           down-image="Redo_Down_png" over-image="Redo_Over_png" onClick="Redo"
+                           momentary="1" opacity="0.9" tooltip="Redo: Redoes the last action that was undone"/>
+            </View>
+            <Image id="Volume Background" class="nomargin" pos-x="41.8182%" pos-y="-9.375%"
+                   pos-width="48.0519%" pos-height="103.125%" image="Volume_Background_png"
+                   dont-snap-to-pixels="1" opacity="0.42"/>
+            <Meter id="Output Meter" class="nomargin" pos-x="47.2727%" pos-y="25%"
+                   pos-width="37.1429%" pos-height="32.8125%" source="output" bar-background-color="FF262426"
+                   bar-fill-color="FF8376FF" outline-color="00000000" tickmark-color="FF8376FF"
+                   bar-corner="0.8" peak-line-thickness="1" dont-snap-to-pixels="1"
+                   glow-radius="6" glow-opacity="0.5"/>
+            <Slider id="Output Volume" class="nomargin" slider-type="rotary-horizontal-vertical"
+                    pos-x="49.3506%" pos-y="18.75%" pos-width="38.4416%" pos-height="48.4375%"
+                    slider-textbox="no-textbox" parameter="output_gain" image="Volume_Handle_png"
+                    image-mode="horizontal" scale="1.2" dont-snap-to-pixels="1" sensitivity="200"
+                    tooltip="Output Volume: Sets the output level"/>
+            <Image id="Hamburger Icon" class="nomargin" pos-x="86.4935%" pos-y="-7.8125%"
+                   pos-width="16.8831%" pos-height="100%" image="Hamburger_Icon_png"
+                   stretch-mode="maintain-aspect" horizontal-justification="right"
+                   dont-snap-to-pixels="1" opacity="0.65"/>
+            <PopupMenu id="Settings Menu" class="nomargin" pos-x="87.5325%" pos-y="10.9375%"
+                       pos-width="12.2078%" pos-height="60.9375%" background-color="00FFFFFF"
+                       combo-background="00FFFFFF" combo-text="00FFFFFF" combo-outline="00FFFFFF"
+                       label-file="Settings_Menu_Items_txt" lookAndFeel="SettingsMenuLookAndFeel"
+                       tooltip="Settings Menu: Use this menu to adjust the settings of the plugin"/>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View id="Top Bar Background Edge" class="nomargin" display="contents"
+          min-height="3" max-height="3">
+      <Rectangle id="Top Bar Edge Fill" pos-x="0%" pos-y="0%" pos-width="100%"
+                 pos-height="100%" fill-gradient="linear-gradient(0,0% FF212124,33.3% FF212124,33.4% FF0F0F13,66.6% FF0F0F13,66.7% FF2A2A2D,100% FF2A2A2D)"/>
+    </View>
+  </View>
+  <View id="Body" class="nomargin" flex-direction="row" flex-grow="717">
+    <View id="Body Padding Left" class="nomargin" min-width="4" max-width="4"/>
+    <View id="Body Frame" class="nomargin" display="contents">
+      <View id="Body Layout" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+            pos-height="100%" flex-direction="column">
+        <View id="Hero Top" class="nomargin" display="contents" flex-grow="120">
+          <View id="Hero Top Background" class="nomargin" display="contents">
+            <Rectangle id="Hero Top Fill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                       fill="FF2B2C31"/>
+          </View>
+          <View id="Global Controls" class="nomargin" pos-x="16%" pos-y="7.5%"
+                pos-width="67.438%" pos-height="92.5%" display="tabbed" tab-height="0"
+                view-aspect="5.8">
+            <View id="Global Knobs" class="nomargin" flex-direction="row">
+              <View id="Depth" class="nomargin" display="contents">
+                <Slider id="Depth Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="knob_4_polar_orange_dark_png" num-filmstrip-images="128"
+                        pos-x="2.83688%" pos-y="0%" pos-width="93.617%" pos-height="95.082%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/depth"
+                        lookAndFeel="CustomLookAndFeel" glow-radius="14.2%" glow-opacity="0.5"
+                        tooltip="Depth: Sets how much correction is applied"/>
+                <SvgPath id="Depth Icon" class="nomargin" pos-x="27.5591%" pos-y="14.5455%"
+                         pos-width="44.0945%" pos-height="50%" svg-file="Icon_Tune_Depth_svg"
+                         stretch-mode="maintain-aspect" horizontal-justification="center"
+                         vertical-justification="center" fill="FF8475FF" outer-glow="FF8475FF"
+                         outer-glow-radius="9.5%" outer-glow-opacity="0.6" pass-mouse-clicks="1"/>
+                <ParameterLabel id="Depth Label" class="nomargin" pos-x="3.5461%" pos-y="82.6%"
+                                pos-width="93.617%" pos-height="18.2%" lookAndFeel="CustomLookAndFeel"
+                                font-size="13" justification="centred" stretch="1" parameter="autotune/depth"
+                                upper-case-label="1" text="DEPTH" font="NunitoExtraBold_ttf"
+                                editable="1" decimal-places="2" label-highlight-background="FF170900"
+                                label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5"/>
+              </View>
+              <View id="Speed" class="nomargin" display="contents">
+                <Slider id="Speed Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="knob_4_polar_orange_dark_png" num-filmstrip-images="128"
+                        pos-x="2.83688%" pos-y="0%" pos-width="93.617%" pos-height="95.082%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/speed"
+                        lookAndFeel="CustomLookAndFeel" glow-radius="14.2%" glow-opacity="0.5"
+                        tooltip="Speed: Sets how fast notes are pulled to pitch"/>
+                <SvgPath id="Speed Icon" class="nomargin" pos-x="25.55%" pos-y="11.75%"
+                         pos-width="48.9%" pos-height="56.7%" svg-file="Icon_Tune_Speed_svg"
+                         stretch-mode="maintain-aspect" horizontal-justification="center"
+                         vertical-justification="center" fill="FF8475FF" outer-glow="FF8475FF"
+                         outer-glow-radius="9.5%" outer-glow-opacity="0.6" pass-mouse-clicks="1"/>
+                <ParameterLabel id="Speed Label" class="nomargin" pos-x="3.5461%" pos-y="82.6%"
+                                pos-width="93.617%" pos-height="18.2%" lookAndFeel="CustomLookAndFeel"
+                                font-size="13" justification="centred" stretch="1" parameter="autotune/speed"
+                                upper-case-label="1" text="SPEED" font="NunitoExtraBold_ttf"
+                                editable="1" decimal-places="2" label-highlight-background="FF170900"
+                                label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5"/>
+              </View>
+              <View id="Humanize" class="nomargin" display="contents">
+                <Slider id="Humanize Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="knob_4_polar_orange_dark_png" num-filmstrip-images="128"
+                        pos-x="2.83688%" pos-y="0%" pos-width="93.617%" pos-height="95.082%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/humanize"
+                        lookAndFeel="CustomLookAndFeel" glow-radius="14.2%" glow-opacity="0.5"
+                        tooltip="Humanize: Lets sustained notes settle slowly, so long notes sound less robotic"/>
+                <SvgPath id="Humanize Icon" class="nomargin" pos-x="32.2835%" pos-y="14.5455%"
+                         pos-width="41.7323%" pos-height="53.6364%" svg-file="Icon_Tune_Humanize_svg"
+                         stretch-mode="maintain-aspect" horizontal-justification="center"
+                         vertical-justification="center" fill="FF8475FF" outer-glow="FF8475FF"
+                         outer-glow-radius="9.5%" outer-glow-opacity="0.6" pass-mouse-clicks="1"/>
+                <ParameterLabel id="Humanize Label" class="nomargin" pos-x="3.5461%" pos-y="82.6%"
+                                pos-width="93.617%" pos-height="18.2%" lookAndFeel="CustomLookAndFeel"
+                                font-size="13" justification="centred" stretch="1" parameter="autotune/humanize"
+                                upper-case-label="1" text="HUMANIZE" font="NunitoExtraBold_ttf"
+                                editable="1" decimal-places="2" label-highlight-background="FF170900"
+                                label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5"/>
+              </View>
+              <View id="Flex" class="nomargin" display="contents">
+                <Slider id="Flex Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="knob_4_polar_orange_dark_png" num-filmstrip-images="128"
+                        pos-x="2.83688%" pos-y="0%" pos-width="93.617%" pos-height="95.082%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/flex"
+                        lookAndFeel="CustomLookAndFeel" glow-radius="14.2%" glow-opacity="0.5"
+                        tooltip="Flex: Leaves pitch movement near the target note uncorrected, keeping slides and vibrato"/>
+                <SvgPath id="Flex Icon" class="nomargin" pos-x="25.55%" pos-y="11.75%"
+                         pos-width="48.9%" pos-height="56.7%" svg-file="Icon_Tune_Flex_svg"
+                         stretch-mode="maintain-aspect" horizontal-justification="center"
+                         vertical-justification="center" fill="FF8475FF" outer-glow="FF8475FF"
+                         outer-glow-radius="9.5%" outer-glow-opacity="0.6" pass-mouse-clicks="1"/>
+                <ParameterLabel id="Flex Label" class="nomargin" pos-x="3.5461%" pos-y="82.6%"
+                                pos-width="93.617%" pos-height="18.2%" lookAndFeel="CustomLookAndFeel"
+                                font-size="13" justification="centred" stretch="1" parameter="autotune/flex"
+                                upper-case-label="1" text="FLEX" font="NunitoExtraBold_ttf" editable="1"
+                                decimal-places="2" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF" opacity="0.5"/>
+              </View>
+              <View id="Detune" class="nomargin" display="contents">
+                <Slider id="Detune Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="knob_4_bipolar_orange_dark_png" num-filmstrip-images="128"
+                        pos-x="2.83688%" pos-y="0%" pos-width="93.617%" pos-height="95.082%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/detune"
+                        lookAndFeel="CustomLookAndFeel" glow-radius="14.2%" glow-opacity="0.5"
+                        tooltip="Detune: Shifts the corrected pitch up or down, in cents"/>
+                <SvgPath id="Detune Icon" class="nomargin" pos-x="25.55%" pos-y="11.75%"
+                         pos-width="48.9%" pos-height="56.7%" svg-file="Icon_Tune_Detune_svg"
+                         stretch-mode="maintain-aspect" horizontal-justification="center"
+                         vertical-justification="center" fill="FF8475FF" outer-glow="FF8475FF"
+                         outer-glow-radius="9.5%" outer-glow-opacity="0.6" pass-mouse-clicks="1"/>
+                <ParameterLabel id="Detune Label" class="nomargin" pos-x="3.5461%" pos-y="82.6%"
+                                pos-width="93.617%" pos-height="18.2%" lookAndFeel="CustomLookAndFeel"
+                                font-size="13" justification="centred" stretch="1" parameter="autotune/detune"
+                                upper-case-label="1" text="DETUNE" font="NunitoExtraBold_ttf"
+                                editable="1" decimal-places="2" label-highlight-background="FF170900"
+                                label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5"/>
+              </View>
+            </View>
+          </View>
+          <View id="Options Corner" class="nomargin" display="contents" pos-x="0.774%"
+                pos-y="9.684%" pos-width="16.98%" pos-height="89.382%">
+            <View id="Options Corner Background" class="nomargin" pos-x="0%" pos-y="0%"
+                  pos-width="100%" pos-height="100%" dont-snap-to-pixels="1" display="tabbed"
+                  tab-height="0" tab-selected="gui:show_options" pass-mouse-clicks="1">
+              <View id="Options Corner Main" class="nomargin" pass-mouse-clicks="1">
+                <Image id="Options Corner Normal" class="nomargin" image="Options_Normal_Dark_png"
+                       horizontal-justification="left" vertical-justification="top"
+                       max-height="135"/>
+              </View>
+              <View id="Options Corner Options" class="nomargin" pass-mouse-clicks="1">
+                <Image id="Options Corner Down" class="nomargin" image="Options_Down_Dark_png"
+                       horizontal-justification="left" vertical-justification="top"
+                       max-height="135"/>
+              </View>
+              <View id="Options Corner Sub Presets" class="nomargin" pass-mouse-clicks="1">
+                <Image id="Options Corner Down 2" class="nomargin" image="Options_Down_Dark_png"
+                       horizontal-justification="left" vertical-justification="top"
+                       max-height="135"/>
+              </View>
+            </View>
+            <View id="Options Corner Buttons" class="nomargin" pos-x="0%" pos-y="0%"
+                  pos-width="100%" pos-height="100%" dont-snap-to-pixels="1" display="tabbed"
+                  tab-height="0" view-aspect="1.411" view-justification="left"
+                  pass-mouse-clicks="1">
+              <View id="Cog Buttons" class="nomargin" display="tabbed" tab-height="0"
+                    tab-selected="gui:cog_option" pass-mouse-clicks="1">
+                <ImageButton id="Show Options" class="nomargin" value="gui:show_options" opacity="0.9"
+                             tooltip="Options: Shows the options page. Option-click shows the Mode and Type settings"/>
+                <ImageRadioButton id="Show Sub Preset Settings" class="nomargin" property="gui:show_options"
+                                  button-radio-group="8" button-radio-value="2" tooltip="Mode and Type Settings: Shows the settings stored in the Mode and Type presets"/>
+              </View>
+            </View>
+          </View>
+          <View id="Bypass Corner" class="nomargin" display="contents" pos-x="82.33%"
+                pos-y="9.684%" pos-width="16.98%" pos-height="89.382%">
+            <View id="Bypass Corner Background" class="nomargin" pos-x="0%" pos-y="0%"
+                  pos-width="100%" pos-height="100%" dont-snap-to-pixels="1" display="tabbed"
+                  tab-height="0" parameter="bypass_autotune" pass-mouse-clicks="1">
+              <View id="Bypass Corner Off" class="nomargin" pass-mouse-clicks="1">
+                <Image id="Bypass Corner Normal" class="nomargin" image="Bypass_Corner_Normal_Dark_png"
+                       horizontal-justification="right" vertical-justification="top"
+                       max-height="135"/>
+              </View>
+              <View id="Bypass Corner On" class="nomargin" pass-mouse-clicks="1">
+                <Image id="Bypass Corner Down" class="nomargin" image="Bypass_Corner_Down_Dark_png"
+                       horizontal-justification="right" vertical-justification="top"
+                       max-height="135"/>
+              </View>
+            </View>
+            <View id="Bypass Corner Buttons" class="nomargin" pos-x="0%" pos-y="0%"
+                  pos-width="100%" pos-height="100%" dont-snap-to-pixels="1" display="tabbed"
+                  tab-height="0" view-aspect="1.411" view-justification="right"
+                  pass-mouse-clicks="1">
+              <ImageButton id="Bypass" class="nomargin" parameter="bypass_autotune" opacity="0.9"
+                           tooltip="Bypass: Turns the whole effect on or off"/>
+            </View>
+          </View>
+        </View>
+        <View id="Pages" class="nomargin" display="tabbed" tab-height="0" tab-selected="gui:show_options"
+              flex-grow="593">
+          <View id="Main Page" class="nomargin" flex-direction="column">
+            <View id="Hero" class="nomargin" display="contents" flex-grow="298">
+              <View id="Hero Background" class="nomargin" display="contents">
+                <Rectangle id="Hero Fill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                           fill="FF2B2C31"/>
+              </View>
+              <View id="Hero Logic" class="nomargin" display="contents">
+                <Trigger id="Trigger Set Scale" pos-width="0%" pos-height="0%" trigger-value="system:scale_slider_mouse"
+                         trigger-off="Set Scale" dont-init="1"/>
+                <ImageMeter id="Pitch Indicator" pos-width="0%" pos-height="0%" RNBO-buffer="meters"
+                            buffer-index="9" output-value="meter:pitch_indicator"/>
+                <Evaluate id="Fine Tune Lights" pos-width="0%" pos-height="0%" input-a-parameter="autotune_editor_mode"
+                          expression="greater_than(a,1.5)" output-value-1="gui:fine_tune_lights"/>
+                <ImageMeter id="Tune Down Meter" pos-width="0%" pos-height="0%" RNBO-buffer="meters"
+                            buffer-index="7" output-value="meter:tune_down"/>
+                <ImageMeter id="Tune Up Meter" pos-width="0%" pos-height="0%" RNBO-buffer="meters"
+                            buffer-index="8" output-value="meter:tune_up"/>
+              </View>
+              <View id="Hero Detail Content" class="nomargin" display="tabbed" tab-height="0"
+                    view-aspect="3.5067" pass-mouse-clicks="1">
+                <View id="Hero Detail Items" class="nomargin" display="contents" pass-mouse-clicks="1">
+                  <View id="Edit" class="nomargin" display="contents" pos-x="13.636%"
+                        pos-y="6.711%" pos-width="23.923%" pos-height="11.409%">
+                    <View id="Edit Background" class="nomargin" display="contents">
+                      <Rectangle id="Edit Pill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                                 corner-radius="50%" fill-gradient="linear-gradient(90,0% 00242430,25% 99242430,100% FF242430)"/>
+                    </View>
+                    <Text id="Edit Label" class="nomargin" pos-x="6.4%" pos-y="20.589%"
+                          pos-width="20.002%" pos-height="58.822%" text="EDIT:" lookAndFeel="CustomLookAndFeel"
+                          justification="centred-left" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <PropertyControl id="Edit Carousel" class="nomargin" pos-x="26.401%" pos-y="20.589%"
+                                     pos-width="68.002%" pos-height="58.822%" label-height="125%"
+                                     control-type="carousel" parameter="autotune_editor_mode" definitions="SCALE | BYPASS NOTES | FINE TUNE"
+                                     carousel-button-position="end" carousel-button-style="chevrons"
+                                     wraps="1" horizontal-justification="left" label-font="NunitoExtraBold_ttf"
+                                     combo-background="00000000" combo-outline="00000000" combo-text="FF8376FF"
+                                     carousel-button-background="00000000" carousel-button-icon="B0FFFFFF"
+                                     tooltip="Edit Mode: Chooses what the keyboard edits: the notes in the scale, notes left uncorrected, or the fine tuning of each note"/>
+                  </View>
+                  <View id="Key" class="nomargin" display="contents" pos-x="40.622%"
+                        pos-y="6.711%" pos-width="14.354%" pos-height="11.409%">
+                    <View id="Key Background" class="nomargin" display="contents">
+                      <Rectangle id="Key Pill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                                 corner-radius="50%" fill-gradient="linear-gradient(90,0% 00242430,25% 99242430,100% FF242430)"/>
+                    </View>
+                    <Text id="Key Label" class="nomargin" pos-x="10.666%" pos-y="20.589%"
+                          pos-width="27.999%" pos-height="58.822%" text="KEY:" lookAndFeel="CustomLookAndFeel"
+                          justification="centred-left" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <ParameterLabel id="Key Value" class="nomargin" pos-x="38.665%" pos-y="20.589%"
+                                    pos-width="21.332%" pos-height="58.822%" parameter="autotune/key"
+                                    value-only="1" lookAndFeel="CustomLookAndFeel"
+                                    justification="centred-left" stretch="1" font="NunitoExtraBold_ttf"
+                                    label-text="FF8376FF" dont-snap-to-pixels="1"/>
+                    <PopupMenu id="Key Menu" class="nomargin" pos-x="38.665%" pos-y="0%" pos-width="21.332%"
+                               pos-height="100%" parameter="autotune/key" lookAndFeel="PopupMenuLookAndFeel"
+                               combo-text="00000000" menu-trigger="Set Scale" dont-snap-to-pixels="1"
+                               tooltip="Key: Sets the root note of the scale"/>
+                    <Slider id="Key Buttons" class="nomargin" pos-x="66.664%" pos-y="20.589%"
+                            pos-width="24%" pos-height="58.822%" parameter="autotune/key"
+                            slider-type="inc-dec-buttons" lookAndFeel="CustomLookAndFeel"
+                            slider-textbox="no-textbox" down-value="system:scale_slider_mouse" wraps="1"
+                            dont-snap-to-pixels="1" tooltip="Next / Previous Key: Steps to the next or previous key, wrapping round from B to C"/>
+                  </View>
+                  <View id="Scale" class="nomargin" display="contents" pos-x="58.038%"
+                        pos-y="6.711%" pos-width="28.325%" pos-height="11.409%">
+                    <View id="Scale Background" class="nomargin" display="contents">
+                      <Rectangle id="Scale Pill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                                 corner-radius="50%" fill-gradient="linear-gradient(90,0% 00242430,25% 99242430,100% FF242430)"/>
+                    </View>
+                    <Text id="Scale Label" class="nomargin" pos-x="5.405%" pos-y="20.589%"
+                          pos-width="20.946%" pos-height="58.822%" text="SCALE:" lookAndFeel="CustomLookAndFeel"
+                          justification="centred-left" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <ParameterLabel id="Scale Value" class="nomargin" pos-x="26.351%" pos-y="20.589%"
+                                    pos-width="53.38%" pos-height="58.822%" parameter="autotune/scale"
+                                    value-only="1" upper-case-value="1" lookAndFeel="CustomLookAndFeel"
+                                    justification="centred-left" stretch="1" font="NunitoExtraBold_ttf"
+                                    label-text="FF8376FF" dont-snap-to-pixels="1"/>
+                    <PopupMenu id="Scale Menu" class="nomargin" pos-x="26.351%" pos-y="0%" pos-width="53.38%"
+                               pos-height="100%" parameter="autotune/scale" lookAndFeel="PopupMenuLookAndFeel"
+                               combo-text="00000000" menu-trigger="Set Scale" dont-snap-to-pixels="1"
+                               tooltip="Scale: Sets which notes the correction pulls to"/>
+                    <Slider id="Scale Buttons" class="nomargin" pos-x="83.11%" pos-y="20.589%"
+                            pos-width="12.162%" pos-height="58.822%" parameter="autotune/scale"
+                            slider-type="inc-dec-buttons" lookAndFeel="CustomLookAndFeel"
+                            slider-textbox="no-textbox" down-value="system:scale_slider_mouse"
+                            dont-snap-to-pixels="1" tooltip="Next / Previous Scale: Steps to the next or previous scale"/>
+                  </View>
+                  <View id="Keyboard Area" class="nomargin" display="contents" pos-x="23.206%"
+                        pos-y="26.174%" pos-width="53.589%" pos-height="53.02%">
+                    <View id="Keyboard" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                          pos-height="83.544%" display="tabbed" tab-height="0" parameter="autotune_editor_mode"
+                          pass-mouse-clicks="1">
+                      <View id="Scale Notes" class="nomargin" display="contents" pass-mouse-clicks="1">
+                        <ImageButton id="Scale Notes C" class="nomargin" pos-x="0.357%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_include_c"
+                                     normal-image="Key_White_Off_svg" over-image="Key_White_Off_svg"
+                                     down-image="Key_White_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes D" class="nomargin" pos-x="14.643%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_include_d"
+                                     normal-image="Key_White_Off_svg" over-image="Key_White_Off_svg"
+                                     down-image="Key_White_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes E" class="nomargin" pos-x="28.929%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_include_e"
+                                     normal-image="Key_White_Off_svg" over-image="Key_White_Off_svg"
+                                     down-image="Key_White_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes F" class="nomargin" pos-x="43.214%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_include_f"
+                                     normal-image="Key_White_Off_svg" over-image="Key_White_Off_svg"
+                                     down-image="Key_White_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes G" class="nomargin" pos-x="57.500%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_include_g"
+                                     normal-image="Key_White_Off_svg" over-image="Key_White_Off_svg"
+                                     down-image="Key_White_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes A" class="nomargin" pos-x="71.786%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_include_a"
+                                     normal-image="Key_White_Off_svg" over-image="Key_White_Off_svg"
+                                     down-image="Key_White_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes B" class="nomargin" pos-x="86.071%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_include_b"
+                                     normal-image="Key_White_Off_svg" over-image="Key_White_Off_svg"
+                                     down-image="Key_White_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes C#" class="nomargin" pos-x="10.000%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_include_c_sharp"
+                                     normal-image="Key_Black_Off_svg" over-image="Key_Black_Off_svg"
+                                     down-image="Key_Black_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes Eb" class="nomargin" pos-x="24.286%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_include_d_sharp"
+                                     normal-image="Key_Black_Off_svg" over-image="Key_Black_Off_svg"
+                                     down-image="Key_Black_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes F#" class="nomargin" pos-x="52.857%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_include_f_sharp"
+                                     normal-image="Key_Black_Off_svg" over-image="Key_Black_Off_svg"
+                                     down-image="Key_Black_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes G#" class="nomargin" pos-x="67.143%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_include_g_sharp"
+                                     normal-image="Key_Black_Off_svg" over-image="Key_Black_Off_svg"
+                                     down-image="Key_Black_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                        <ImageButton id="Scale Notes Bb" class="nomargin" pos-x="81.429%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_include_a_sharp"
+                                     normal-image="Key_Black_Off_svg" over-image="Key_Black_Off_svg"
+                                     down-image="Key_Black_On_svg" stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"
+                                     tooltip="Scale Note: Click to add this note to the scale or take it out"/>
+                      </View>
+                      <View id="Bypass Notes" class="nomargin" display="contents" pass-mouse-clicks="1">
+                        <ImageButton id="Bypass Notes C" class="nomargin" pos-x="0.357%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_enable_c"
+                                     normal-image="Key_White_Bypassed_svg" over-image="Key_White_Bypassed_svg"
+                                     down-image="Key_White_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes D" class="nomargin" pos-x="14.643%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_enable_d"
+                                     normal-image="Key_White_Bypassed_svg" over-image="Key_White_Bypassed_svg"
+                                     down-image="Key_White_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes E" class="nomargin" pos-x="28.929%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_enable_e"
+                                     normal-image="Key_White_Bypassed_svg" over-image="Key_White_Bypassed_svg"
+                                     down-image="Key_White_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes F" class="nomargin" pos-x="43.214%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_enable_f"
+                                     normal-image="Key_White_Bypassed_svg" over-image="Key_White_Bypassed_svg"
+                                     down-image="Key_White_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes G" class="nomargin" pos-x="57.500%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_enable_g"
+                                     normal-image="Key_White_Bypassed_svg" over-image="Key_White_Bypassed_svg"
+                                     down-image="Key_White_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes A" class="nomargin" pos-x="71.786%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_enable_a"
+                                     normal-image="Key_White_Bypassed_svg" over-image="Key_White_Bypassed_svg"
+                                     down-image="Key_White_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes B" class="nomargin" pos-x="86.071%" pos-y="0.000%"
+                                     pos-width="13.571%" pos-height="100.000%" parameter="autotune/pitch_enable_b"
+                                     normal-image="Key_White_Bypassed_svg" over-image="Key_White_Bypassed_svg"
+                                     down-image="Key_White_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes C#" class="nomargin" pos-x="10.000%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_enable_c_sharp"
+                                     normal-image="Key_Black_Bypassed_svg" over-image="Key_Black_Bypassed_svg"
+                                     down-image="Key_Black_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes Eb" class="nomargin" pos-x="24.286%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_enable_d_sharp"
+                                     normal-image="Key_Black_Bypassed_svg" over-image="Key_Black_Bypassed_svg"
+                                     down-image="Key_Black_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes F#" class="nomargin" pos-x="52.857%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_enable_f_sharp"
+                                     normal-image="Key_Black_Bypassed_svg" over-image="Key_Black_Bypassed_svg"
+                                     down-image="Key_Black_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes G#" class="nomargin" pos-x="67.143%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_enable_g_sharp"
+                                     normal-image="Key_Black_Bypassed_svg" over-image="Key_Black_Bypassed_svg"
+                                     down-image="Key_Black_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                        <ImageButton id="Bypass Notes Bb" class="nomargin" pos-x="81.429%" pos-y="0.000%"
+                                     pos-width="8.571%" pos-height="62.121%" parameter="autotune/pitch_enable_a_sharp"
+                                     normal-image="Key_Black_Bypassed_svg" over-image="Key_Black_Bypassed_svg"
+                                     down-image="Key_Black_Off_svg" stretch-mode="stretch-to-fit"
+                                     dont-snap-to-pixels="1" tooltip="Bypass Note: Click to leave this note uncorrected (hatched) or correct it again"/>
+                      </View>
+                      <View id="Fine Tune" class="nomargin" display="contents" pass-mouse-clicks="1">
+                        <Image id="Fine Tune Key C" class="nomargin" pos-x="0.357%" pos-y="0.000%"
+                               pos-width="13.571%" pos-height="100.000%" image="Key_White_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key D" class="nomargin" pos-x="14.643%" pos-y="0.000%"
+                               pos-width="13.571%" pos-height="100.000%" image="Key_White_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key E" class="nomargin" pos-x="28.929%" pos-y="0.000%"
+                               pos-width="13.571%" pos-height="100.000%" image="Key_White_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key F" class="nomargin" pos-x="43.214%" pos-y="0.000%"
+                               pos-width="13.571%" pos-height="100.000%" image="Key_White_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key G" class="nomargin" pos-x="57.500%" pos-y="0.000%"
+                               pos-width="13.571%" pos-height="100.000%" image="Key_White_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key A" class="nomargin" pos-x="71.786%" pos-y="0.000%"
+                               pos-width="13.571%" pos-height="100.000%" image="Key_White_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key B" class="nomargin" pos-x="86.071%" pos-y="0.000%"
+                               pos-width="13.571%" pos-height="100.000%" image="Key_White_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key C#" class="nomargin" pos-x="10.000%" pos-y="0.000%"
+                               pos-width="8.571%" pos-height="62.121%" image="Key_Black_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key Eb" class="nomargin" pos-x="24.286%" pos-y="0.000%"
+                               pos-width="8.571%" pos-height="62.121%" image="Key_Black_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key F#" class="nomargin" pos-x="52.857%" pos-y="0.000%"
+                               pos-width="8.571%" pos-height="62.121%" image="Key_Black_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key G#" class="nomargin" pos-x="67.143%" pos-y="0.000%"
+                               pos-width="8.571%" pos-height="62.121%" image="Key_Black_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <Image id="Fine Tune Key Bb" class="nomargin" pos-x="81.429%" pos-y="0.000%"
+                               pos-width="8.571%" pos-height="62.121%" image="Key_Black_Off_svg"
+                               stretch-mode="stretch-to-fit" dont-snap-to-pixels="1"/>
+                        <ParameterLabel id="Fine Tune C Value" class="nomargin" pos-x="0.357%" pos-y="74.242%"
+                                        pos-width="13.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_c"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune C" class="nomargin" slider-type="linear-vertical"
+                                pos-x="0.357%" pos-y="0.000%" pos-width="13.571%" pos-height="100.000%"
+                                parameter="autotune/pitch_tune_c" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune D Value" class="nomargin" pos-x="14.643%" pos-y="74.242%"
+                                        pos-width="13.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_d"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune D" class="nomargin" slider-type="linear-vertical"
+                                pos-x="14.643%" pos-y="0.000%" pos-width="13.571%" pos-height="100.000%"
+                                parameter="autotune/pitch_tune_d" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune E Value" class="nomargin" pos-x="28.929%" pos-y="74.242%"
+                                        pos-width="13.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_e"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune E" class="nomargin" slider-type="linear-vertical"
+                                pos-x="28.929%" pos-y="0.000%" pos-width="13.571%" pos-height="100.000%"
+                                parameter="autotune/pitch_tune_e" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune F Value" class="nomargin" pos-x="43.214%" pos-y="74.242%"
+                                        pos-width="13.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_f"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune F" class="nomargin" slider-type="linear-vertical"
+                                pos-x="43.214%" pos-y="0.000%" pos-width="13.571%" pos-height="100.000%"
+                                parameter="autotune/pitch_tune_f" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune G Value" class="nomargin" pos-x="57.500%" pos-y="74.242%"
+                                        pos-width="13.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_g"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune G" class="nomargin" slider-type="linear-vertical"
+                                pos-x="57.500%" pos-y="0.000%" pos-width="13.571%" pos-height="100.000%"
+                                parameter="autotune/pitch_tune_g" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune A Value" class="nomargin" pos-x="71.786%" pos-y="74.242%"
+                                        pos-width="13.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_a"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune A" class="nomargin" slider-type="linear-vertical"
+                                pos-x="71.786%" pos-y="0.000%" pos-width="13.571%" pos-height="100.000%"
+                                parameter="autotune/pitch_tune_a" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune B Value" class="nomargin" pos-x="86.071%" pos-y="74.242%"
+                                        pos-width="13.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_b"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune B" class="nomargin" slider-type="linear-vertical"
+                                pos-x="86.071%" pos-y="0.000%" pos-width="13.571%" pos-height="100.000%"
+                                parameter="autotune/pitch_tune_b" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune C# Value" class="nomargin" pos-x="10.000%" pos-y="36.364%"
+                                        pos-width="8.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_c_sharp"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune C#" class="nomargin" slider-type="linear-vertical"
+                                pos-x="10.000%" pos-y="0.000%" pos-width="8.571%" pos-height="62.121%"
+                                parameter="autotune/pitch_tune_c_sharp" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune Eb Value" class="nomargin" pos-x="24.286%" pos-y="36.364%"
+                                        pos-width="8.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_d_sharp"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune Eb" class="nomargin" slider-type="linear-vertical"
+                                pos-x="24.286%" pos-y="0.000%" pos-width="8.571%" pos-height="62.121%"
+                                parameter="autotune/pitch_tune_d_sharp" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune F# Value" class="nomargin" pos-x="52.857%" pos-y="36.364%"
+                                        pos-width="8.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_f_sharp"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune F#" class="nomargin" slider-type="linear-vertical"
+                                pos-x="52.857%" pos-y="0.000%" pos-width="8.571%" pos-height="62.121%"
+                                parameter="autotune/pitch_tune_f_sharp" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune G# Value" class="nomargin" pos-x="67.143%" pos-y="36.364%"
+                                        pos-width="8.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_g_sharp"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune G#" class="nomargin" slider-type="linear-vertical"
+                                pos-x="67.143%" pos-y="0.000%" pos-width="8.571%" pos-height="62.121%"
+                                parameter="autotune/pitch_tune_g_sharp" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                        <ParameterLabel id="Fine Tune Bb Value" class="nomargin" pos-x="81.429%" pos-y="36.364%"
+                                        pos-width="8.571%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                        font-size="12" justification="centred" stretch="1" parameter="autotune/pitch_tune_a_sharp"
+                                        value-only="1" decimal-places="0" font="NunitoExtraBold_ttf"
+                                        label-text="FF8376FF"/>
+                        <Slider id="Fine Tune Bb" class="nomargin" slider-type="linear-vertical"
+                                pos-x="81.429%" pos-y="0.000%" pos-width="8.571%" pos-height="62.121%"
+                                parameter="autotune/pitch_tune_a_sharp" slider-textbox="no-textbox"
+                                sensitivity="300" slider-background="00000000" slider-thumb="00000000"
+                                slider-track="00000000" tooltip="Fine Tune: Drag up or down to retune this note, -100 to 100 cents"/>
+                      </View>
+                    </View>
+                    <View id="Pitch Lights" class="nomargin" pos-x="0%" pos-y="21.52%"
+                          pos-width="100%" pos-height="50.634%" display="tabbed" tab-height="0"
+                          tab-selected="gui:fine_tune_lights" pass-mouse-clicks="1">
+                      <View id="Pitch Lights Keys" class="nomargin" display="tabbed" tab-height="0"
+                            tab-selected="meter:pitch_indicator" pass-mouse-clicks="1">
+                        <View id="Keys No Note" class="nomargin" display="contents" pass-mouse-clicks="1"/>
+                        <View id="Keys Light C" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="6.429%" pos-y="90.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light C#" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="13.571%" pos-y="28.750%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light D" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="20.714%" pos-y="90.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light Eb" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="27.857%" pos-y="28.750%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light E" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="35.000%" pos-y="90.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light F" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="49.286%" pos-y="90.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light F#" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="56.429%" pos-y="28.750%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light G" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="63.571%" pos-y="90.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light G#" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="70.714%" pos-y="28.750%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light A" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="77.857%" pos-y="90.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light Bb" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="85.000%" pos-y="28.750%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Keys Light B" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="92.143%" pos-y="90.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                      </View>
+                      <View id="Pitch Lights Fine Tune" class="nomargin" display="tabbed"
+                            tab-height="0" tab-selected="meter:pitch_indicator" pass-mouse-clicks="1">
+                        <View id="Fine Tune No Note" class="nomargin" display="contents" pass-mouse-clicks="1"/>
+                        <View id="Fine Tune Light C" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="6.429%" pos-y="62.500%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light C#" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="13.571%" pos-y="0.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light D" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="20.714%" pos-y="62.500%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light Eb" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="27.857%" pos-y="0.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light E" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="35.000%" pos-y="62.500%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light F" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="49.286%" pos-y="62.500%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light F#" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="56.429%" pos-y="0.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light G" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="63.571%" pos-y="62.500%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light G#" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="70.714%" pos-y="0.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light A" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="77.857%" pos-y="62.500%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light Bb" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="85.000%" pos-y="0.000%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                        <View id="Fine Tune Light B" class="nomargin" display="contents" pass-mouse-clicks="1">
+                          <Rectangle pos-x="92.143%" pos-y="62.500%" pos-width="1.429%" pos-height="10.000%"
+                                     corner-radius="50%" fill="FFFFFFFF" line-width="0" dont-snap-to-pixels="1"/>
+                        </View>
+                      </View>
+                    </View>
+                    <Text id="Note Name C" class="nomargin" pos-x="0.356%" pos-y="87.343%"
+                          pos-width="13.572%" pos-height="12.657%" text="C" lookAndFeel="CustomLookAndFeel"
+                          justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <Text id="Note Name D" class="nomargin" pos-x="14.643%" pos-y="87.343%"
+                          pos-width="13.572%" pos-height="12.657%" text="D" lookAndFeel="CustomLookAndFeel"
+                          justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <Text id="Note Name E" class="nomargin" pos-x="28.928%" pos-y="87.343%"
+                          pos-width="13.572%" pos-height="12.657%" text="E" lookAndFeel="CustomLookAndFeel"
+                          justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <Text id="Note Name F" class="nomargin" pos-x="43.214%" pos-y="87.343%"
+                          pos-width="13.572%" pos-height="12.657%" text="F" lookAndFeel="CustomLookAndFeel"
+                          justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <Text id="Note Name G" class="nomargin" pos-x="57.499%" pos-y="87.343%"
+                          pos-width="13.572%" pos-height="12.657%" text="G" lookAndFeel="CustomLookAndFeel"
+                          justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <Text id="Note Name A" class="nomargin" pos-x="71.785%" pos-y="87.343%"
+                          pos-width="13.572%" pos-height="12.657%" text="A" lookAndFeel="CustomLookAndFeel"
+                          justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <Text id="Note Name B" class="nomargin" pos-x="86.07%" pos-y="87.343%"
+                          pos-width="13.572%" pos-height="12.657%" text="B" lookAndFeel="CustomLookAndFeel"
+                          justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                  </View>
+                  <View id="Correction Meter" class="nomargin" display="contents" pos-x="23.206%"
+                        pos-y="84.564%" pos-width="53.588%" pos-height="6.711%">
+                    <View id="Correction Meter Background" class="nomargin" display="contents">
+                      <Rectangle id="Correction Track" pos-x="18.928%" pos-y="19.997%" pos-width="81.072%"
+                                 pos-height="60.006%" corner-radius="50%" fill-gradient="linear-gradient(0,0% FF17161D,100% FF23222B)"
+                                 line-width="1" line="FF33323C"/>
+                    </View>
+                    <Text id="Correction Label" class="nomargin" pos-x="0%" pos-y="0%"
+                          pos-width="17.144%" pos-height="100%" text="CORRECTION" lookAndFeel="CustomLookAndFeel"
+                          justification="centred-left" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <Rectangle id="Tune Down Bar" pos-x="19.463%" pos-y="35.002%" pos-width="40%"
+                               pos-height="29.996%" fill="B08376FF" width-scale-value="meter:tune_down"
+                               origin-x="right"/>
+                    <Rectangle id="Tune Up Bar" pos-x="59.465%" pos-y="35.002%" pos-width="40%"
+                               pos-height="29.996%" fill="B08376FF" width-scale-value="meter:tune_up"
+                               origin-x="left"/>
+                    <Rectangle id="Correction Centre" pos-x="59.196%" pos-y="4.992%" pos-width="0.536%"
+                               pos-height="90.001%" fill="FF8376FF"/>
+                  </View>
+                </View>
+              </View>
+            </View>
+            <View id="Controls Section" class="nomargin" display="contents" flex-grow="295">
+              <View id="Controls Section Background" class="nomargin" display="contents">
+                <Rectangle id="Controls Fill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                           fill-gradient="linear-gradient(0,0% FF393B42,100% FF2D2E37)"/>
+                <Rectangle id="Hero Shadow" pos-x="0%" pos-y="1.695%" pos-width="100%" pos-height="10.610%"
+                           fill-gradient="linear-gradient(0,0% FF1E1E29,6.65% FF1A182B,34.92% FF1B1929,51.55% FF1D1D29,64.03% FF20202A,76.50% FF21212A,83.15% FF22232A,100% FF22232A)"/>
+                <Rectangle id="Hero Bottom Bevel" pos-x="0%" pos-y="0%" pos-width="100%"
+                           pos-height="1.695%" fill-gradient="linear-gradient(0,0% FF202327,39.9% FF22232A,40% FF26272E,60% FF2A2B32,100% FF26262F)"/>
+              </View>
+              <View id="Panels Area" class="nomargin" display="contents" pos-x="0%"
+                    pos-y="0%" pos-width="100%" pos-height="100%" pass-mouse-clicks="1">
+                <View id="Panels Background" class="nomargin" display="contents">
+                  <View id="Panels Rail" class="nomargin" display="contents" pos-x="0%"
+                        pos-y="9.153%" pos-width="100%" pos-height="79.661%" pass-mouse-clicks="1">
+                    <Rectangle id="Panels Rail Band" pos-x="0%" pos-y="0%" pos-width="100%"
+                               pos-height="100%" fill-gradient="linear-gradient(0,0% 00222329,1.83% FF222329,4.60% FF1E1F24,15.32% FF0D0D10,34.04% FF0D0D10,55.32% 000D0D10,100% 000D0D10)"/>
+                  </View>
+                  <DropShadow id="Side Fade Left" pos-x="-34.679%" pos-y="-17.458%" pos-width="55.885%"
+                              pos-height="211.864%" size="0.8" corner-radius="0.000%" radius="9.600%"
+                              opacity="1.0" colour="FF383A41"/>
+                  <DropShadow id="Side Fade Right" pos-x="82.660%" pos-y="-17.458%" pos-width="47.847%"
+                              pos-height="211.864%" size="0.8" corner-radius="0.000%" radius="9.600%"
+                              opacity="1.0" colour="FF383A41"/>
+                  <DropShadow id="Panels Underglow" pos-x="-15.598%" pos-y="-1.130%" pos-width="131.196%"
+                              pos-height="112.429%" size="0.6" corner-radius="12.060%" radius="11.216%"
+                              offset-y="3.859%" opacity="1.0" colour="FF14063A"/>
+                  <DropShadow id="Panels Shadow" pos-x="-15.598%" pos-y="-1.130%" pos-width="131.196%"
+                              pos-height="112.429%" size="0.6" corner-radius="12.060%" radius="16.040%"
+                              offset-x="-5.126%" offset-y="3.859%" opacity="0.8" colour="FF000000"/>
+                </View>
+                <View id="Effect Panel" class="nomargin" display="contents" pos-x="0%"
+                      pos-y="0%" pos-width="40.88%" pos-height="100%" pass-mouse-clicks="1">
+                  <View id="Effect Panel Background" class="nomargin" display="contents"
+                        pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" pass-mouse-clicks="1">
+                    <Rectangle id="Effect Panel Face" pos-x="26.030%" pos-y="21.356%" pos-width="88.015%"
+                               pos-height="67.458%" corner-radius="20.10%" fill-gradient="linear-gradient(0,0% FF303137,3% FF2E2E34,10% FF2C2C31,18% FF2B2B31,27% FF27272D,33% FF25252B,45% FF24242B,60% FF24242C,67% FF25252E,73% FF26262F,82% FF282832,93% FF2A2936,100% FF2E2D3B)"
+                               line-width="1" line-gradient="linear-gradient(0,0% FF5D5D5E,6% FF3E3F44,90% FF34344A,100% FF2D2B50)"/>
+                    <Rectangle id="Effect Panel Sheen" pos-x="26.030%" pos-y="21.356%" pos-width="88.015%"
+                               pos-height="67.458%" corner-radius="20.10%" fill-gradient="linear-gradient(90,0% 00FFFFFF,46.8% 00FFFFFF,100% 11FFFFFF)"/>
+                  </View>
+                  <Text id="Effect Name" class="nomargin" pos-x="0.983%" pos-y="50%"
+                        pos-width="30.431%" pos-height="10.169%" text="EFFECT" rotate="0.75"
+                        lookAndFeel="CustomLookAndFeel" justification="centred" stretch="1"
+                        font="NunitoExtraBold_ttf" label-text="FF706F77"/>
+                  <View id="Effect Controls" class="nomargin" display="contents">
+                    <View id="Effect 1" class="nomargin" display="contents" pos-x="30.594%"
+                          pos-y="23.729%" pos-width="32.069%" pos-height="44.746%" view-aspect="1.0379">
+                      <SvgPath id="Effect 1 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                               pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                               fill="FF6D6670" pass-mouse-clicks="1"/>
+                      <Slider id="Effect 1 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                              filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                              pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                              padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                              parameter="macro_knob_60" shadow-enable="1" shadow-colour="FF06050C" glow-radius="9.00%"
+                              glow-opacity="0.85" glow-distance="3.00%" glow-angle="0.5" tooltip="Amount: Sets the depth of the vibrato on both layers, up to just over two semitones, with finer control at the low end"/>
+                      <ParameterLabel id="Effect 1 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                                      pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                      font-size="13" justification="centred" stretch="1" parameter="macro_knob_60"
+                                      upper-case-label="1" text="AMOUNT" font="NunitoExtraBold_ttf"
+                                      editable="1" decimal-places="0" label-highlight-background="FF170900"
+                                      label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="0" value-max="225" postfix=" ct" value-scale="X^2"/>
+                    </View>
+                    <View id="Effect 2" class="nomargin" display="contents" pos-x="63.366%"
+                          pos-y="23.729%" pos-width="32.069%" pos-height="44.746%" view-aspect="1.0379">
+                      <SvgPath id="Effect 2 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                               pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                               fill="FF6D6670" pass-mouse-clicks="1"/>
+                      <Slider id="Effect 2 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                              filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                              pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                              padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                              parameter="macro_knob_61" shadow-enable="1" shadow-colour="FF06050C" glow-radius="9.00%"
+                              glow-opacity="0.85" glow-distance="3.00%" glow-angle="0.5" tooltip="Rate: Sets the speed of the vibrato, 2 to 10 Hz"/>
+                      <ParameterLabel id="Effect 2 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                                      pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                      font-size="13" justification="centred" stretch="1" parameter="macro_knob_61"
+                                      upper-case-label="1" text="RATE" font="NunitoExtraBold_ttf"
+                                      editable="1" decimal-places="1" label-highlight-background="FF170900"
+                                      label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="2" value-max="10" postfix=" Hz"/>
+                    </View>
+                    <View id="Effect Type" class="nomargin" display="contents" pos-x="30.947%"
+                          pos-y="69.153%" pos-width="64.139%" pos-height="13.559%" view-aspect="6.8500">
+                      <View id="Effect Type Background" class="nomargin" display="contents" pos-x="27.0073%"
+                            pos-y="0%" pos-width="52.1898%" pos-height="100%">
+                        <Rectangle id="Effect Type Pill" pos-x="6.569%" pos-y="7.500%" pos-width="86.861%"
+                                   pos-height="85.000%" corner-radius="50%" fill="FF242430"/>
+                      </View>
+                      <Text id="Effect Type Label" class="nomargin" pos-x="33.2117%" pos-y="25%"
+                            pos-width="37.9562%" pos-height="50%" text="VIBRATO" lookAndFeel="CustomLookAndFeel"
+                            justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                            label-text="80FFFFFF"/>
+                    </View>
+                  </View>
+                </View>
+                <View id="Panels Background Ends" class="nomargin" display="contents"
+                      pos-x="40.88%" pos-y="0%" pos-width="4.842%" pos-height="100%">
+                  <View id="Effect Panel End" class="nomargin" display="contents" pos-x="0%"
+                        pos-y="0%" pos-width="56.712%" pos-height="100%" pass-mouse-clicks="1">
+                    <Rectangle id="Effect Hatch Base" pos-x="-139.373%" pos-y="21.356%" pos-width="218.467%"
+                               pos-height="67.458%" corner-radius="8.54%" fill="FF090912" line-width="1"
+                               line-gradient="linear-gradient(0,0% FF3A383C,3% FF2A2A33,100% FF22222C)"/>
+                    <SvgPath id="Effect Hatch" class="nomargin" pos-x="0.000%" pos-y="21.356%"
+                             pos-width="79.094%" pos-height="67.458%" svg-file="Panel_Hatch_End_Right_svg"
+                             stretch-mode="stretch-to-fit" fill="FF24242D"/>
+                  </View>
+                  <View id="Tweak Panel End" class="nomargin" display="contents" pos-x="43.288%"
+                        pos-y="0%" pos-width="56.712%" pos-height="100%" pass-mouse-clicks="1">
+                    <Rectangle id="Tweak Hatch Base" pos-x="20.906%" pos-y="21.356%" pos-width="218.467%"
+                               pos-height="67.458%" corner-radius="8.54%" fill="FF090912" line-width="1"
+                               line-gradient="linear-gradient(0,0% FF3A383C,3% FF2A2A33,100% FF22222C)"/>
+                    <SvgPath id="Tweak Hatch" class="nomargin" pos-x="20.906%" pos-y="21.356%"
+                             pos-width="79.094%" pos-height="67.458%" svg-file="Panel_Hatch_End_Left_svg"
+                             stretch-mode="stretch-to-fit" fill="FF24242D"/>
+                  </View>
+                </View>
+                <View id="Tweak Panel" class="nomargin" display="contents" pos-x="45.722%"
+                      pos-y="0%" pos-width="54.278%" pos-height="100%" pass-mouse-clicks="1">
+                  <View id="Tweak Panel Background" class="nomargin" display="contents"
+                        pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%" pass-mouse-clicks="1">
+                    <Rectangle id="Tweak Panel Face" pos-x="-10.578%" pos-y="21.356%" pos-width="90.973%"
+                               pos-height="67.458%" corner-radius="20.10%" fill-gradient="linear-gradient(0,0% FF303137,3% FF2E2E34,10% FF2C2C31,18% FF2B2B31,27% FF27272D,33% FF25252B,45% FF24242B,60% FF24242C,67% FF25252E,73% FF26262F,82% FF282832,93% FF2A2936,100% FF2E2D3B)"
+                               line-width="1" line-gradient="linear-gradient(0,0% FF5D5D5E,6% FF3E3F44,90% FF34344A,100% FF2D2B50)"/>
+                    <Rectangle id="Tweak Panel Sheen" pos-x="-10.578%" pos-y="21.356%" pos-width="90.973%"
+                               pos-height="67.458%" corner-radius="20.10%" fill-gradient="linear-gradient(90,0% 11FFFFFF,38.8% 00FFFFFF,100% 00FFFFFF)"/>
+                  </View>
+                  <View id="Tweak Controls" class="nomargin" display="contents">
+                    <View id="Tweak 1" class="nomargin" display="contents" pos-x="3.44%"
+                          pos-y="23.729%" pos-width="24.153%" pos-height="44.746%" view-aspect="1.0379">
+                      <View id="Tweak 1 Carousel Background" class="nomargin" display="contents">
+                        <Rectangle id="Tweak 1 Carousel Pill" pos-x="2%" pos-y="34.061%" pos-width="96%" pos-height="30%"
+                                   corner-radius="50%" fill="18000000"/>
+                      </View>
+                      <PropertyControl id="Tweak 1 Carousel" class="nomargin" pos-x="12%" pos-y="40.061%"
+                                       pos-width="82%" pos-height="18%" label-height="125%"
+                                       control-type="carousel" parameter="macro_select_62" definitions="-24 [0] | -23 [1] | -22 [2] | -21 [3] | -20 [4] | -19 [5] | -18 [6] | -17 [7] | -16 [8] | -15 [9] | -14 [10] | -13 [11] | -12 [12] | -11 [13] | -10 [14] | -9 [15] | -8 [16] | -7 [17] | -6 [18] | -5 [19] | -4 [20] | -3 [21] | -2 [22] | -1 [23] | 0 [24] | +1 [25] | +2 [26] | +3 [27] | +4 [28] | +5 [29] | +6 [30] | +7 [31] | +8 [32] | +9 [33] | +10 [34] | +11 [35] | +12 [36] | +13 [37] | +14 [38] | +15 [39] | +16 [40] | +17 [41] | +18 [42] | +19 [43] | +20 [44] | +21 [45] | +22 [46] | +23 [47] | +24 [48]"
+                                       carousel-button-position="end" carousel-button-style="chevrons"
+                                       wraps="1" horizontal-justification="left" label-font="NunitoExtraBold_ttf"
+                                       combo-background="00000000" combo-outline="00000000" combo-text="FF8376FF"
+                                       carousel-button-background="00000000" carousel-button-icon="B0FFFFFF"
+                                       tooltip="Transpose: Shifts the PSOLA layer in semitones, up to two octaves down or up, snapped to the key and scale, so Blend can add an in key harmony or octave"/>
+                      <Text id="Tweak 1 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                            pos-width="94.161%" pos-height="15.152%" text="TRANSPOSE" lookAndFeel="CustomLookAndFeel"
+                            font-size="13" justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                            label-text="FFFFFFFF" opacity="0.5"/>
+                    </View>
+                    <View id="Tweak 2" class="nomargin" display="contents" pos-x="28.122%"
+                          pos-y="23.729%" pos-width="24.153%" pos-height="44.746%" view-aspect="1.0379">
+                      <SvgPath id="Tweak 2 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                               pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                               fill="FF6D6670" pass-mouse-clicks="1"/>
+                      <Slider id="Tweak 2 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                              filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                              pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                              padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                              parameter="macro_formant" shadow-enable="1" shadow-colour="FF06050C"
+                              glow-radius="9.00%" glow-opacity="0.85" glow-distance="3.00%"
+                              glow-angle="0.5" tooltip="Formant: Moves the voice character up to two octaves either way, centre is none, only heard with Blend up"/>
+                      <ParameterLabel id="Tweak 2 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                                      pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                      font-size="13" justification="centred" stretch="1" parameter="macro_formant"
+                                      upper-case-label="1" text="FORMANT" font="NunitoExtraBold_ttf"
+                                      editable="1" decimal-places="1" label-highlight-background="FF170900"
+                                      label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="-24" value-max="24" postfix=" st"/>
+                    </View>
+                    <View id="Tweak 3" class="nomargin" display="contents" pos-x="52.804%"
+                          pos-y="23.729%" pos-width="24.153%" pos-height="44.746%" view-aspect="1.0379">
+                      <SvgPath id="Tweak 3 Dots" class="nomargin" pos-x="0%" pos-y="0%" pos-width="100%"
+                               pos-height="100%" svg-file="Knob_Dots_svg" stretch-mode="stretch-to-fit"
+                               fill="FF6D6670" pass-mouse-clicks="1"/>
+                      <Slider id="Tweak 3 Knob" class="nomargin" slider-type="rotary-horizontal-vertical"
+                              filmstrip="knob_2_orange_dark_png" num-filmstrip-images="128"
+                              pos-x="13.504%" pos-y="6.061%" pos-width="72.993%" pos-height="75.758%"
+                              padding="12.00%" slider-textbox="no-textbox" caption-size="0"
+                              parameter="macro_blend" shadow-enable="1" shadow-colour="FF06050C" glow-radius="9.00%"
+                              glow-opacity="0.85" glow-distance="3.00%" glow-angle="0.5" tooltip="Blend: Fades from the Circular Buffer to the PSOLA Shifter, which can move the voice character"/>
+                      <ParameterLabel id="Tweak 3 Label" class="nomargin" pos-x="2.920%" pos-y="78.030%"
+                                      pos-width="94.161%" pos-height="15.152%" lookAndFeel="CustomLookAndFeel"
+                                      font-size="13" justification="centred" stretch="1" parameter="macro_blend"
+                                      upper-case-label="1" text="BLEND" font="NunitoExtraBold_ttf"
+                                      editable="1" decimal-places="0" label-highlight-background="FF170900"
+                                      label-caret="FF001E21" label-editing-background="48FFFFFF" opacity="0.5" value-min="0" value-max="100" postfix="%"/>
+                    </View>
+                  </View>
+                  <Text id="Tweak Name" class="nomargin" pos-x="76.34%" pos-y="50%" pos-width="22.919%"
+                        pos-height="10.169%" text="TWEAK" rotate="0.75" lookAndFeel="CustomLookAndFeel"
+                        justification="centred" stretch="1" font="NunitoExtraBold_ttf"
+                        label-text="FF706F77"/>
+                  <View id="Mode" class="nomargin" display="contents" pos-x="11.068%"
+                        pos-y="69.153%" pos-width="58.262%" pos-height="13.559%" view-aspect="8.2615">
+                    <View id="Mode Background" class="nomargin" display="contents">
+                      <Rectangle id="Mode Pill" pos-x="5.447%" pos-y="7.500%" pos-width="89.105%"
+                                 pos-height="85.000%" corner-radius="50%" fill-gradient="linear-gradient(90,0% 00242430,20% 66242430,100% FF242430)"/>
+                    </View>
+                    <Text id="Mode Label" class="nomargin" pos-x="10.289%" pos-y="25.000%"
+                          pos-width="18.762%" pos-height="50.000%" text="MODE:" lookAndFeel="CustomLookAndFeel"
+                          justification="centred-left" stretch="1" font="NunitoExtraBold_ttf"
+                          label-text="80FFFFFF"/>
+                    <SystemInfoLabel id="Mode Value" class="nomargin" pos-x="28.446%" pos-y="25.000%"
+                                     pos-width="49.764%" pos-height="50.000%" value-source="current-sub-preset"
+                                     sub-preset-index="0" lookAndFeel="CustomLookAndFeel" justification="centred-left"
+                                     stretch="1" font="NunitoExtraBold_ttf" font-italic="NunitoExtraBoldItalic_ttf"
+                                     preset-text-normal="FF8376FF" preset-text-italic="FF8376FF" label-text="FF8376FF"
+                                     upper-case-label="1"/>
+                    <SubPresetMenu id="Mode Menu" class="nomargin" pos-x="9.078%" pos-y="12.500%"
+                                   pos-width="70.343%" pos-height="75.000%" sub-preset-index="0"
+                                   presets-folder-name="Modes" preset-name="Mode" extension="mode"
+                                   parameters-file="Mode_Parameters_txt" randomize-parameters-file="Mode_Randomize_Parameters_txt"
+                                   lookAndFeel="FileMenuLookAndFeel" combo-text="00000000" hide-manage-menu="1"
+                                   template-mode="1" container-ids="Editor Container, Effect Controls, Tweak Controls"
+                                   tooltip="Mode: Selects a glitch mode, a stored set of pitch tracker settings"/>
+                    <ImageButton id="Mode Previous" class="nomargin" pos-x="80.025%" pos-y="17.500%"
+                                 pos-width="6.657%" pos-height="65.000%" normal-image="Previous_Button_Normal_png"
+                                 down-image="Previous_Button_Down_png" over-image="Previous_Button_Over_png"
+                                 momentary="1" opacity="0.8" onClick="Previous Sub Preset 0" tooltip="Previous Mode: Selects the previous glitch mode"/>
+                    <ImageButton id="Mode Next" class="nomargin" pos-x="86.078%" pos-y="17.500%"
+                                 pos-width="6.657%" pos-height="65.000%" normal-image="Next_Button_Normal_png"
+                                 down-image="Next_Button_Down_png" over-image="Next_Button_Over_png"
+                                 momentary="1" opacity="0.8" onClick="Next Sub Preset 0" tooltip="Next Mode: Selects the next glitch mode"/>
+                  </View>
+                </View>
+              </View>
+              <View id="Strip Presets Corner" class="nomargin" display="contents"
+                    pos-x="0%" pos-y="85.763%" pos-width="5.167%" pos-height="12.203%">
+                <View id="Down Arrow" class="nomargin" pos-x="37.037%" pos-y="33.3333%"
+                      pos-width="53.7037%" pos-height="50%" display="tabbed" tab-height="0"
+                      tab-selected="down_arrow:trigger_select">
+                  <Image id="Down Arrow Normal 1" class="nomargin" image="Down_Arrow_png"
+                         opacity="0.7"/>
+                  <Image id="Down Arrow Normal 2" class="nomargin" image="Down_Arrow_png"
+                         opacity="0.7"/>
+                  <Image id="Down Arrow Over 1" class="nomargin" image="Down_Arrow_Over_png"
+                         opacity="0.7"/>
+                  <Image id="Down Arrow Over 2" class="nomargin" image="Down_Arrow_Over_png"
+                         opacity="0.7"/>
+                </View>
+                <SubPresetMenu id="Templates Menu" pos-x="0%" pos-y="22.2222%" pos-width="100%"
+                               pos-height="77.7778%" sub-preset-index="10" presets-folder-name="Strip Presets"
+                               preset-name="Strip" extension="preset" lookAndFeel="FileMenuLookAndFeel"
+                               combo-text="00000000" show-randomize="0" mouse-value="down_arrow:trigger_select"
+                               template-mode="1" container-ids="Utility Strip"
+                               tooltip="Utility Strip Preset Menu: Use this menu to select an entire strip preset for the Utility Strip"/>
+              </View>
+            </View>
+          </View>
+          <View id="Options Page" class="nomargin" display="contents">
+            <View id="Options Page Background" class="nomargin" display="contents">
+              <Rectangle id="Options Page Fill" pos-x="0%" pos-y="0%" pos-width="100%"
+                         pos-height="100%" fill="FF2B2C31"/>
+            </View>
+            <View id="Options Page Box" class="nomargin" display="tabbed" tab-height="0"
+                  view-aspect="1.7622" pass-mouse-clicks="1">
+              <View id="Options Page Items" class="nomargin" display="contents" pass-mouse-clicks="1">
+                <View id="Options Page Background Columns" class="nomargin" display="contents">
+                  <Rectangle id="Options Page Column 1" pos-x="2.297%" pos-y="4.890%" pos-width="46.938%"
+                             pos-height="60.034%" corner-radius="3.93%" fill-gradient="linear-gradient(0,0% FF222229,100% FF26262D)"
+                             line-width="1" line="FF303038"/>
+                  <Rectangle id="Options Page Column 2" pos-x="50.766%" pos-y="4.890%" pos-width="46.938%"
+                             pos-height="60.034%" corner-radius="3.93%" fill-gradient="linear-gradient(0,0% FF222229,100% FF26262D)"
+                             line-width="1" line="FF303038"/>
+                </View>
+                <Text id="Options Page DISPLAY Heading" class="nomargin" pos-x="4.593%"
+                      pos-y="10.455%" pos-width="42.344%" pos-height="3.373%" text="DISPLAY"
+                      lookAndFeel="CustomLookAndFeel" justification="centred" stretch="1"
+                      font="NunitoBlack_ttf" label-text="FFDCDCDE"/>
+                <Text id="Options Page PITCH DISPLAY Name" class="nomargin" pos-x="4.593%"
+                      pos-y="18.044%" pos-width="24.593%" pos-height="3.373%" text="PITCH DISPLAY"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Pitch Display: Shows the pitch of the input or of the corrected output"/>
+                <PropertyControl id="Options Page PITCH DISPLAY" class="nomargin" pos-x="30.718%"
+                                 pos-y="18.044%" pos-width="10.335%" pos-height="3.373%" label-height="125%"
+                                 control-type="carousel" parameter="autotune/show_pitch" definitions="INPUT | OUTPUT"
+                                 carousel-button-position="end" carousel-button-style="chevrons"
+                                 wraps="1" horizontal-justification="left" label-font="NunitoExtraBold_ttf"
+                                 combo-background="00000000" combo-outline="00000000" combo-text="FF8376FF"
+                                 carousel-button-background="00000000" carousel-button-icon="B0FFFFFF"
+                                 tooltip="Pitch Display: Shows the pitch of the input or of the corrected output"/>
+                <Text id="Options Page HUMANIZE Heading" class="nomargin" pos-x="4.593%"
+                      pos-y="27.150%" pos-width="42.344%" pos-height="3.373%" text="HUMANIZE"
+                      lookAndFeel="CustomLookAndFeel" justification="centred" stretch="1"
+                      font="NunitoBlack_ttf" label-text="FFDCDCDE"/>
+                <Text id="Options Page ONSET TIME Name" class="nomargin" pos-x="4.593%"
+                      pos-y="34.739%" pos-width="24.593%" pos-height="3.373%" text="ONSET TIME"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Onset Time: Sets how long, in ms, a new note stays loose before the correction starts"/>
+                <Slider id="Options Page ONSET TIME" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="30.718%" pos-y="33.895%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/humanize_onset_ms"
+                        tooltip="Onset Time: Sets how long, in ms, a new note stays loose before the correction starts"/>
+                <ParameterLabel id="Options Page ONSET TIME Value" class="nomargin" pos-x="34.545%"
+                                pos-y="34.739%" pos-width="12.392%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/humanize_onset_ms"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Options Page FULL TIME Name" class="nomargin" pos-x="4.593%"
+                      pos-y="41.906%" pos-width="24.593%" pos-height="3.373%" text="FULL TIME"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Full Time: Sets how long, in ms, the correction takes to reach full strength on a held note"/>
+                <Slider id="Options Page FULL TIME" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="30.718%" pos-y="41.062%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/humanize_full_ms"
+                        tooltip="Full Time: Sets how long, in ms, the correction takes to reach full strength on a held note"/>
+                <ParameterLabel id="Options Page FULL TIME Value" class="nomargin" pos-x="34.545%"
+                                pos-y="41.906%" pos-width="12.392%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/humanize_full_ms"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Options Page FINAL SPEED Name" class="nomargin" pos-x="4.593%"
+                      pos-y="49.073%" pos-width="24.593%" pos-height="3.373%" text="FINAL SPEED"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Final Speed: Sets the correction speed reached on long held notes"/>
+                <Slider id="Options Page FINAL SPEED" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="30.718%" pos-y="48.229%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/humanize_final_speed"
+                        tooltip="Final Speed: Sets the correction speed reached on long held notes"/>
+                <ParameterLabel id="Options Page FINAL SPEED Value" class="nomargin" pos-x="34.545%"
+                                pos-y="49.073%" pos-width="12.392%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/humanize_final_speed"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Options Page SMOOTHING Name" class="nomargin" pos-x="4.593%"
+                      pos-y="56.239%" pos-width="24.593%" pos-height="3.373%" text="SMOOTHING"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Smoothing: Smooths the change from loose to fully corrected"/>
+                <Slider id="Options Page SMOOTHING" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="30.718%" pos-y="55.396%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/smooth_humanize"
+                        tooltip="Smoothing: Smooths the change from loose to fully corrected"/>
+                <ParameterLabel id="Options Page SMOOTHING Value" class="nomargin" pos-x="34.545%"
+                                pos-y="56.239%" pos-width="12.392%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/smooth_humanize"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Options Page SPEED RANGE Heading" class="nomargin" pos-x="53.062%"
+                      pos-y="10.455%" pos-width="42.344%" pos-height="3.373%" text="SPEED RANGE"
+                      lookAndFeel="CustomLookAndFeel" justification="centred" stretch="1"
+                      font="NunitoBlack_ttf" label-text="FFDCDCDE"/>
+                <Text id="Options Page SPEED MIN Name" class="nomargin" pos-x="53.062%"
+                      pos-y="18.044%" pos-width="24.593%" pos-height="3.373%" text="SPEED MIN"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Speed Min: Sets the correction speed with the Speed knob at its minimum"/>
+                <Slider id="Options Page SPEED MIN" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="79.187%" pos-y="17.201%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/speed_min"
+                        tooltip="Speed Min: Sets the correction speed with the Speed knob at its minimum"/>
+                <ParameterLabel id="Options Page SPEED MIN Value" class="nomargin" pos-x="83.014%"
+                                pos-y="18.044%" pos-width="12.392%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/speed_min"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Options Page SPEED MAX Name" class="nomargin" pos-x="53.062%"
+                      pos-y="25.211%" pos-width="24.593%" pos-height="3.373%" text="SPEED MAX"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Speed Max: Sets the correction speed with the Speed knob at its maximum"/>
+                <Slider id="Options Page SPEED MAX" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="79.187%" pos-y="24.368%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/speed_max"
+                        tooltip="Speed Max: Sets the correction speed with the Speed knob at its maximum"/>
+                <ParameterLabel id="Options Page SPEED MAX Value" class="nomargin" pos-x="83.014%"
+                                pos-y="25.211%" pos-width="12.392%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/speed_max"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+              </View>
+            </View>
+            <SystemInfoLabel id="Version" class="nomargin" pos-x="75%" pos-y="95.6583%" pos-width="22.0661%"
+                             pos-height="2.80112%" justification="bottom-right" value-source="version-number"
+                             lookAndFeel="CustomLookAndFeel" opacity="0.3"/>
+          </View>
+          <View id="Sub Preset Page" class="nomargin" display="contents">
+            <View id="Sub Preset Page Background" class="nomargin" display="contents">
+              <Rectangle id="Sub Preset Page Fill" pos-x="0%" pos-y="0%" pos-width="100%"
+                         pos-height="100%" fill="FF2B2C31"/>
+            </View>
+            <View id="Sub Preset Page Box" class="nomargin" display="tabbed" tab-height="0"
+                  view-aspect="1.7622" pass-mouse-clicks="1">
+              <View id="Sub Preset Page Items" class="nomargin" display="contents"
+                    pass-mouse-clicks="1">
+                <View id="Sub Preset Page Background Columns" class="nomargin" display="contents">
+                  <Rectangle id="Sub Preset Page Column 1" pos-x="2.297%" pos-y="4.890%" pos-width="30.781%"
+                             pos-height="72.007%" corner-radius="3.28%" fill-gradient="linear-gradient(0,0% FF222229,100% FF26262D)"
+                             line-width="1" line="FF303038"/>
+                  <Rectangle id="Sub Preset Page Column 2" pos-x="34.609%" pos-y="4.890%"
+                             pos-width="30.781%" pos-height="72.007%" corner-radius="3.28%"
+                             fill-gradient="linear-gradient(0,0% FF222229,100% FF26262D)"
+                             line-width="1" line="FF303038"/>
+                  <Rectangle id="Sub Preset Page Column 3" pos-x="66.922%" pos-y="4.890%"
+                             pos-width="30.781%" pos-height="72.007%" corner-radius="3.28%"
+                             fill-gradient="linear-gradient(0,0% FF222229,100% FF26262D)"
+                             line-width="1" line="FF303038"/>
+                </View>
+                <Text id="Sub Preset Page EFFECT TYPE Heading" class="nomargin" pos-x="4.593%"
+                      pos-y="10.455%" pos-width="26.188%" pos-height="3.373%" text="EFFECT TYPE"
+                      lookAndFeel="CustomLookAndFeel" justification="centred" stretch="1"
+                      font="NunitoBlack_ttf" label-text="FFDCDCDE"/>
+                <Text id="Sub Preset Page EFFECT TYPE Note" class="nomargin" pos-x="4.593%"
+                      pos-y="18.044%" pos-width="26.188%" pos-height="3.373%" text="NO SETTINGS YET"
+                      lookAndFeel="CustomLookAndFeel" justification="centred" stretch="1"
+                      font="NunitoExtraBold_ttf" label-text="80FFFFFF"/>
+                <Text id="Sub Preset Page TWEAK MODE Heading" class="nomargin" pos-x="36.906%"
+                      pos-y="10.455%" pos-width="26.188%" pos-height="3.373%" text="TWEAK MODE"
+                      lookAndFeel="CustomLookAndFeel" justification="centred" stretch="1"
+                      font="NunitoBlack_ttf" label-text="FFDCDCDE"/>
+                <Text id="Sub Preset Page GATE Name" class="nomargin" pos-x="36.906%"
+                      pos-y="18.044%" pos-width="15.215%" pos-height="3.373%" text="GATE"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Gate: Sets the input level below which the pitch tracker stops listening"/>
+                <Slider id="Sub Preset Page GATE" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="17.201%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/gate"
+                        tooltip="Gate: Sets the input level below which the pitch tracker stops listening"/>
+                <ParameterLabel id="Sub Preset Page GATE Value" class="nomargin" pos-x="57.480%"
+                                pos-y="18.044%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/gate"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page LOCK THRESHOLD Name" class="nomargin" pos-x="36.906%"
+                      pos-y="25.211%" pos-width="15.215%" pos-height="3.373%" text="LOCK THRESHOLD"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Lock Threshold: Sets how sure the tracker must be before it locks onto a pitch"/>
+                <Slider id="Sub Preset Page LOCK THRESHOLD" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="24.368%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/lockThresh"
+                        tooltip="Lock Threshold: Sets how sure the tracker must be before it locks onto a pitch"/>
+                <ParameterLabel id="Sub Preset Page LOCK THRESHOLD Value" class="nomargin" pos-x="57.480%"
+                                pos-y="25.211%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/lockThresh"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page PREVIEW SAMPLES Name" class="nomargin" pos-x="36.906%"
+                      pos-y="32.378%" pos-width="15.215%" pos-height="3.373%" text="PREVIEW SAMPLES"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Preview Samples: Sets how many samples the tracker reads for its first quick guess"/>
+                <Slider id="Sub Preset Page PREVIEW SAMPLES" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="31.535%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/previewSamples"
+                        tooltip="Preview Samples: Sets how many samples the tracker reads for its first quick guess"/>
+                <ParameterLabel id="Sub Preset Page PREVIEW SAMPLES Value" class="nomargin" pos-x="57.480%"
+                                pos-y="32.378%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/previewSamples"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page PREVIEW THRESHOLD Name" class="nomargin"
+                      pos-x="36.906%" pos-y="39.545%" pos-width="15.215%" pos-height="3.373%"
+                      text="PREVIEW THRESHOLD" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Preview Threshold: Sets how sure the quick guess must be before it is used"/>
+                <Slider id="Sub Preset Page PREVIEW THRESHOLD" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="38.702%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/previewThresh"
+                        tooltip="Preview Threshold: Sets how sure the quick guess must be before it is used"/>
+                <ParameterLabel id="Sub Preset Page PREVIEW THRESHOLD Value" class="nomargin"
+                                pos-x="57.480%" pos-y="39.545%" pos-width="5.614%" pos-height="3.373%"
+                                lookAndFeel="CustomLookAndFeel" justification="centred-left"
+                                stretch="1" parameter="autotune/previewThresh" value-only="1"
+                                editable="1" decimal-places="2" font="NunitoExtraBold_ttf" label-text="FF8376FF"
+                                label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page HOLD Name" class="nomargin" pos-x="36.906%"
+                      pos-y="46.712%" pos-width="15.215%" pos-height="3.373%" text="HOLD"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Hold: Sets how long, in ms, a new note must last before the correction moves to it"/>
+                <Slider id="Sub Preset Page HOLD" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="45.868%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/hold_ms"
+                        tooltip="Hold: Sets how long, in ms, a new note must last before the correction moves to it"/>
+                <ParameterLabel id="Sub Preset Page HOLD Value" class="nomargin" pos-x="57.480%"
+                                pos-y="46.712%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/hold_ms"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page HYSTERESIS Name" class="nomargin" pos-x="36.906%"
+                      pos-y="53.879%" pos-width="15.215%" pos-height="3.373%" text="HYSTERESIS"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Hysteresis: Sets how far, in cents, the pitch must move before a new note is chosen"/>
+                <Slider id="Sub Preset Page HYSTERESIS" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="53.035%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/hysteresis_cents"
+                        tooltip="Hysteresis: Sets how far, in cents, the pitch must move before a new note is chosen"/>
+                <ParameterLabel id="Sub Preset Page HYSTERESIS Value" class="nomargin" pos-x="57.480%"
+                                pos-y="53.879%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/hysteresis_cents"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page MIN IMPROVEMENT Name" class="nomargin" pos-x="36.906%"
+                      pos-y="61.046%" pos-width="15.215%" pos-height="3.373%" text="MIN IMPROVEMENT"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Min Improvement: Sets how much closer a new note must be before the correction switches to it"/>
+                <Slider id="Sub Preset Page MIN IMPROVEMENT" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="60.202%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/min_improve"
+                        tooltip="Min Improvement: Sets how much closer a new note must be before the correction switches to it"/>
+                <ParameterLabel id="Sub Preset Page MIN IMPROVEMENT Value" class="nomargin" pos-x="57.480%"
+                                pos-y="61.046%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/min_improve"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page MAX JUMP Name" class="nomargin" pos-x="36.906%"
+                      pos-y="68.212%" pos-width="15.215%" pos-height="3.373%" text="MAX JUMP"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Max Jump: Sets the largest jump, in semitones, the correction will follow"/>
+                <Slider id="Sub Preset Page MAX JUMP" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="53.652%" pos-y="67.369%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/max_semitones"
+                        tooltip="Max Jump: Sets the largest jump, in semitones, the correction will follow"/>
+                <ParameterLabel id="Sub Preset Page MAX JUMP Value" class="nomargin" pos-x="57.480%"
+                                pos-y="68.212%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/max_semitones"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page SLIDE SENSITIVITY Name" class="nomargin"
+                      pos-x="69.219%" pos-y="18.044%" pos-width="15.215%" pos-height="3.373%"
+                      text="SLIDE SENSITIVITY" lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Slide Sensitivity: Sets how easily slides between notes are followed rather than snapped"/>
+                <Slider id="Sub Preset Page SLIDE SENSITIVITY" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="85.965%" pos-y="17.201%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/slide_sensitivity"
+                        tooltip="Slide Sensitivity: Sets how easily slides between notes are followed rather than snapped"/>
+                <ParameterLabel id="Sub Preset Page SLIDE SENSITIVITY Value" class="nomargin"
+                                pos-x="89.793%" pos-y="18.044%" pos-width="5.614%" pos-height="3.373%"
+                                lookAndFeel="CustomLookAndFeel" justification="centred-left"
+                                stretch="1" parameter="autotune/slide_sensitivity" value-only="1"
+                                editable="1" decimal-places="2" font="NunitoExtraBold_ttf" label-text="FF8376FF"
+                                label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page FLEX KNEE Name" class="nomargin" pos-x="69.219%"
+                      pos-y="25.211%" pos-width="15.215%" pos-height="3.373%" text="FLEX KNEE"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Flex Knee: Sets how gradually the Flex control takes effect"/>
+                <Slider id="Sub Preset Page FLEX KNEE" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="85.965%" pos-y="24.368%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/flex_knee"
+                        tooltip="Flex Knee: Sets how gradually the Flex control takes effect"/>
+                <ParameterLabel id="Sub Preset Page FLEX KNEE Value" class="nomargin" pos-x="89.793%"
+                                pos-y="25.211%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/flex_knee"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page SMOOTHING Name" class="nomargin" pos-x="69.219%"
+                      pos-y="32.378%" pos-width="15.215%" pos-height="3.373%" text="SMOOTHING"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Smoothing: Chooses fixed or variable smoothing of the correction"/>
+                <PropertyControl id="Sub Preset Page SMOOTHING" class="nomargin" pos-x="85.965%"
+                                 pos-y="32.378%" pos-width="11.424%" pos-height="3.373%" label-height="125%"
+                                 control-type="carousel" parameter="autotune/smooth_select" definitions="FIXED | VARIABLE"
+                                 carousel-button-position="end" carousel-button-style="chevrons"
+                                 wraps="1" horizontal-justification="left" label-font="NunitoExtraBold_ttf"
+                                 combo-background="00000000" combo-outline="00000000" combo-text="FF8376FF"
+                                 carousel-button-background="00000000" carousel-button-icon="B0FFFFFF"
+                                 tooltip="Smoothing: Chooses fixed or variable smoothing of the correction"/>
+                <Text id="Sub Preset Page SMOOTH DEADBAND Name" class="nomargin" pos-x="69.219%"
+                      pos-y="39.545%" pos-width="15.215%" pos-height="3.373%" text="SMOOTH DEADBAND"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Smooth Deadband: Sets the small pitch movement, in cents, that smoothing ignores"/>
+                <Slider id="Sub Preset Page SMOOTH DEADBAND" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="85.965%" pos-y="38.702%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/smooth_deadband"
+                        tooltip="Smooth Deadband: Sets the small pitch movement, in cents, that smoothing ignores"/>
+                <ParameterLabel id="Sub Preset Page SMOOTH DEADBAND Value" class="nomargin" pos-x="89.793%"
+                                pos-y="39.545%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/smooth_deadband"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page CAPTURE IN Name" class="nomargin" pos-x="69.219%"
+                      pos-y="46.712%" pos-width="15.215%" pos-height="3.373%" text="CAPTURE IN"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Capture In: Sets how far, in cents, from a note the smoothing starts to pull"/>
+                <Slider id="Sub Preset Page CAPTURE IN" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="85.965%" pos-y="45.868%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/smooth_capture_in"
+                        tooltip="Capture In: Sets how far, in cents, from a note the smoothing starts to pull"/>
+                <ParameterLabel id="Sub Preset Page CAPTURE IN Value" class="nomargin" pos-x="89.793%"
+                                pos-y="46.712%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/smooth_capture_in"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page CAPTURE FULL Name" class="nomargin" pos-x="69.219%"
+                      pos-y="53.879%" pos-width="15.215%" pos-height="3.373%" text="CAPTURE FULL"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Capture Full: Sets how close, in cents, to a note the smoothing pulls at full strength"/>
+                <Slider id="Sub Preset Page CAPTURE FULL" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="85.965%" pos-y="53.035%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/smooth_capture_full"
+                        tooltip="Capture Full: Sets how close, in cents, to a note the smoothing pulls at full strength"/>
+                <ParameterLabel id="Sub Preset Page CAPTURE FULL Value" class="nomargin" pos-x="89.793%"
+                                pos-y="53.879%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/smooth_capture_full"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+                <Text id="Sub Preset Page TRACK SMOOTHING Name" class="nomargin" pos-x="69.219%"
+                      pos-y="61.046%" pos-width="15.215%" pos-height="3.373%" text="TRACK SMOOTHING"
+                      lookAndFeel="CustomLookAndFeel" justification="centred-right"
+                      stretch="1" font="NunitoExtraBold_ttf" label-text="80FFFFFF"
+                      tooltip="Track Smoothing: Smooths the detected pitch before it is corrected"/>
+                <Slider id="Sub Preset Page TRACK SMOOTHING" class="nomargin" slider-type="rotary-horizontal-vertical"
+                        filmstrip="Blank_IconKnobV3_2_png" num-filmstrip-images="128"
+                        pos-x="85.965%" pos-y="60.202%" pos-width="2.871%" pos-height="5.059%"
+                        slider-textbox="no-textbox" caption-size="0" parameter="autotune/trackSmooth"
+                        tooltip="Track Smoothing: Smooths the detected pitch before it is corrected"/>
+                <ParameterLabel id="Sub Preset Page TRACK SMOOTHING Value" class="nomargin" pos-x="89.793%"
+                                pos-y="61.046%" pos-width="5.614%" pos-height="3.373%" lookAndFeel="CustomLookAndFeel"
+                                justification="centred-left" stretch="1" parameter="autotune/trackSmooth"
+                                value-only="1" editable="1" decimal-places="2" font="NunitoExtraBold_ttf"
+                                label-text="FF8376FF" label-highlight-background="FF170900" label-caret="FF001E21"
+                                label-editing-background="48FFFFFF"/>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View id="Body Background Bottom Edge" class="nomargin" display="contents"
+              min-height="4" max-height="4">
+          <Rectangle id="Bottom Edge Fill" pos-x="0%" pos-y="0%" pos-width="100%"
+                     pos-height="100%" fill-gradient="linear-gradient(0,0% FF2F2F3C,49.9% FF2B2C3B,50% FF302D51,100% FF2D2952)"/>
+        </View>
+      </View>
+      <View id="Body Background Outline Top" class="nomargin" display="contents"
+            pos-x="0%" pos-y="0%" pos-width="100%" pos-height="0.9%">
+        <Rectangle id="Body Outline Top" pos-x="0%" pos-y="0%" pos-width="100%"
+                   pos-height="11111.111%" fill="00000000" corner-radius="1.13%"
+                   line-width="1" line-gradient="linear-gradient(0,0% FF636464,6% FF4F5155,98% FF4F5155,100% FF302D52)"/>
+      </View>
+      <View id="Body Background Outline Bottom" class="nomargin" display="contents"
+            pos-x="0%" pos-y="99.1%" pos-width="100%" pos-height="0.9%">
+        <Rectangle id="Body Outline Bottom" pos-x="0%" pos-y="-11011.111%" pos-width="100%"
+                   pos-height="11111.111%" fill="00000000" corner-radius="1.13%"
+                   line-width="1" line-gradient="linear-gradient(0,0% FF636464,6% FF4F5155,98% FF4F5155,100% FF302D52)"/>
+      </View>
+      <View id="Body Background Outline Left" class="nomargin" display="contents"
+            pos-x="0%" pos-y="0.9%" pos-width="0.25%" pos-height="98.2%">
+        <Rectangle id="Body Outline Left" pos-x="0%" pos-y="-0.916%" pos-width="40000%"
+                   pos-height="101.833%" fill="00000000" corner-radius="1.13%" line-width="1"
+                   line-gradient="linear-gradient(0,0% FF636464,6% FF4F5155,98% FF4F5155,100% FF302D52)"/>
+      </View>
+      <View id="Body Background Outline Right" class="nomargin" display="contents"
+            pos-x="99.75%" pos-y="0.9%" pos-width="0.25%" pos-height="98.2%">
+        <Rectangle id="Body Outline Right" pos-x="-39900%" pos-y="-0.916%" pos-width="40000%"
+                   pos-height="101.833%" fill="00000000" corner-radius="1.13%" line-width="1"
+                   line-gradient="linear-gradient(0,0% FF636464,6% FF4F5155,98% FF4F5155,100% FF302D52)"/>
+      </View>
+    </View>
+    <View id="Body Padding Right" class="nomargin" min-width="4" max-width="4"/>
+  </View>
+  <View id="Strip" class="nomargin" display="contents" flex-grow="160"
+        max-height="160">
+    <View id="Strip Background" class="nomargin" display="contents">
+      <Rectangle id="Strip Fill" pos-x="0%" pos-y="0%" pos-width="100%" pos-height="100%"
+                 fill-gradient="linear-gradient(0,0% FF1C1B1F,100% FF19171B)"/>
+    </View>
+    <View id="Strip Logic" class="nomargin" display="contents">
+      <Evaluate id="Enable Strip Panels" pos-width="0%" pos-height="0%" input-a-value="visibility:value-2"
+                expression="1" output-value-1="panel:enable"/>
+    </View>
+    <View id="Editor Container" class="nomargin" display="contents" visible="0">
+      <mono_input node-data="x=36,y=56,minimise=1" out-l="Audio_849298857436" out-r="Audio_849298857437"/>
+      <mono_add node-data="x=164,y=132,minimise=1" in-a="Audio_849298857436"
+                in-b="Audio_849298857437" out="Audio_849298857438"/>
+      <mono_mult node-data="x=164,y=212,minimise=1" in-a="Audio_849298857438"
+                 in-b="0.5" out="Audio_849298857439"/>
+      <mono_pitchdetect node-data="x=340,y=128" in="Audio_849298857439" freq="Audio_849298857440"
+                      gate="Gate:target_value_849298857473"
+                      track-smooth="Track_Smoothing:target_value_849298857477" locked="Audio_849298857441"
+                      display-colour="Sky"/>
+      <mono_freq2pitch node-data="x=568,y=128,minimise=1" in="Audio_849298857440" out="Audio_849298857442"/>
+      <mono_mult node-data="x=568,y=200,minimise=1" in-a="Audio_849298857442"
+                 in-b="120" out="Audio_849298857443"/>
+      <mono_pitchquantizer node-data="x=700,y=128" pitch="Audio_849298857443" correction="Audio_849298857444"
+                         locked="Audio_849298857441" target-note="Audio_849298857482"
+                         input-note="Audio_849298857481" humanize-mult="Audio_849298857462"
+                         display-colour="Lime"/>
+      <mono_mult node-data="x=920,y=128,minimise=1" in-a="Audio_849298857444"
+                 in-b="Audio_849298857453" out="Audio_849298857445"/>
+      <mono_pitchslew node-data="x=1032,y=128" in="Audio_849298857445" retune="Audio_849298857464"
+                    out="Audio_849298857446" humanize-amount="Audio_849298857463"
+                    smooth-humanize="Smooth_Humanize:target_value_849298857465" curve-mode="Curve_Mode:target_value_849298857466"
+                    deadband="Deadband:target_value_849298857467" capture-in="Capture_In:target_value_849298857468"
+                    capture-full="Capture_Full:target_value_849298857469" display-colour="Amber"/>
+      <mono_add node-data="x=1276,y=128,minimise=1" in-a="Audio_849298857446"
+                in-b="Detune:target_value_849298857470" out="Audio_849298857447"/>
+      <mono_circularbuffer node-data="x=1408,y=48" in-l="Audio_849298857436" in-r="Audio_849298857437"
+                         cents="Audio_850133654165" period="Audio_849298857448" out-l="Audio_849298857449"
+                         out-r="Audio_849298857450" display-colour="Pink"/>
+      <mono_period node-data="x=700,y=296,minimise=1" freq="Audio_849298857440"
+                 out="Audio_849298857448"/>
+      <mono_divide node-data="x=1084,y=392,minimise=1" in-a="Depth:target_value_849298857451"
+                   in-b="100" out="Audio_849298857453"/>
+      <mono_divide node-data="x=964,y=588,minimise=1" in-a="Speed:target_value_849298857454"
+                   in-b="100" out="Audio_849298857456"/>
+      <mono_mult node-data="x=1084,y=668,minimise=1" in-a="Audio_849298857456"
+                 in-b="Audio_849298857456" out="Audio_849298857459"/>
+      <mono_xfade node-data="x=1204,y=668,minimise=1" in-a="Speed_Max:target_value_849298857457"
+                  pos="Audio_849298857459" in-b="Speed_Min:target_value_849298857458"
+                  out="Audio_849298857460"/>
+      <mono_sub node-data="x=1084,y=588,minimise=1" in-a="Audio_849298857462"
+                in-b="1" out="Audio_849298857463"/>
+      <mono_xfade node-data="x=1324,y=588,minimise=1" in-a="Audio_849298857460"
+                  pos="Audio_849298857463" in-b="Final_Speed:target_value_849298857461"
+                  out="Audio_849298857464"/>
+      <mono_mult node-data="x=656,y=876,minimise=1" in-a="Bypass:target_value_849298857478"
+                 in-b="Audio_849298857441" out="Audio_849298857479"/>
+      <mono_mult node-data="x=1308,y=816,minimise=1" in-a="Audio_849298857446"
+                 in-b="Audio_849298857479" out="Audio_849298857480"/>
+      <mono_xfade node-data="x=1136,y=876,minimise=1" in-a="Audio_849298857481"
+                  pos="Pitch_Display:target_value_849298857483" in-b="Audio_849298857482"
+                  out="Audio_849298857484"/>
+      <mono_mult node-data="x=1308,y=908,minimise=1" in-a="Audio_849298857484"
+                 in-b="Audio_849298857479" out="Audio_849298857485"/>
+      <mono_tunemeters node-data="x=1468,y=864" correction="Audio_849298857480" note="Audio_849298857485"
+                     display-colour="Violet"/>
+      <PropertyControl node-data="x=164,y=340,minimise=1" id="Gate" display-colour="Sky"
+                       visible="0" parameter="autotune/gate" control-type="slider" default="0.005"
+                       property-variable="0.005" target-value="Gate:target_value_849298857473"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=164,y=440,minimise=1" id="Track Smoothing" display-colour="Sky"
+                       visible="0" parameter="autotune/trackSmooth" control-type="slider"
+                       default="0.97" property-variable="0.97" target-value="Track_Smoothing:target_value_849298857477"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=816,y=412,minimise=1" id="Depth" display-colour="Lime" dont-init-parameter="1"
+                       visible="0" parameter="autotune/depth" control-type="slider"
+                       default="100" property-variable="100" target-value="Depth:target_value_849298857451"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=816,y=508,minimise=1" id="Speed" display-colour="Amber" dont-init-parameter="1"
+                       visible="0" parameter="autotune/speed" control-type="slider"
+                       default="50" property-variable="50" target-value="Speed:target_value_849298857454"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=816,y=604,minimise=1" id="Speed Max" display-colour="Amber" dont-init-parameter="1"
+                       visible="0" parameter="autotune/speed_max" control-type="slider"
+                       default="430" property-variable="430" target-value="Speed_Max:target_value_849298857457"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=816,y=700,minimise=1" id="Speed Min" display-colour="Amber" dont-init-parameter="1"
+                       visible="0" parameter="autotune/speed_min" control-type="slider"
+                       default="20" property-variable="20" target-value="Speed_Min:target_value_849298857458"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1324,y=700,minimise=1" id="Final Speed" display-colour="Amber" dont-init-parameter="1"
+                       visible="0" parameter="autotune/humanize_final_speed" control-type="slider"
+                       default="800" property-variable="800" target-value="Final_Speed:target_value_849298857461"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1480,y=260,minimise=1" id="Smooth Humanize" display-colour="Amber" dont-init-parameter="1"
+                       visible="0" parameter="autotune/smooth_humanize" control-type="slider"
+                       default="0" property-variable="0" target-value="Smooth_Humanize:target_value_849298857465"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1480,y=356,minimise=1" id="Curve Mode" display-colour="Amber"
+                       visible="0" parameter="autotune/smooth_select" control-type="button"
+                       default="0" property-variable="0" target-value="Curve_Mode:target_value_849298857466"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1480,y=452,minimise=1" id="Deadband" display-colour="Amber"
+                       visible="0" parameter="autotune/smooth_deadband" control-type="slider"
+                       default="2" property-variable="2" target-value="Deadband:target_value_849298857467"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1480,y=548,minimise=1" id="Capture In" display-colour="Amber"
+                       visible="0" parameter="autotune/smooth_capture_in" control-type="slider"
+                       default="110" property-variable="110" target-value="Capture_In:target_value_849298857468"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1480,y=644,minimise=1" id="Capture Full" display-colour="Amber"
+                       visible="0" parameter="autotune/smooth_capture_full" control-type="slider"
+                       default="25" property-variable="25" target-value="Capture_Full:target_value_849298857469"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1276,y=216,minimise=1" id="Detune" display-colour="Pink" dont-init-parameter="1"
+                       visible="0" parameter="autotune/detune" control-type="slider"
+                       default="0" property-variable="0" target-value="Detune:target_value_849298857470"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=512,y=856,minimise=1" id="Bypass" display-colour="Violet" dont-init-parameter="1"
+                       visible="0" parameter="bypass_autotune" control-type="button"
+                       default="1" property-variable="1" target-value="Bypass:target_value_849298857478"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=1028,y=896,minimise=1" id="Pitch Display" display-colour="Violet" dont-init-parameter="1"
+                       visible="0" parameter="autotune/show_pitch" control-type="button"
+                       default="1" property-variable="1" target-value="Pitch_Display:target_value_849298857483"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <mono_mult node-data="x=264,y=1240,minimise=1" in-a="Blend:target_value_850133654158" in-b="0.01" out="Audio_850133654159" display-colour="Violet"/>
+      <mono_range node-data="x=264,y=1336,minimise=1" in="Rate:target_value_850133654155" low="2" high="10" out="Audio_850133654160" display-colour="Violet"/>
+      <mono_mult node-data="x=264,y=1452,minimise=1" in-a="Amount:target_value_850133654154" in-b="Amount:target_value_850133654154" out="Audio_850133654162" display-colour="Violet"/>
+      <mono_sub node-data="x=264,y=1548,minimise=1" in-a="Transpose:target_value_850133654156" in-b="24" out="Audio_850133654166" display-colour="Violet"/>
+      <mono_divide node-data="x=264,y=1644,minimise=1" in-a="Audio_849298857444" in-b="100" out="Audio_850133654171" display-colour="Violet"/>
+      <mono_mult node-data="x=264,y=1740,minimise=1" in-a="Formant:target_value_850133654157" in-b="100" out="Audio_850133654179" display-colour="Violet"/>
+      <mono_lfo node-data="x=392,y=1240" freq="Audio_850133654160" waveform="0" sync="0" out="Audio_850133654161" display-colour="Violet"/>
+      <mono_range node-data="x=392,y=1456,minimise=1" in="Audio_850133654162" low="0" high="225" out="Audio_850133654163" display-colour="Violet"/>
+      <mono_mult node-data="x=392,y=1572,minimise=1" in-a="Audio_850133654166" in-b="4" out="Audio_850133654167" display-colour="Violet"/>
+      <mono_add node-data="x=392,y=1668,minimise=1" in-a="Audio_849298857443" in-b="Audio_850133654171" out="Audio_850133654172" display-colour="Violet"/>
+      <mono_mult node-data="x=680,y=1240,minimise=1" in-a="Audio_850133654161" in-b="Audio_850133654163" out="Audio_850133654164" display-colour="Violet"/>
+      <mono_clip node-data="x=680,y=1336,minimise=1" in="Audio_850133654167" out="Audio_850133654168" display-colour="Violet"/>
+      <mono_add node-data="x=808,y=1240,minimise=1" in-a="Audio_849298857447" in-b="Audio_850133654164" out="Audio_850133654165" display-colour="Violet"/>
+      <mono_mult node-data="x=808,y=1336,minimise=1" in-a="Audio_850133654168" in-b="0.25" out="Audio_850133654169" display-colour="Violet"/>
+      <mono_sub node-data="x=936,y=1240,minimise=1" in-a="Audio_850133654166" in-b="Audio_850133654169" out="Audio_850133654170" display-colour="Violet"/>
+      <mono_add node-data="x=1064,y=1240,minimise=1" in-a="Audio_850133654172" in-b="Audio_850133654170" out="Audio_850133654173" display-colour="Violet"/>
+      <mono_mult node-data="x=1064,y=1336,minimise=1" in-a="Audio_850133654170" in-b="100" out="Audio_850133654175" display-colour="Violet"/>
+      <mono_pitchquantizer node-data="x=1192,y=1240" pitch="Audio_850133654173" locked="Audio_849298857441" flex="0" humanize="0" hold="60" hysteresis="30" min-improve="0" correction="Audio_850133654174" display-colour="Violet"/>
+      <mono_add node-data="x=1420,y=1240,minimise=1" in-a="Audio_850133654175" in-b="Audio_850133654174" out="Audio_850133654176" display-colour="Violet"/>
+      <mono_pitchslew node-data="x=1548,y=1240" in="Audio_850133654176" retune="Audio_849298857464" humanize-amount="0" curve-mode="0" out="Audio_850133654177" display-colour="Violet"/>
+      <mono_add node-data="x=1776,y=1240,minimise=1" in-a="Audio_850133654165" in-b="Audio_850133654177" out="Audio_850133654178" display-colour="Violet"/>
+      <mono_psolashifter node-data="x=1904,y=1240" in-l="Audio_849298857436" in-r="Audio_849298857437" cents="Audio_850133654178" formant="Audio_850133654179" period="Audio_849298857448" lock="Audio_849298857441" out-l="Audio_850133654180" out-r="Audio_850133654181" display-colour="Violet"/>
+      <mono_xfade node-data="x=2132,y=1240,minimise=1" in-a="Audio_849298857449" in-b="Audio_850133654180" pos="Audio_850133654159" out="Audio_850133654183" display-colour="Violet"/>
+      <mono_xfade node-data="x=2132,y=1356,minimise=1" in-a="Audio_849298857450" in-b="Audio_850133654181" pos="Audio_850133654159" out="Audio_850133654184" display-colour="Violet"/>
+      <mono_out node-data="x=2260,y=1240,minimise=1" in-l="Audio_850133654183" in-r="Audio_850133654184" display-colour="Violet"/>
+      <PropertyControl node-data="x=36,y=1240,minimise=1" id="Amount" display-colour="Violet"
+                       visible="0" parameter="macro_knob_60" control-type="slider"
+                       default="0" property-variable="0" target-value="Amount:target_value_850133654154"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=36,y=1340,minimise=1" id="Rate" display-colour="Violet"
+                       visible="0" parameter="macro_knob_61" control-type="slider"
+                       default="0.74" property-variable="0.74" target-value="Rate:target_value_850133654155"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=36,y=1440,minimise=1" id="Transpose" display-colour="Violet"
+                       visible="0" parameter="macro_select_62" control-type="menu" definitions="-24 [0] | -23 [1] | -22 [2] | -21 [3] | -20 [4] | -19 [5] | -18 [6] | -17 [7] | -16 [8] | -15 [9] | -14 [10] | -13 [11] | -12 [12] | -11 [13] | -10 [14] | -9 [15] | -8 [16] | -7 [17] | -6 [18] | -5 [19] | -4 [20] | -3 [21] | -2 [22] | -1 [23] | 0 [24] | +1 [25] | +2 [26] | +3 [27] | +4 [28] | +5 [29] | +6 [30] | +7 [31] | +8 [32] | +9 [33] | +10 [34] | +11 [35] | +12 [36] | +13 [37] | +14 [38] | +15 [39] | +16 [40] | +17 [41] | +18 [42] | +19 [43] | +20 [44] | +21 [45] | +22 [46] | +23 [47] | +24 [48]"
+                       default="12" property-variable="12" target-value="Transpose:target_value_850133654156"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=36,y=1540,minimise=1" id="Formant" display-colour="Violet"
+                       visible="0" parameter="macro_formant" control-type="slider"
+                       default="0" property-variable="0" target-value="Formant:target_value_850133654157"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <PropertyControl node-data="x=36,y=1640,minimise=1" id="Blend" display-colour="Violet"
+                       visible="0" parameter="macro_blend" control-type="slider"
+                       default="0" property-variable="0" target-value="Blend:target_value_850133654158"
+                       pos-x="25%" pos-y="25%" pos-width="50%" pos-height="50%"/>
+      <Comment node-data="x=36,y=1150,w=900" text="Default: a vibrato LFO is added to the correction, Transpose moves the PSOLA layer to an in key note, and Blend fades from the Circular Buffer to the PSOLA Shifter"
+               display-colour="Violet"/>
+      <Comment node-data="x=124,y=1056,w=360" text="The Pitch Detector finds the pitch of the voice"
+               display-colour="Mint"/>
+      <Comment node-data="x=520,y=1056,w=360" text="the Quantizer works out how far it is from the nearest note in the key"
+               display-colour="Mint"/>
+      <Comment node-data="x=944,y=1056,w=360" text="Pitch Slew glides the correction at the Speed setting"
+               display-colour="Mint"/>
+      <Comment node-data="x=1408,y=1056,w=320" text="The Circular Buffer shifts both channels by that many cents"
+               display-colour="Mint"/>
+      <Arrow node-data="x=216,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+      <Arrow node-data="x=612,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+      <Arrow node-data="x=1036,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+      <Arrow node-data="x=1500,y=1004,w=120,h=56" direction="Up" display-colour="Mint"/>
+    </View>
+    <View id="Utility Strip Container" class="nomargin" display="contents">
+      <View id="Utility Strip" scroll-mode="scroll-horizontal" lookAndFeel="CustomLookAndFeel"
+            opacity-value="panel:enable" opacity="0.5">
+        <View tooltip="Select Snapshot: Selects snapshots 1 to 8 from a range of eight keys"
+              padding="6" display="contents" max-width="144" min-width="144"
+              id="Select Snapshot" tab-height="12" canvas-viewport="1" hide-canvas-header="1"
+              max-height="160">
+          <Rectangle fill-gradient="linear-gradient(0,0% ff988dac,64% ff9e93b3,100% ff9e93b3)"
+                     corner-radius="6" id="Background"/>
+          <ListBox id="" list-box-model="snapshot-list" lookAndFeel="CustomLookAndFeel"
+                   row-height="28" padding="6" listbox-background-color="00000000"/>
+        </View>
+        <MidiTrigger miditrigger-uid="MidiTrigger_849308326936" id="Select Snapshot"
+                     select-low-note-value="24" select-high-note-value="31" select-enabled-value="panel:enable"
+                     consume-mode-value="1" trigger-colour="ff5c5170" quantise-value="sequence:trigger_quantize"
+                     select-type-value="1" trigger-label="SNAPSHOT" tooltip="The 8 keys in this trigger range select parameter snapshots 1 to 8"/>
+      </View>
+      <DragToReorder container-id="Utility Strip" handle-position="top" handle-size="41"
+                     drag-ghost-opacity="0.5" drag-ghost-corner-radius="6" hover-bar-opacity="0.08"
+                     hover-bar-padding="6" hover-bar-distance="6" hover-bar-corner-radius="6"
+                     insert-bar="FF8376FF" insert-bar-padding="6" lookAndFeel="PopupMenuLookAndFeel"
+                     enable-clear="1" enable-clear-all="1" enable-reset="1" enable-visibility-menu="1"
+                     enable-add="1" enable-colour="1" snippet-folder="Panels" snippet-extension="panel"
+                     enable-position-menu="0" enable-preset="1" reorder-midi-processing="0"
+                     enable-bypass="1" enable-edit-menu="1" visibility="system:show_overlays"/>
+    </View>
+  </View>
+</View>
