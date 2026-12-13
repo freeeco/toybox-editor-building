@@ -69,7 +69,10 @@ The template's Root is the plugin's own Root with the front panel (the View `id=
 
 - The parts you keep hold things the plugin finds by id (`Utility Strip`, `Editor Container`, the preset menu). You may restyle the Top Bar (colours, background), but keep every item in it that has a `parameter`, `container-id`, `container-ids` or a menu, with its attributes.
 - **Mega Tune:** a Mode loads its five controls into `Effect Controls` (2 knobs) and `Tweak Controls` (3 knobs), so put those two Views where you want the Mode's controls to appear and give them room (copy their size from `examples/gui/Mega Tune Root.xml`). Add a Mode menu if the player should switch Modes: copy the `SubPresetMenu id="Mode Menu"` from the example Root. Your own knobs can also bind the Mode macros directly (section 6).
-- Everything else in the factory Body (options pages, meters, the scale keyboard, the envelope editors) is optional: copy any part you want from `examples/gui/<Plugin> Root.xml`, with its logic items (`Evaluate`, `Trigger` and the like) and the values they use.
+- Everything else in the factory Body (options pages, meters, the scale keyboard, the envelope editors) is optional: copy any part you want from `examples/gui/<Plugin> Root.xml`, with its logic items (`Evaluate`, `Trigger` and the like) and the values they use. Two parts are worth keeping in almost every GUI:
+  - **Thump One / Buzz Zone:** the keyboard / panel view switch (the `ImageButton` with `parameter="show_panels_view"` and `onClick="Reveal Utility Strip"`), so the player can switch the strip between the keyboard and the panels.
+  - **Mega Tune:** the Key and Scale menus copied as a block with the `Trigger` that fires `Set Scale` (the menus carry `menu-trigger="Set Scale"`); without the Trigger the menus don't update the correction.
+- **Mega Tune and Modes:** the preset carries its Mode's three guiNodes, and you may restyle and move the controls inside `Effect Controls` and `Tweak Controls` there to suit your panel (their parameters, readouts and tooltips stay as the Mode has them). A different Mode loaded later brings its own, factory-styled controls, laid out for the factory panel: if your GUI has a Mode menu, give `Effect Controls` and `Tweak Controls` the factory sizes so any Mode fits; for a single-sound instrument, leave the Mode menu out.
 - Keep ids unique where the plugin looks them up: one `Root`, one `Body`, one `Utility Strip`, one `Editor Container`, one `Effect Controls`, one `Tweak Controls`.
 
 ## 4. Layout
@@ -107,8 +110,9 @@ Bind a control to a plugin parameter with `parameter="<id>"` (ids in `toybox-par
 - **Fader**: `Slider` with `slider-type="linear-vertical"` or `"linear-horizontal"`.
 - **Name and value**: `ParameterLabel` (rule 6), or `Text` for fixed lettering.
 - **Switch**: `ImageButton` (images for each state) or `ToggleButton`; `TextButton` for a labelled button.
-- **Menu**: `ComboBox` bound to a choice parameter, or `PopupMenu`.
-- **PropertyControl**: the Toybox all-in-one control (knob, menu, button or carousel with its own label). It's the quickest way to a tidy, labelled control: see `toybox-panels.md` section 11 and the panels in `examples/panels/`.
+- **Menu**: `ComboBox` bound to a choice parameter, or `PopupMenu`. For a macro (`macro_select_N`), use a `PropertyControl` with `control-type="menu"` and `definitions` (the names), bound with `parameter="macro_select_N"`: a ComboBox has no names for a macro.
+- **Readouts**: `ParameterLabel` shows a parameter's value; `value-min`, `value-max`, `value-round` and `value-text` (as in `toybox-building.md` B.5) turn a 0 to 1 macro into real units or names.
+- **PropertyControl**: the Toybox all-in-one control (knob, menu, button or carousel with its own label). It's the quickest way to a tidy, labelled control: see `toybox-panels.md` section 11, the panels in `examples/panels/`, and the on/off and carousel blocks in `toybox-building.md` B.5.
 - Give every control a `tooltip` in the form `Name: what it does`.
 
 A factory knob with its label, from Thump One (inside a `display="contents"` View):
@@ -135,10 +139,10 @@ A front panel control and a control inside the patch can share one parameter: bo
 
 ## 7. Building a new instrument or effect
 
-1. Decide the controls: about 5 to 16 for an instrument (oscillators, filter, envelopes, effects), each with a name and range.
+1. Decide the controls, each with a name and range. Fewer, well-chosen controls usually make a better instrument than a copy of every knob a classic had, but there is no hard limit (32 knob macros per plugin).
 2. Build the sound as a patch, following `toybox-building.md` (Thump One: section C, Buzz Zone: section D, Mega Tune: section B). Bind each patch control the front panel will show to a macro (section 6).
 3. Design the front panel: group the controls the way the player thinks about them (sources, filter, envelope, output), headed sections, consistent knob sizes per rank (big for the main controls, smaller for the rest).
-4. Put it together in the template: the front panel in place of the marker, the patch in its guiNode, the `PARAM` values for the sound.
+4. Put it together in the template: the front panel in place of the marker, the patch in its guiNode, the `PARAM` values for the sound. Add a `PARAM` line for every macro you use, with its starting value (the factory demo presets do), so the sound loads the same every time.
 5. Check it (section 10 and `tools/check_gui.py`).
 
 For Buzz Zone, a sound built entirely from the patch sets `<PARAM id="disable_engine" value="1.0"/>` (see `toybox-building.md` D.2).

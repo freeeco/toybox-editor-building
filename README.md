@@ -59,5 +59,6 @@ Each plugin's manual explains its Editor in detail.
 | `examples/strip-presets/` | Factory Utility Strip presets (several panels saved together) |
 | `templates/` | The starting preset for each plugin, which an AI builds Thump One and Buzz Zone presets from |
 | `tools/check_mode.py` | Checks a Mode or preset for wiring and format mistakes (Python 3) |
-| `tools/check_gui.py` | Checks a custom GUI preset, including its patch (Python 3) |
+| `tools/check_gui.py` | Checks a custom GUI preset, including its patch (Python 3; reads `gui-assets.json`) |
+| `gui-assets.json` | Each plugin's parameter ids and built-in images, SVGs and fonts, for the checker |
 | `tools/check_panel.py` | Checks a Utility Strip panel or trigger file (Python 3) |

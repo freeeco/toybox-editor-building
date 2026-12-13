@@ -170,8 +170,7 @@
                 </View>
               </View>
             </View>
-            <View id="Body" margin="0" padding="0" border="0" display="tabbed"
-                  tab-height="0" tab-selected="tab-selected:value-4">
+            <View id="Body" margin="0" padding="0" border="0">
               <!-- The front panel goes here -->
             </View>
             <View id="Keyboard" max-height="160.0" flex-grow="0.35" display="tabbed"

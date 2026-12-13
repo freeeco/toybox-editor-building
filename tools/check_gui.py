@@ -104,7 +104,9 @@ def check(path, plugin):
     for c in rv.iter():
         if c.get("id") in patch_ids:
             in_patch |= {id(x) for x in c.iter()}
-    for e in rv.iter():
+    rv_ids = {id(x) for x in rv.iter()}
+    extra = [x for g in nodes if g.get("nodeID") != "Root" for x in g.iter()]
+    for e in list(rv.iter()) + extra:
         p = e.get("parameter")
         if p and p not in ("None", "") and p not in known_params:
             warns.append(f"<{e.tag}> parameter {p!r} is not in toybox-parameters.md or the macros")
@@ -116,7 +118,7 @@ def check(path, plugin):
         if f and f in a["filmstrips"] and e.get("num-filmstrip-images") not in a["filmstrips"][f]:
             warns.append(f"{f} has {'/'.join(a['filmstrips'][f])} frames, not {e.get('num-filmstrip-images')}")
         if e.tag in ("Slider", "ComboBox", "ImageButton", "ToggleButton", "TextButton", "PropertyControl") \
-                and e.get("parameter") and not e.get("tooltip") and id(e) not in in_patch:
+                and e.get("parameter") and not e.get("tooltip") and id(e) not in in_patch and id(e) in rv_ids:
             warns.append(f"<{e.tag}> for {e.get('parameter')} has no tooltip")
         for k, v in e.attrib.items():
             if k in ("text", "tooltip", "caption", "label", "id"):
